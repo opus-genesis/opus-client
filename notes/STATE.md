@@ -6,7 +6,7 @@ The agent updates this at the end of every session. Keep it short and current. A
 |---|---|
 | Last updated | 2026-12-19 (rig session) |
 | Phase | 0 |
-| Current step | Phase 0: P0-01 to P0-06 and P0-08 submitted (pending review; P0-06 partial); P0-07 next |
+| Current step | Phase 0: P0-01 to P0-08 submitted (pending review; P0-06 partial); P0-09 report next |
 | Ticket in hand | phase0-feasibility |
 | Active Rattle commit | `3237c1496bb7566637d2bacf51c67d8c984d4e56` (see `PINS`) |
 | Rattle on build rig | yes: bootstrapped from scratch at the pin (stages 4 = 5), about 101 min; exit code not captured (unknown). Smoke test, exprc and x86 model pass |
@@ -42,6 +42,10 @@ phase suite                  pass / total                   reference
 ```
 
 ## Done so far
+
+- 2026-12-19, P0-07 (tested `89a39df`): three-way replay (Rattle executable, original Lean,
+  Firedancer). Rattle vs Lean 0 mismatches in 4,430 compared cases over six named populations;
+  Firedancer vs spec differences all under rules K1-K5 (notes/spec-proposals/v3-firedancer-differences.md).
 
 - 2026-12-19, P0-08 (tested `0b07e7e`): protected referee proof runner `referee/run-proofs.sh`
   (commit 4884587, for owner review); controls `tools/referee-controls.sh` 6/6 refused. Ratchet floor
@@ -102,8 +106,7 @@ phase suite                  pass / total                   reference
 
 ## Next
 
-1. P0-07: replay the executable against the original Lean (lean-svm-jit) and Firedancer on nonempty
-   v3 cases of the covered subset, with observation masks and held-out cases (tools/phase0 census).
+1. P0-09: write notes/phase0-report.md, push, stop for the owner.
 2. P0-08 submitted; the referee should rerun `referee/run-proofs.sh` on its own rig.
 3. P0-06 follow-ups if time: driver I/O contract (as Rattle's echo), Encodes from verifyProgram.
 4. Feasibility clock: bootstrap finished 2026-12-18 20:06 UTC; about three working days, then P0-09.

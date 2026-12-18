@@ -86,3 +86,15 @@ for the relay are appended here and pushed, newest last, using the issue's first
 - Review of 3c3cbfd addressed: svm-smoke now compares exact stdout bytes and status; heap-input case
   with sentinels and a swapped-argument control; 12 of 12 on the same digest. Wiring check only.
 - Next: P0-07 replay.
+
+[WORKER] CHECKPOINT | P0-07 | 89a39df
+- Submitted board/submissions/P0-07.json. Observers: svm_run.verdict (f1ed5756...), harness/lean-oracle
+  (lean-svm-jit verifyProgram v3 + runFuel, unmodified), Firedancer VM at the pin via harness/fd-adapter.
+- Official v3 file: 126 rows, 0 eligible; svm_run refuses all 126 when run.
+- Rattle vs Lean: 0 mismatches, 0 errors, 4,430 compared cases in six named seeded populations
+  (two holdouts); every one-sided admission explained.
+- Firedancer vs spec: all mismatches under fixed rules K1-K5, 0 unexplained; admission differences
+  A1-A4. Written up for the owner in notes/spec-proposals/v3-firedancer-differences.md (Agave not
+  checked; not claimed as Firedancer faults).
+- 4 of 4 comparer negative controls detected.
+- Next: P0-09 decision packet, then stop for the owner.
