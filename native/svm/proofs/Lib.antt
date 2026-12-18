@@ -5,5 +5,10 @@ pub mod Mem
 pub mod Step
 pub mod Decode
 pub mod DecodeText
+pub mod Report
+pub mod Interpret
 
-pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.core.specs.Lemmas.Auto use auto
+from std.List use append-nil, append_assoc
+from Rattle.svm.crate.proofs.Vm use mleb-t, mleb-f, meqb-t, meqb-f
+pub ruleset default_tactic = (auto, append-nil, append_assoc, mleb-t, mleb-f, meqb-t, meqb-f)

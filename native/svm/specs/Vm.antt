@@ -85,3 +85,9 @@ Bad (Option-some-con y) = ¬ (WF y)
 -- well-formed instruction.
 abbrev pub Refused : List ℕ → Type 0
 Refused t = (¬ (length t % 8 ≡ 0)) ⊎ ((k : ℕ) × ((k * 8 + 8 ≤ length t) × Bad (dec_at t k)))
+
+abbrev pub MachineV : Type 0
+MachineV = Machine
+
+abbrev pub CodeV : Type 0
+CodeV = Code

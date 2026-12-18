@@ -27,7 +27,7 @@ ghost { from Binding.Ints use sx32 as model_sx32, sx16 as model_sx16, jt as mode
 ghost { from Binding.State use at as model_at, put as model_put };
 ghost { use Rattle.svm.specs.Vm as vm };
 ghost { from Binding.Run use mrun, meas };
-ghost { from Binding.Model use mdecode, mhalt, mstep, eqb as model_eqb, ifb, setreg, setpc, exec, WF, fits as model_fits, le8 as model_le8, wr8 as model_wr8, mload, mstore };
+ghost { from Binding.Model use plen, mdecode, mhalt, mstep, eqb as model_eqb, ifb, setreg, setpc, exec, WF, fits as model_fits, le8 as model_le8, wr8 as model_wr8, mload, mstore };
 
 /// Sign extension of a 32-bit immediate to 64 bits: Binding.Ints.sx32 (the model's reading of the
 /// spec's `UInt64.ofInt (Int32.toInt imm)`).
@@ -438,4 +438,185 @@ pub fn decode_text(text: &[u8]) -> Option<Vec<Insn>>
         k += 1;
     }
     Some(prog)
+}
+
+ghost { use Rattle.svm.specs.Wire as wire };
+
+/// Appends a word's 8 bytes, little-endian (wire.bytes8).
+#[total]
+pub fn push_u64(out: &mut Vec<u8>, v: u64)
+    ensures { out.new ≡ out.old ++ wire.bytes8 v }
+{
+    out.push((v % 0x100) as u8);
+    out.push(((v >> 8) % 0x100) as u8);
+    out.push(((v >> 16) % 0x100) as u8);
+    out.push(((v >> 24) % 0x100) as u8);
+    out.push(((v >> 32) % 0x100) as u8);
+    out.push(((v >> 40) % 0x100) as u8);
+    out.push(((v >> 48) % 0x100) as u8);
+    out.push(((v >> 56) % 0x100) as u8);
+}
+
+/// The exit code's byte (wire.code_byte).
+#[total]
+pub fn code_byte(c: &Code) -> u8
+    ensures { result ≡ wire.code_byte c.now }
+{
+    match c {
+        Code::Ok => 0,
+        Code::OutOfCompute => 1,
+        Code::AccessViolation => 2,
+        Code::ExecutionOverrun => 3,
+    }
+}
+
+/// The observation of a halted machine: exactly wire.render of its code and model state.
+#[total]
+pub fn report(c: &Code, m: &Machine) -> Vec<u8>
+    ensures { result ≡ wire.render c.now (vm.mv m.now) }
+{
+    let mut out = Vec::new();
+    out.push(code_byte(c));
+    push_u64(&mut out, m.cu);
+    push_u64(&mut out, m.pc);
+    push_u64(&mut out, m.regs[0]);
+    push_u64(&mut out, m.regs[1]);
+    push_u64(&mut out, m.regs[2]);
+    push_u64(&mut out, m.regs[3]);
+    push_u64(&mut out, m.regs[4]);
+    push_u64(&mut out, m.regs[5]);
+    push_u64(&mut out, m.regs[6]);
+    push_u64(&mut out, m.regs[7]);
+    push_u64(&mut out, m.regs[8]);
+    push_u64(&mut out, m.regs[9]);
+    push_u64(&mut out, m.regs[10]);
+    out.extend_from_slice(&m.st.bytes);
+    out.extend_from_slice(&m.hp.bytes);
+    out.extend_from_slice(&m.inp.bytes);
+    out
+}
+
+/// A flag byte read as writable when nonzero (wire.nz).
+#[total]
+pub fn flag(b: u8) -> bool
+    ensures { result ≡ wire.nz b }
+{
+    !eq64(b as u64, 0)
+}
+
+/// The byte at index k (the model's at).
+#[total]
+pub fn byte_at(h: &Vec<u8>, k: usize) -> u8
+    requires { k < length h.now }
+    ensures { result ≡ model_at h.now k }
+{
+    h[k]
+}
+
+/// The initial machine from a 140-byte header and the four regions' bytes: exactly wire.mk. None
+/// exactly when the header is not 140 bytes long.
+#[total]
+pub fn machine_from(h: &Vec<u8>, ro: Vec<u8>, st: Vec<u8>, hp: Vec<u8>, inp: Vec<u8>) -> Option<Machine>
+    ensures some { (m : vm.MachineV) → result ≡ Some m → (length h.now ≡ 140) × (vm.mv m ≡ wire.mk h.now ro st hp inp) }
+    ensures none { result ≡ None → ¬ (length h.now ≡ 140) }
+{
+    if h.len() != 140 {
+        return None;
+    }
+    let regs = [
+        read8(h, 16), read8(h, 24), read8(h, 32), read8(h, 40), read8(h, 48), read8(h, 56),
+        read8(h, 64), read8(h, 72), read8(h, 80), read8(h, 88), read8(h, 96),
+    ];
+    Some(Machine {
+        regs: regs,
+        pc: read8(h, 8),
+        cu: read8(h, 0),
+        ro: Region { start: read8(h, 104), bytes: ro, writable: flag(byte_at(h, 136)) },
+        st: Region { start: read8(h, 112), bytes: st, writable: flag(byte_at(h, 137)) },
+        hp: Region { start: read8(h, 120), bytes: hp, writable: flag(byte_at(h, 138)) },
+        inp: Region { start: read8(h, 128), bytes: inp, writable: flag(byte_at(h, 139)) },
+    })
+}
+
+/// Decodes the text and runs it on the machine. In plain language: None means the text is refused
+/// (specs/Vm.antt Refused) and the machine is untouched. Some c means the text decodes to a program
+/// P (8 bytes per slot, each slot what the model decoder reads there, well formed) and the model's run
+/// of P from the old machine, with fuel toNat(cu) + 1, halts with code c on the new machine.
+#[total]
+pub fn interpret(text: &[u8], m: &mut Machine) -> Option<Code>
+    ensures refused { result ≡ None → vm.Refused text.now × (m.new ≡ m.old) }
+    ensures ran {
+        (c : vm.CodeV) → result ≡ Some c
+        → (P : List vm.MInsnV) × ((length text.now ≡ plen P * 8) × (vm.Decodes text.now P
+            × (mrun (meas (vm.mv m.old) + 1) P (vm.mv m.old) ≡ mhalt (vm.cv c) (vm.mv m.new))))
+    }
+{
+    match decode_text(text) {
+        None => None,
+        Some(prog) => {
+            let c = run(&prog, m);
+            Some(c)
+        }
+    }
+}
+
+/// A hex digit's value, or 16 for a byte that is not a lowercase hex digit (wire.hv).
+#[total]
+pub fn hexval(c: u8) -> u8
+    ensures { result ≡ wire.hv c }
+{
+    if c >= 48 && c <= 57 {
+        c - 48
+    } else if c >= 97 && c <= 102 {
+        c - 87
+    } else {
+        16
+    }
+}
+
+/// Lowercase hex text to bytes: exactly wire.unhex (None on an odd length or a non-digit).
+#[total]
+pub fn unhex(text: &[u8]) -> Option<Vec<u8>>
+    ensures { result ≡ wire.unhex text.now }
+{
+    let mut out = Vec::new();
+    let mut rest = text;
+    while let [a, b, tail @ ..] = rest {
+        let x = hexval(*a);
+        let y = hexval(*b);
+        if x >= 16 {
+            return None;
+        }
+        if y >= 16 {
+            return None;
+        }
+        out.push(x * 16 + y);
+        rest = tail;
+    }
+    if rest.len() != 0 {
+        return None;
+    }
+    Some(out)
+}
+
+/// A digit's lowercase hex character (wire.dg).
+#[total]
+pub fn digit(n: u8) -> u8
+    requires { n < 16 }
+    ensures { result ≡ wire.dg n }
+{
+    if n <= 9 { 48 + n } else { 87 + n }
+}
+
+/// Bytes to lowercase hex text: exactly wire.hexs.
+#[total]
+pub fn hex(bytes: &[u8]) -> Vec<u8>
+    ensures { result ≡ wire.hexs bytes.now }
+{
+    let mut out = Vec::new();
+    for &b in bytes {
+        out.push(digit(b / 16));
+        out.push(digit(b % 16));
+    }
+    out
 }

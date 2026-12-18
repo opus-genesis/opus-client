@@ -97,3 +97,10 @@ decodes-snoc t P y D e w k h =
     | inr eq ↦ subst (λ j. (dec_at t j ≡ osome (slot (P ++ [ y ]) j)) × WF (slot (P ++ [ y ]) j)) (sym eq)
                  (subst (λ z. (dec_at t (plen P) ≡ osome z) × WF z) (sym (slot-snoc-eq P y)) (e, w))
     ]
+
+pub allwf-of : (P : List MInsn) → ((k : ℕ) → k < plen P → WF (slot P k)) → AllWF P
+allwf-of [] f = tt
+allwf-of (x ∷ xs) f = (f zero omega, allwf-of xs (λ k h. f (suc k) omega))
+
+pub decodes-allwf : (t : List ℕ) (P : List MInsn) → Decodes t P → AllWF P
+decodes-allwf t P D = allwf-of P (λ k h. (D k h).1)

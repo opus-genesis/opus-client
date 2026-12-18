@@ -1,0 +1,26 @@
+from RattleGenerated.Prelude use ThisTarget
+mod Interpret ⦃this_target : ThisTarget⦄ where
+
+from RattleGenerated.Prelude use inl, inr, ◌≡◌, ◌*◌, length, Some, None
+from std.Path use ap, subst, sym, ◌∙◌
+from Rattle.svm.crate.needs use interpret-run-c-requires-goal, interpret-returns-clause-ran-goal
+from Rattle.svm.crate.proofs.Vm use decodes-allwf, plen-pv
+from Rattle.svm.specs.Vm use pv, cv, mv
+from Binding.Model use mhalt
+
+pub interpret-run-c-requires {𝓁} : interpret-run-c-requires-goal {𝓁}
+interpret-run-c-requires known =
+    decodes-allwf known.args.text.now (pv known.in-Some.field-0) (known.decode_text.ensures.some known.in-Some.field-0 known.in-Some.is).1
+
+pub interpret-returns-clause-ran {𝓁} : interpret-returns-clause-ran-goal {𝓁}
+interpret-returns-clause-ran known c e = elim known.match-decode_text.branch [
+      inl way ↦ absurd (grind (way.value-is, e))
+    | inr way ↦
+        let P = way.in-Some.field-0 in
+        let d = known.decode_text.ensures.some P way.in-Some.is in
+        let ec : way.run-c.result ≡ c = grind (way.value-is, e) in
+        ( pv P
+        , ( d.0 ∙ ap (λ z. z * 8) (sym (plen-pv P))
+          , ( d.1
+            , subst (λ x. _ ≡ mhalt (cv x) (mv known.args.m.new)) ec way.run-c.ensures.value ) ) )
+    ]

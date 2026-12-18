@@ -1,0 +1,44 @@
+from RattleGenerated.Prelude use ThisTarget
+mod Report ⦃this_target : ThisTarget⦄ where
+
+from RattleGenerated.Prelude use List, ℕ, ◌≡◌
+from std.List use ◌++◌, append_assoc, append-nil
+from std.Path use ap, subst, sym, ◌∙◌
+from Rattle.core.specs.Lemmas.Traits.Clone use equal_clones
+from Rattle.svm.crate.needs use report-returns-goal
+from Rattle.svm.crate.proofs.Vm use at-some
+
+pub report-returns {𝓁} : report-returns-goal {𝓁}
+report-returns known =
+    let r0 = at-some known.args.m.now.regs 0 known.element-m-regs.value known.element-m-regs.is in
+    let r1 = at-some known.args.m.now.regs 1 known.element-m-regs-2.value known.element-m-regs-2.is in
+    let r2 = at-some known.args.m.now.regs 2 known.element-m-regs-3.value known.element-m-regs-3.is in
+    let r3 = at-some known.args.m.now.regs 3 known.element-m-regs-4.value known.element-m-regs-4.is in
+    let r4 = at-some known.args.m.now.regs 4 known.element-m-regs-5.value known.element-m-regs-5.is in
+    let r5 = at-some known.args.m.now.regs 5 known.element-m-regs-6.value known.element-m-regs-6.is in
+    let r6 = at-some known.args.m.now.regs 6 known.element-m-regs-7.value known.element-m-regs-7.is in
+    let r7 = at-some known.args.m.now.regs 7 known.element-m-regs-8.value known.element-m-regs-8.is in
+    let r8 = at-some known.args.m.now.regs 8 known.element-m-regs-9.value known.element-m-regs-9.is in
+    let r9 = at-some known.args.m.now.regs 9 known.element-m-regs-10.value known.element-m-regs-10.is in
+    let r10 = at-some known.args.m.now.regs 10 known.element-m-regs-11.value known.element-m-regs-11.is in
+    let a1 = known.extend_from_slice.ensures.value in
+    let a2 = known.extend_from_slice-2.ensures.value in
+    let a3 = known.extend_from_slice-3.ensures.value in
+    let c1 : a1.0 ≡ known.args.m.now.st.bytes = equal_clones _ _ a1.1 ∙ known.deref.ensures.value in
+    let c2 : a2.0 ≡ known.args.m.now.hp.bytes = equal_clones _ _ a2.1 ∙ known.deref-2.ensures.value in
+    let c3 : a3.0 ≡ known.args.m.now.inp.bytes = equal_clones _ _ a3.1 ∙ known.deref-3.ensures.value in
+    grind (append_assoc, append-nil, r0, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, a1.2, a2.2, a3.2, c1, c2, c3,
+           known.new-out.ensures.value, known.push.ensures.value, known.code_byte.ensures.value,
+           known.push_u64.ensures.value,
+           known.push_u64-2.ensures.value,
+           known.push_u64-3.ensures.value,
+           known.push_u64-4.ensures.value,
+           known.push_u64-5.ensures.value,
+           known.push_u64-6.ensures.value,
+           known.push_u64-7.ensures.value,
+           known.push_u64-8.ensures.value,
+           known.push_u64-9.ensures.value,
+           known.push_u64-10.ensures.value,
+           known.push_u64-11.ensures.value,
+           known.push_u64-12.ensures.value,
+           known.push_u64-13.ensures.value)

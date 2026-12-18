@@ -1,0 +1,76 @@
+-- What the executable reads and prints, as plain functions of byte lists.
+from Prim.Native.Nat use ℕ, suc, zero, ◌+◌, ◌*◌, ◌^◌, ◌%◌, ◌/◌, ◌≤◌, ◌<◌
+from std.List use List, [], ◌∷◌, ◌++◌
+from native.List use length
+from std.Path use ◌≡◌
+from ml.Base.Data use Bool, false, true
+from Rattle.svm.types use Code, Ok, OutOfCompute, AccessViolation, ExecutionOverrun
+from Binding.State use at
+from Binding.Model use MState, le8, eqb, ifb, leb
+from Prim.Native.Nat use ◌-◌
+use RattleGenerated.Prelude as RO
+
+-- A word's 8 bytes, little-endian.
+abbrev pub bytes8 : ℕ → List ℕ
+bytes8 v = v % 2 ^ 8 ∷ v / 2 ^ 8 % 2 ^ 8 ∷ v / 2 ^ 16 % 2 ^ 8 ∷ v / 2 ^ 24 % 2 ^ 8
+    ∷ v / 2 ^ 32 % 2 ^ 8 ∷ v / 2 ^ 40 % 2 ^ 8 ∷ v / 2 ^ 48 % 2 ^ 8 ∷ v / 2 ^ 56 % 2 ^ 8 ∷ []
+
+-- The exit code's byte: 0 ok, 1 out of compute, 2 access violation, 3 execution overrun.
+abbrev pub code_byte : Code → ℕ
+code_byte Ok = 0
+code_byte OutOfCompute = 1
+code_byte AccessViolation = 2
+code_byte ExecutionOverrun = 3
+
+-- The observation printed for a halted machine: exit code, cu, pc, r0..r10, then the bytes of the
+-- stack, heap and input regions (rodata is never written).
+abbrev pub render : Code → MState → List ℕ
+render c M = code_byte c ∷ (bytes8 M.cu ++ (bytes8 M.pc ++ (bytes8 (at M.regs 0) ++ (bytes8 (at M.regs 1)
+    ++ (bytes8 (at M.regs 2) ++ (bytes8 (at M.regs 3) ++ (bytes8 (at M.regs 4) ++ (bytes8 (at M.regs 5)
+    ++ (bytes8 (at M.regs 6) ++ (bytes8 (at M.regs 7) ++ (bytes8 (at M.regs 8) ++ (bytes8 (at M.regs 9)
+    ++ (bytes8 (at M.regs 10) ++ (M.st.1.0 ++ (M.hp.1.0 ++ M.inp.1.0)))))))))))))))
+
+-- A flag byte: nonzero means writable.
+abbrev pub nz : ℕ → Bool
+nz b = ifb (eqb b 0) false true
+
+-- The initial machine read from a 140-byte header h and the four regions' bytes: cu at 0, pc at 8,
+-- r0..r10 at 16..96, the starts of rodata, stack, heap and input at 104, 112, 120, 128 (each 8 bytes,
+-- little-endian), and their writable flags at 136..139.
+abbrev pub mk : List ℕ → List ℕ → List ℕ → List ℕ → List ℕ → MState
+mk h ro st hp inp = record {
+    regs = le8 h 16 ∷ le8 h 24 ∷ le8 h 32 ∷ le8 h 40 ∷ le8 h 48 ∷ le8 h 56 ∷ le8 h 64 ∷ le8 h 72 ∷ le8 h 80
+        ∷ le8 h 88 ∷ le8 h 96 ∷ [];
+    pc = le8 h 8; cu = le8 h 0;
+    ro = (le8 h 104, (ro, nz (at h 136)));
+    st = (le8 h 112, (st, nz (at h 137)));
+    hp = (le8 h 120, (hp, nz (at h 138)));
+    inp = (le8 h 128, (inp, nz (at h 139))) }
+
+-- A hex digit's value ('0'-'9', 'a'-'f'), or 16 for any other byte.
+abbrev pub hv : ℕ → ℕ
+hv c = ifb (leb 48 c) (ifb (leb c 57) (c - 48) (ifb (leb 97 c) (ifb (leb c 102) (c - 87) 16) 16)) 16
+
+abbrev pub ocons : ℕ → RO.Option (List ℕ) → RO.Option (List ℕ)
+ocons x RO.None = RO.None
+ocons x (RO.Some t) = RO.Some (x ∷ t)
+
+-- Lowercase hex text to bytes: two digits per byte; None on an odd length or a non-digit.
+abbrev pub unhex : List ℕ → RO.Option (List ℕ)
+unhex [] = RO.Some []
+unhex (a ∷ []) = RO.None
+unhex (a ∷ b ∷ r) = ifb (leb 16 (hv a)) RO.None (ifb (leb 16 (hv b)) RO.None (ocons (hv a * 16 + hv b) (unhex r)))
+
+-- A digit's lowercase character.
+abbrev pub dg : ℕ → ℕ
+dg n = ifb (leb n 9) (48 + n) (87 + n)
+
+-- Bytes to lowercase hex text.
+abbrev pub hexs : List ℕ → List ℕ
+hexs [] = []
+hexs (b ∷ r) = dg (b / 16) ∷ (dg (b % 16) ∷ hexs r)
+
+-- Bytes already decoded, put in front of a decoding of the rest.
+abbrev pub prepend : List ℕ → RO.Option (List ℕ) → RO.Option (List ℕ)
+prepend out RO.None = RO.None
+prepend out (RO.Some t) = RO.Some (out ++ t)

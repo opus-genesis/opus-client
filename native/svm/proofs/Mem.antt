@@ -6,7 +6,7 @@ from RattleGenerated.Prelude use
     Bool, List, None, Option, Some, [], false, true, ℕ, ◌+◌, ◌-◌, ◌<◌, ◌∷◌, ◌≡◌, ◌≤◌, ◌⊎◌, inl, inr, refl, leb, length
 from std.Path use ap, subst, sym, ◌∙◌
 from Binding.State use at
-from Rattle.svm.crate.needs use eq64-returns-goal, read8-returns-goal, fits-returns-then-a-start-goal, fits-returns-then-off-n-goal, fits-returns-goal
+from Rattle.svm.crate.needs use byte_at-returns-goal, eq64-returns-goal, read8-returns-goal, fits-returns-then-a-start-goal, fits-returns-then-off-n-goal, fits-returns-goal
 from Rattle.svm.crate.proofs.Vm use mleb-t, mleb-f, meqb-t, meqb-f, len-length, at-some
 from native.List use get_elem?
 
@@ -67,3 +67,8 @@ eq64-returns known =
     | inr (inl h) ↦ grind (meqb-f known.args.a known.args.b (λ q. absurd (omega)))
     | inr (inr h) ↦ grind (meqb-f known.args.a known.args.b (λ q. absurd (omega)))
     ]
+
+pub byte_at-returns {𝓁} : byte_at-returns-goal {𝓁}
+byte_at-returns known =
+    sym (at-some known.args.h.now known.args.k known.element-value.value
+      (subst (λ s. get_elem? s known.args.k ≡ Some known.element-value.value) known.deref.ensures.value known.element-value.is))

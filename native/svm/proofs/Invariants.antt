@@ -3,7 +3,9 @@ mod invariants ⦃this_target : ThisTarget⦄ where
 
 from Prim.Native.Nat use suc
 from RattleGenerated.Prelude use ◌≡◌, ◌+◌
-from Rattle.svm.crate.given use run-given, decode_text-given
+from Rattle.svm.crate.given use run-given, decode_text-given, unhex-given, hex-given
+use Rattle.svm.specs.Wire as W
+from std.List use ◌++◌
 from RattleGenerated.Prelude use length, ◌*◌, ◌-◌, ◌≤◌
 from Rattle.svm.specs.Vm use mv, pv, Decodes
 from Binding.Run use mrun, meas
@@ -19,4 +21,15 @@ abbrev pub decode_text {𝓁} : decode_text-given {𝓁, _}
 decode_text = record {
   loop-k = λ now. (length now.prog ≡ now.k) × ((now.k ≤ now.n) × ((now.n * 8 ≡ length now.text.now) × Decodes now.text.now (pv now.prog)));
   loop-k-measure = λ now. now.n - now.k;
+}
+
+abbrev pub unhex {𝓁} : unhex-given {𝓁, _}
+unhex = record {
+  loop-rest = λ now. W.unhex now.args.text.now ≡ W.prepend now.out (W.unhex now.rest.now);
+  loop-rest-measure = λ now. length now.rest;
+}
+
+abbrev pub hex {𝓁} : hex-given {𝓁, _}
+hex = record {
+  loop-b = λ now. now.out ++ W.hexs now.b-iterator ≡ W.hexs now.bytes.now;
 }
