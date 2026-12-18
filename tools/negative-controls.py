@@ -59,6 +59,10 @@ CONTROLS = [
     ('run: any positive fuel is stable', 'src/Run.antt',
      '    → (n m : ℕ) (st : VmState) (M : MState) → SRel st M → meas M < n → meas M < m',
      '    → (n m : ℕ) (st : VmState) (M : MState) → SRel st M → 0 < n → 0 < m', 'fuel-stable'),
+    ('spec state with cu off by one', 'src/Init.antt',
+     '(record { to_u_int64 = UInt64-of_nat M.cu })', '(record { to_u_int64 = UInt64-of_nat (M.cu + 1) })', 'spec-of-rel'),
+    ('observation reads the heap for the stack', 'src/Obs.antt',
+     "(bl s.mem.stack.data' ++ (bl s.mem.heap.data'", "(bl s.mem.heap.data' ++ (bl s.mem.heap.data'", 'obs-rel'),
 ]
 
 

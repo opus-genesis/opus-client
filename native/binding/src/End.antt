@@ -1,0 +1,47 @@
+-- The end-to-end statement behind the executable, in the specification's terms.
+--
+-- In plain language: take a v3 program prog whose instruction table encodes the model program P
+-- (Encodes), and any in-range implementation state M (Fits; every Rattle machine is, svm fits_widths).
+-- Let the spec start from spec-of M (same registers, pc, cu bits, regions, no call frames). If the
+-- model's run of P from M at fuel meas M + 1 halts with code c in state M' (svm interpret's contract
+-- says the executable's run does exactly this), then the spec's runFuel with fuel toNat(cu) + 1 halts
+-- with the same code c in a state s' whose observation sobs s' (cu, pc, r0..r10, stack, heap, input
+-- bytes) equals the model's mobs M', which is what the executable prints after the code; and every
+-- larger fuel gives the spec the same outcome.
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌<◌, ◌≤◌
+from std.Path use ap, refl, subst, sym, ◌∙◌, ◌≡◌
+from std.List use List
+from ml.LeanSvmJit.Sbpf use VerifiedProgram, Version-v3-con
+from ml.LeanSvmJit.SbpfSem use run_fuel, SyscallHandler, VmState, StepOutcome, StepOutcome-cont-con, StepOutcome-halt-con, ExitCode
+from ml.Init.Data.Int.Basic use Int-to_nat
+from ml.Init.Data.SInt.Basic use Int64-to_int
+from Binding.Model use MState, MInsn, MOut, mcont, mhalt
+from Binding.StepRel use SRel, OutRel
+from Binding.OneStep use Encodes
+from Binding.Run use mrun, meas, spike-run
+from Binding.Init use spec-of, spec-of-rel, Fits
+from Binding.Obs use sobs, mobs, obs-rel
+
+abbrev pub budget : VmState → ℕ
+budget s = suc (Int-to_nat (Int64-to_int s.cu))
+
+halt-of : (o : StepOutcome) (c : ExitCode) (M' : MState) → OutRel o (mhalt c M')
+    → (s' : VmState) × ((o ≡ StepOutcome-halt-con c s') × (sobs s' ≡ mobs M'))
+halt-of (StepOutcome-cont-con s) c M' r = elim r [ ]
+halt-of (StepOutcome-halt-con c' s) c M' r = (s, (ap (λ x. StepOutcome-halt-con x s) r.0, obs-rel s M' r.1))
+
+pub end-to-end : (prog : VerifiedProgram) (sys : SyscallHandler) (P : List MInsn)
+    → prog.version ≡ Version-v3-con → Encodes prog P
+    → (M : MState) → Fits M → (c : ExitCode) (M' : MState) → mrun (meas M + 1) P M ≡ mhalt c M'
+    → ((s' : VmState) × ((run_fuel prog sys (budget (spec-of M)) (spec-of M) ≡ StepOutcome-halt-con c s') × (sobs s' ≡ mobs M')))
+      × ((n : ℕ) → budget (spec-of M) ≤ n → run_fuel prog sys n (spec-of M) ≡ run_fuel prog sys (budget (spec-of M)) (spec-of M))
+end-to-end prog sys P ev E M f c M' e =
+    let R = spec-of-rel M f in
+    let both = spike-run prog sys P ev E (spec-of M) M R in
+    let e1 : mrun (suc (meas M)) P M ≡ mhalt c M' = ap (λ k. mrun k P M) (s1 (meas M)) ∙ e in
+    ( halt-of _ c M' (subst (OutRel (run_fuel prog sys (budget (spec-of M)) (spec-of M))) e1 both.0)
+    , both.1 )
+  where
+    s1 : (k : ℕ) → suc k ≡ k + 1
+    s1 k = omega

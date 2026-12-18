@@ -3,11 +3,11 @@ mod Mem ⦃this_target : ThisTarget⦄ where
 
 from Prim.Native.Nat use suc, zero
 from RattleGenerated.Prelude use
-    Bool, List, None, Option, Some, [], false, true, ℕ, ◌+◌, ◌-◌, ◌<◌, ◌∷◌, ◌≡◌, ◌≤◌, ◌⊎◌, inl, inr, refl, leb, length
+    Bool, List, None, Option, Some, [], false, true, ℕ, ◌+◌, ◌-◌, ◌<◌, ◌∷◌, ◌≡◌, ◌≤◌, ◌⊎◌, ◌^◌, inl, inr, refl, leb, length
 from std.Path use ap, subst, sym, ◌∙◌
 from Binding.State use at
-from Rattle.svm.crate.needs use byte_at-returns-goal, eq64-returns-goal, read8-returns-goal, fits-returns-then-a-start-goal, fits-returns-then-off-n-goal, fits-returns-goal
-from Rattle.svm.crate.proofs.Vm use mleb-t, mleb-f, meqb-t, meqb-f, len-length, at-some
+from Rattle.svm.crate.needs use fits_widths-returns-goal, bytes_fit-returns-goal, byte_at-returns-goal, eq64-returns-goal, read8-returns-goal, fits-returns-then-a-start-goal, fits-returns-then-off-n-goal, fits-returns-goal
+from Rattle.svm.crate.proofs.Vm use mleb-t, mleb-f, meqb-t, meqb-f, len-length, at-some, all-lt
 from native.List use get_elem?
 
 pub fits-returns-then-a-start {𝓁} : fits-returns-then-a-start-goal {𝓁}
@@ -72,3 +72,18 @@ pub byte_at-returns {𝓁} : byte_at-returns-goal {𝓁}
 byte_at-returns known =
     sym (at-some known.args.h.now known.args.k known.element-value.value
       (subst (λ s. get_elem? s known.args.k ≡ Some known.element-value.value) known.deref.ensures.value known.element-value.is))
+
+pub bytes_fit-returns {𝓁} : bytes_fit-returns-goal {𝓁}
+bytes_fit-returns known = all-lt (2 ^ 8) known.args.b.now known.ranges.b-facts.1
+
+pub fits_widths-returns {𝓁} : fits_widths-returns-goal {𝓁}
+fits_widths-returns known =
+    let m = known.args.m.old in
+    ( ( len-length m.regs ∙ known.ranges.m-regs-length
+      , ( all-lt (2 ^ 64) m.regs (λ i x h. known.ranges.m-regs-items i x h)
+        , ( known.ranges.m-cu
+          , ( (known.ranges.m-ro-start, known.bytes_fit.ensures.value)
+            , ( (known.ranges.m-st-start, known.bytes_fit-2.ensures.value)
+              , ( (known.ranges.m-hp-start, known.bytes_fit-3.ensures.value)
+                , (known.ranges.m-inp-start, known.bytes_fit-4.ensures.value) ) ) ) ) ) )
+    , known.end-m )

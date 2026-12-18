@@ -1,0 +1,76 @@
+-- A spec state for every implementation state whose numbers fit their machine widths, related to it
+-- by StateRel. This shows the relation the run theorem assumes is satisfiable for every machine the
+-- executable can build: registers as UInt64s, cu as the Int64 with those bits, no call frames, and
+-- each region with the same start, bytes and writable flag.
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌≤◌, ◌^◌
+from std.Path use ap, refl, subst, sym, ◌∙◌, ◌≡◌
+from std.List use List, [], ◌∷◌
+from ml.Init.Prelude use UInt64, UInt8, UInt8-of_nat, Array, Array-mk, ByteArray, ByteArray-mk, List-cons-con, List-nil-con, List-length
+from ml.Init.Data.UInt.BasicAux use UInt64-of_nat
+from ml.LeanSvmJit.SbpfSem use VmState, VmState-mk, MemRegion, MemRegion-mk, CallFrame
+from Binding.State use RegionM, RegionRel, StateRel, RegRel, at, len, u8-idx
+from Binding.Model use MState
+from Binding.StepRel use SRel
+from Binding.Regs use aget, aget-nth, nthw
+from Binding.Bytes use byte, bsize, nthv
+from Binding.Word use val-of_nat-lt
+from Binding.Alu use val
+use ml.Init.Prelude as P
+
+-- Every item of the list is below n.
+abbrev pub AllLt : ℕ → List ℕ → Type 0
+AllLt n [] = Unit {0}
+AllLt n (x ∷ xs) = (x < n) × AllLt n xs
+
+abbrev pub w64s : List ℕ → P.List {0} UInt64
+w64s [] = List-nil-con
+w64s (x ∷ xs) = List-cons-con (UInt64-of_nat x) (w64s xs)
+
+abbrev pub w8s : List ℕ → P.List {0} UInt8
+w8s [] = List-nil-con
+w8s (x ∷ xs) = List-cons-con (UInt8-of_nat x) (w8s xs)
+
+abbrev pub region-of : RegionM → MemRegion
+region-of r = MemRegion-mk (UInt64-of_nat r.0) (ByteArray-mk (Array-mk (w8s r.1.0))) r.1.1
+
+abbrev pub spec-of : MState → VmState
+spec-of M = VmState-mk (Array-mk (w64s M.regs)) M.pc (record { to_u_int64 = UInt64-of_nat M.cu }) (Array-mk List-nil-con)
+    (record { rodata = region-of M.ro; stack = region-of M.st; heap = region-of M.hp; input = region-of M.inp })
+
+-- The widths every Rattle machine has: 11 registers below 2^64, cu below 2^64, region starts below
+-- 2^64 and bytes below 2^8.
+abbrev pub RFits : RegionM → Type 0
+RFits r = (r.0 < 2 ^ 64) × AllLt (2 ^ 8) r.1.0
+
+abbrev pub Fits : MState → Type 0
+Fits M = (len M.regs ≡ 11) × (AllLt (2 ^ 64) M.regs × ((M.cu < 2 ^ 64)
+    × (RFits M.ro × (RFits M.st × (RFits M.hp × RFits M.inp)))))
+
+len-w64 : (L : List ℕ) → List-length (w64s L) ≡ len L
+len-w64 [] = refl
+len-w64 (x ∷ xs) = ap suc (len-w64 xs)
+
+len-w8 : (L : List ℕ) → List-length (w8s L) ≡ len L
+len-w8 [] = refl
+len-w8 (x ∷ xs) = ap suc (len-w8 xs)
+
+nth-w64 : (L : List ℕ) → AllLt (2 ^ 64) L → (i : ℕ) → nthw (w64s L) i ≡ at L i
+nth-w64 [] a i = refl
+nth-w64 (x ∷ xs) a zero = val-of_nat-lt x a.0
+nth-w64 (x ∷ xs) a (suc i) = nth-w64 xs a.1 i
+
+nth-w8 : (L : List ℕ) → AllLt (2 ^ 8) L → (i : ℕ) → nthv (w8s L) i ≡ at L i
+nth-w8 [] a i = refl
+nth-w8 (x ∷ xs) a zero = u8-idx x a.0
+nth-w8 (x ∷ xs) a (suc i) = nth-w8 xs a.1 i
+
+pub region-rel : (r : RegionM) → RFits r → RegionRel (region-of r) r
+region-rel r f = (val-of_nat-lt r.0 f.0, (refl, (len-w8 r.1.0, λ k. nth-w8 r.1.0 f.1 k)))
+
+-- Every in-range implementation state has a related spec state.
+pub spec-of-rel : (M : MState) → Fits M → SRel (spec-of M) M
+spec-of-rel M f =
+    ( (len-w64 M.regs ∙ f.0, (f.0, λ i h. aget-nth (Array-mk (w64s M.regs)) i ∙ nth-w64 M.regs f.1.0 i))
+    , (refl, (val-of_nat-lt M.cu f.1.1.0, (refl,
+      (region-rel M.ro f.1.1.1.0, (region-rel M.st f.1.1.1.1.0, (region-rel M.hp f.1.1.1.1.1.0, region-rel M.inp f.1.1.1.1.1.1)))))) )

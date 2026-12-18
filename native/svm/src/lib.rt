@@ -620,3 +620,26 @@ pub fn hex(bytes: &[u8]) -> Vec<u8>
     }
     out
 }
+
+ghost { from Binding.Init use Fits, AllLt };
+
+/// Every machine's numbers fit their widths (Binding.Init.Fits): 11 registers below 2^64, cu below
+/// 2^64, region starts below 2^64 and bytes below 2^8. So Binding.Init.spec-of gives a spec state
+/// related to it (spec-of-rel), and the run theorem applies to every machine this crate builds. The
+/// body does nothing; the contract is proved from the types alone.
+#[total]
+pub fn fits_widths(m: &mut Machine)
+    ensures { Fits (vm.mv m.old) × (m.new ≡ m.old) }
+{
+    bytes_fit(&m.ro.bytes);
+    bytes_fit(&m.st.bytes);
+    bytes_fit(&m.hp.bytes);
+    bytes_fit(&m.inp.bytes);
+}
+
+/// Every byte of a byte vector is below 2^8 (from the type alone).
+#[total]
+pub fn bytes_fit(b: &Vec<u8>)
+    ensures { AllLt (2 ^ 8) b.now }
+{
+}

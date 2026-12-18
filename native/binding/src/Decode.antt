@@ -20,7 +20,10 @@ from ml.Base.NatLaws use Nat-shift_right_native
 from ml.LeanSvmJit.Sbpf use read_u16_le, read_u32_le
 from Binding.Bits use Nat-land_native
 from Binding.Load use u8-lt, u16-le, u32-le, u32-lt
-from Binding.State use u8-idx
+from Binding.State use u8-idx, at
+from std.List use List
+from ml.Base.NatLaws use ble_of_le, Nat-mul_native, Nat-add_native
+from ml.Init.Prelude use Option
 from Binding.StepRel use u16-of, u32-of
 from Binding.Region use ite-true
 use native.Bits as B
@@ -224,3 +227,55 @@ dec-ok t pc h ins e = go (pick tbl (rawop t pc)) refl
         ∙ pick-ok tbl allq (rawop t pc) f ex t pc (rawr t pc % 16) (rawr t pc / 16) (rawo t pc) (rawi t pc)
         ∙ ap (λ z. Except-ok-con (enc z)) (some-inj _ ins (sym (ap (λ y. elim y as (λ _. Option MInsn) [ Option-none-con ↦ Option-none-con
             | Option-some-con g ↦ Option-some-con (g (rawr t pc % 16) (rawr t pc / 16) (rawo t pc) (rawi t pc)) ]) ex) ∙ e))
+
+-- The model decoder read off a byte list, as the Rattle decoder's contract states it (svm specs/Vm.antt
+-- dec_at), at slot k of bs.
+abbrev pub ldec : List ℕ → ℕ → Option MInsn
+ldec bs k = mdecode (at bs (k * 8)) (at bs (k * 8 + 1)) (at bs (k * 8 + 2) + at bs (k * 8 + 3) * 2 ^ 8)
+    (at bs (k * 8 + 4) + at bs (k * 8 + 5) * 2 ^ 8 + at bs (k * 8 + 6) * 2 ^ 16 + at bs (k * 8 + 7) * 2 ^ 24)
+
+mc : (p : ℕ) → 8 * p ≡ p * 8
+mc p = omega
+
+ac : (x y : ℕ) → y + x ≡ x + y
+ac x y = omega
+
+q3 : {p : ℕ} → p * 8 + 2 + 1 ≡ p * 8 + 3
+q3 = omega
+
+q5 : {p : ℕ} → p * 8 + 4 + 1 ≡ p * 8 + 5
+q5 = omega
+
+q6 : {p : ℕ} → p * 8 + 4 + 2 ≡ p * 8 + 6
+q6 = omega
+
+q7 : {p : ℕ} → p * 8 + 4 + 3 ≡ p * 8 + 7
+q7 = omega
+
+-- For a text whose bytes are the list bs: wherever the list reading of slot pc decodes to ins, the
+-- spec's decodeAt v3 on the text gives ok (enc ins).
+pub list-dec-ok : (t : ByteArray) (bs : List ℕ) → ((k : ℕ) → mb t k ≡ at bs k)
+    → (pc : ℕ) → pc * 8 + 8 ≤ ByteArray-size t
+    → (ins : MInsn) → ldec bs pc ≡ Option-some-con ins
+    → decode_at Version-v3-con t pc ≡ Except-ok-con (enc ins)
+list-dec-ok t bs eb pc h ins e =
+    let m8 : Nat-mul pc 8 ≡ pc * 8 = Nat-mul_native pc 8 ∙ mc pc in
+    let a1 : (x y : ℕ) → Nat-add x y ≡ x + y = λ x y. Nat-add_native x y ∙ ac x y in
+    let ix : (k : ℕ) → Nat-add (Nat-mul pc 8) k ≡ pc * 8 + k = λ k. a1 (Nat-mul pc 8) k ∙ ap (λ z. z + k) m8 in
+    let ix2 : (k l : ℕ) → Nat-add (Nat-add (Nat-mul pc 8) k) l ≡ pc * 8 + k + l =
+        λ k l. a1 (Nat-add (Nat-mul pc 8) k) l ∙ ap (λ z. z + l) (ix k) in
+    let g : (k : ℕ) (e : ℕ) → k ≡ e → mb t k ≡ at bs e = λ k e q. ap (mb t) q ∙ eb e in
+    let fop : rawop t pc ≡ at bs (pc * 8) = g _ _ m8 in
+    let fr : rawr t pc ≡ at bs (pc * 8 + 1) = g _ _ (ix 1) in
+    let fo : rawo t pc ≡ at bs (pc * 8 + 2) + at bs (pc * 8 + 3) * 2 ^ 8 =
+        let p2 = g _ _ (ix 2) in
+        let p3 = g _ _ (ix2 2 1 ∙ q3) in
+        λ j. p2 j + p3 j * 2 ^ 8 in
+    let fi : rawi t pc ≡ at bs (pc * 8 + 4) + at bs (pc * 8 + 5) * 2 ^ 8 + at bs (pc * 8 + 6) * 2 ^ 16 + at bs (pc * 8 + 7) * 2 ^ 24 =
+        let p4 = g _ _ (ix 4) in
+        let p5 = g _ _ (ix2 4 1 ∙ q5) in
+        let p6 = g _ _ (ix2 4 2 ∙ q6) in
+        let p7 = g _ _ (ix2 4 3 ∙ q7) in
+        λ j. p4 j + p5 j * 2 ^ 8 + p6 j * 2 ^ 16 + p7 j * 2 ^ 24 in
+    let f : mdecode (rawop t pc) (rawr t pc) (rawo t pc) (rawi t pc) ≡ ldec bs pc = λ j. mdecode (fop j) (fr j) (fo j) (fi j) in
+    dec-ok t pc (ble_of_le {a = Nat-add (Nat-mul pc 8) 8} {b = ByteArray-size t} (subst (λ z. z ≤ ByteArray-size t) (sym (Nat-add_native (Nat-mul pc 8) 8 ∙ ac (Nat-mul pc 8) 8 ∙ ap (λ z. z + 8) (Nat-mul_native pc 8 ∙ mc pc))) h)) ins (f ∙ e)

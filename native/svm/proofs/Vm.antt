@@ -9,6 +9,11 @@ from Binding.Model use leb, eqb, slot, plen, WF, MInsn
 from Rattle.svm.types use Insn
 from Rattle.svm.specs.Vm use iv, pv, AllWF, dec_at, Decodes, osome
 from Binding.Model use mdecode
+from Binding.Init use AllLt
+from Binding.Obs use mobs
+from Binding.Model use MState
+from Rattle.svm.types use Code
+from Rattle.svm.specs.Wire use render, code_byte
 from std.List use ◌++◌
 from std.Logic use ◌⊎◌, inl, inr
 from Prim.Native.Nat use ◌*◌
@@ -104,3 +109,11 @@ allwf-of (x ∷ xs) f = (f zero omega, allwf-of xs (λ k h. f (suc k) omega))
 
 pub decodes-allwf : (t : List ℕ) (P : List MInsn) → Decodes t P → AllWF P
 decodes-allwf t P D = allwf-of P (λ k h. (D k h).1)
+
+pub all-lt : (n : ℕ) (L : List ℕ) → ((i x : ℕ) → get_elem? L i ≡ Some x → x < n) → AllLt n L
+all-lt n [] f = tt
+all-lt n (x ∷ xs) f = (f zero x refl, all-lt n xs (λ i y h. f (suc i) y h))
+
+-- What the executable prints is the exit code's byte, then Binding.Obs.mobs of the final machine.
+pub render-mobs : (c : Code) (M : MState) → render c M ≡ code_byte c ∷ mobs M
+render-mobs c M = refl

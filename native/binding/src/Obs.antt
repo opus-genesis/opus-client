@@ -1,0 +1,61 @@
+-- What the executable prints after the exit code, read off a spec state (sobs) and off a model state
+-- (mobs): equal for related states. So the printed observation is a function of the spec's own final
+-- state.
+
+from Prim.Native.Nat use suc, zero, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌≤◌, ◌^◌
+from std.Path use ap, refl, subst, sym, ◌∙◌, ◌≡◌
+from std.List use List, [], ◌∷◌, ◌++◌
+from ml.Init.Prelude use UInt8, ByteArray, List-cons-con, List-nil-con, List-length
+from ml.Init.Data.UInt.BasicAux use UInt8-to_nat
+from ml.LeanSvmJit.SbpfSem use VmState
+from Binding.State use RegionM, RegionRel, at, len
+from Binding.Model use MState
+from Binding.StepRel use SRel
+from Binding.Regs use aget
+from Binding.Bytes use nthv
+from Binding.Alu use val
+use ml.Init.Prelude as P
+
+-- A word's 8 bytes, little-endian.
+abbrev pub b8 : ℕ → List ℕ
+b8 v = v % 2 ^ 8 ∷ v / 2 ^ 8 % 2 ^ 8 ∷ v / 2 ^ 16 % 2 ^ 8 ∷ v / 2 ^ 24 % 2 ^ 8
+    ∷ v / 2 ^ 32 % 2 ^ 8 ∷ v / 2 ^ 40 % 2 ^ 8 ∷ v / 2 ^ 48 % 2 ^ 8 ∷ v / 2 ^ 56 % 2 ^ 8 ∷ []
+
+abbrev pub mapv : P.List {0} UInt8 → List ℕ
+mapv List-nil-con = []
+mapv (List-cons-con x xs) = UInt8-to_nat x ∷ mapv xs
+
+abbrev pub bl : ByteArray → List ℕ
+bl b = mapv b.data'.to_list
+
+abbrev pub mobs : MState → List ℕ
+mobs M = b8 M.cu ++ (b8 M.pc ++ (b8 (at M.regs 0) ++ (b8 (at M.regs 1)
+    ++ (b8 (at M.regs 2) ++ (b8 (at M.regs 3) ++ (b8 (at M.regs 4) ++ (b8 (at M.regs 5)
+    ++ (b8 (at M.regs 6) ++ (b8 (at M.regs 7) ++ (b8 (at M.regs 8) ++ (b8 (at M.regs 9)
+    ++ (b8 (at M.regs 10) ++ (M.st.1.0 ++ (M.hp.1.0 ++ M.inp.1.0))))))))))))))
+
+-- The same observation read off the spec's state: cu's bits, pc, r0..r10, and the bytes of the stack,
+-- heap and input regions.
+abbrev pub sobs : VmState → List ℕ
+sobs s = b8 (val s.cu.to_u_int64) ++ (b8 s.pc ++ (b8 (val (aget s.regs 0)) ++ (b8 (val (aget s.regs 1))
+    ++ (b8 (val (aget s.regs 2)) ++ (b8 (val (aget s.regs 3)) ++ (b8 (val (aget s.regs 4)) ++ (b8 (val (aget s.regs 5))
+    ++ (b8 (val (aget s.regs 6)) ++ (b8 (val (aget s.regs 7)) ++ (b8 (val (aget s.regs 8)) ++ (b8 (val (aget s.regs 9))
+    ++ (b8 (val (aget s.regs 10)) ++ (bl s.mem.stack.data' ++ (bl s.mem.heap.data' ++ bl s.mem.input.data'))))))))))))))
+
+mapv-eq : (xs : P.List {0} UInt8) (ys : List ℕ) → List-length xs ≡ len ys → ((k : ℕ) → nthv xs k ≡ at ys k) → mapv xs ≡ ys
+mapv-eq List-nil-con [] l f = refl
+mapv-eq List-nil-con (y ∷ ys) l f = absurd omega
+mapv-eq (List-cons-con x xs) [] l f = absurd omega
+mapv-eq (List-cons-con x xs) (y ∷ ys) l f = λ j. (f zero j) ∷ (mapv-eq xs ys omega (λ k. f (suc k)) j)
+
+pub bl-rel : (r : _) (m : RegionM) → RegionRel r m → bl r.data' ≡ m.1.0
+bl-rel r m R = mapv-eq r.data'.data'.to_list m.1.0 R.1.1.0 R.1.1.1
+
+pub obs-rel : (s : VmState) (M : MState) → SRel s M → sobs s ≡ mobs M
+obs-rel s M R =
+    let g = λ (i : ℕ) (h : i < 11). R.0.1.1 i h in
+    λ j. b8 (R.1.1.0 j) ++ (b8 (R.1.0 j) ++ (b8 (g 0 omega j) ++ (b8 (g 1 omega j)
+    ++ (b8 (g 2 omega j) ++ (b8 (g 3 omega j) ++ (b8 (g 4 omega j) ++ (b8 (g 5 omega j)
+    ++ (b8 (g 6 omega j) ++ (b8 (g 7 omega j) ++ (b8 (g 8 omega j) ++ (b8 (g 9 omega j)
+    ++ (b8 (g 10 omega j) ++ (bl-rel _ M.st R.1.1.1.1.1.0 j ++ (bl-rel _ M.hp R.1.1.1.1.1.1.0 j
+    ++ bl-rel _ M.inp R.1.1.1.1.1.1.1 j))))))))))))))
