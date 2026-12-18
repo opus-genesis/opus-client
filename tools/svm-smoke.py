@@ -32,7 +32,7 @@ def header(cu, pc=0, regs=None, flags=(0, 1, 1, 1)):
 def run(text, hdr, ro=b'', st=b'', hp=b'', inp=b''):
     p = subprocess.run([BIN, text.hex(), hdr.hex(), ro.hex(), st.hex(), hp.hex(), inp.hex()],
                        capture_output=True, timeout=30)
-    return p.returncode, p.stdout.decode().strip()
+    return p.returncode, p.stdout
 
 
 def obs(code, cu, pc, regs, st=b'', hp=b'', inp=b''):
@@ -79,12 +79,30 @@ cases.append(('jeq-jne', ins(0xb7, 1, imm=3) + ins(0x15, 1, off=1, imm=3) + ins(
 cases.append(('refused', ins(0x04, 0, imm=1) + EXIT, header(9), {}, 3, ''))
 # a header of the wrong length: exit status 2.
 cases.append(('bad-header', EXIT, header(9)[:-1], {}, 2, ''))
+# wiring: distinguishable nonempty heap and input (sentinel bytes), one word stored only into input
+# at offset 4, so the input's sentinels survive on both sides of the write. Run once more with the
+# heap and input arguments swapped below: that must not meet the same expectation.
+HEAP_S = bytes(range(0xa0, 0xb0))
+INP_S = bytes(range(0xc0, 0xd0))
+WORD = 0x1122334455667788
+cases.append(('heap-input', ins(0x7b, 1, 2, off=4) + EXIT, header(10, regs=regs_with(r1=INP, r2=WORD)),
+              {'hp': HEAP_S, 'inp': INP_S},
+              0, obs(0, 8, 1, regs_with(r1=INP, r2=WORD), hp=HEAP_S, inp=INP_S[:4] + le(WORD) + INP_S[12:])))
 
+# Expected stdout, exactly: the hex observation and one newline on success, nothing otherwise.
 failed = 0
 for name, text, hdr, regions, want_status, want_out in cases:
     status, out = run(text, hdr, **regions)
-    ok = status == want_status and out == want_out
+    want = (want_out + '\n').encode() if want_status == 0 else b''
+    ok = status == want_status and out == want
     failed += not ok
-    print(('ok    ' if ok else 'FAIL  ') + name + ('' if ok else f'  status {status} want {want_status}\n  got  {out}\n  want {want_out}'))
-print(f'{len(cases) - failed} of {len(cases)} cases as expected')
+    print(('ok    ' if ok else 'FAIL  ') + name + ('' if ok else f'  status {status} want {want_status}\n  got  {out!r}\n  want {want!r}'))
+
+# Control: the heap-input case with the two region arguments swapped must miss its expectation.
+name, text, hdr, regions, want_status, want_out = cases[-1]
+status, out = run(text, hdr, hp=regions['inp'], inp=regions['hp'])
+swapped_differs = (status, out) != (want_status, (want_out + '\n').encode())
+print(('ok    ' if swapped_differs else 'FAIL  ') + 'heap-input with heap and input swapped differs from the expectation')
+failed += not swapped_differs
+print(f'{len(cases) + 1 - failed} of {len(cases) + 1} checks as expected (including the swap control)')
 sys.exit(1 if failed else 0)
