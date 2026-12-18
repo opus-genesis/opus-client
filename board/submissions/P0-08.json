@@ -1,0 +1,24 @@
+{
+  "id": "P0-08",
+  "context": "95a1888cd003f0fa533522aff1bb7f2280f73578551a59dddbd707224688512f",
+  "state": "submitted",
+  "commit": "0b07e7e84f7f49ce5972a1042fb59da52e9d77e7",
+  "summary": "The referee's proof runner, as a protected addition (4884587, its own commit): referee/run-proofs.sh REV resolves REV once to a full SHA, refuses unless vendor/rattle is at the active pin, moves any existing results/proofs.result aside before starting, checks the SHA out into a fresh git worktree (only vendor/ is linked in), runs antt check --no-cache on native/binding and bazel build //:svm //cli:svm_run with a fresh output base, no disk cache and no remote cache, requires exit 0 from every step, requires the verdict's axioms to be exactly ac, lem, eps and the executable to equal its verdict copy, writes a per-run record (results/runs/RUN: source, pin, statuses, executable and theorem digests, seconds, logs) and only then publishes proofs.result atomically in score.sh's existing format plus source, run and executable_sha256 lines. score.sh, targets.tsv and the ratchet are unchanged. Failing controls in tools/referee-controls.sh.",
+  "checks": [
+    "tools/run-logged.sh referee-run-2: referee/run-proofs.sh 0b07e7e: exit 0, passed, 127 s, run 20261218T233729Z-0b07e7e84f7f, executable sha256 f1ed57562eb3c6ea9d9cd1387e38e417a85615ff4ced6ea191832d6c8ec3e80d (identical to the worker's clean build at 6b2cd27)",
+    "referee/score.sh after that run: proofs 'all checked, from clean' under 3237c1496bb7566637d2bacf51c67d8c984d4e56; ledger project 0, inherited 15",
+    "tools/run-logged.sh referee-controls-2: tools/referee-controls.sh: 6 of 6 refused: empty results read 'not run'; a result from another Rattle commit reads stale; checked-not-clean does not count; an unknown revision exits 2 and publishes nothing; a wrong binding model (addi adds the immediate twice) fails with 'binding check exit 1'; a wrong crate body (unhex x*16+x) fails with 'bazel build exit 1'; in both the older proofs.result is moved aside and nothing is published",
+    "an earlier runner pass on f7cb97d (referee-run-1): exit 0, 134 s, same executable digest",
+    "python3 -B tools/svm-smoke.py on the verdict executable: 12 of 12, now comparing exact stdout bytes and exit status, with the heap/input wiring case and its swapped-argument control (review of 3c3cbfd)",
+    "referee/score.sh --ratchet: exit 0, but no floor is recorded, so nothing was compared"
+  ],
+  "artifacts": [
+    "referee/run-proofs.sh (protected commit 4884587)",
+    "referee/README.md (same commit)",
+    "tools/referee-controls.sh",
+    "tools/svm-smoke.py",
+    "results/proofs.result and results/runs/* are local, uncommitted, per referee/README"
+  ],
+  "limitations": "(1) These runs were made by the worker on the worker's machine: they test the runner, they are not an independent referee verdict. The card's goal needs the referee (owner or Codex) to run referee/run-proofs.sh on its own rig from its own vendor/ bootstrap. (2) Not isolated from the host: the worktree links the caller's vendor/ (including the bootstrapped rattle and antt binaries) and Bazel's repository cache under the user's home may still be shared; the output base, disk cache and remote cache are fresh or off. A VM or container is the stronger form (ENGINE 8.1 step 2). (3) Runner only for proofs; no fixture suite runner (P0-07 replay is separate). (4) The ratchet has no floor: initializing it is left to the owner (ENGINE 8.1 step 8); --update-ratchet was not run. (5) Controls not yet covered: replaced binary after build, axiom-allowance broadening, interrupted publication (the code paths exist: cmp, axiom set comparison, temp file plus mv). (6) Rattle is a research preview; the checker does not defend against hostile build files, so the runner must only be pointed at reviewed revisions.",
+  "cost": "About 35 agent minutes, 4 attempts (two control-script fixes: pipefail with grep -q, then requiring the failure reason); runner pass 127-134 s; controls 73 s."
+}

@@ -6,7 +6,7 @@ The agent updates this at the end of every session. Keep it short and current. A
 |---|---|
 | Last updated | 2026-12-19 (rig session) |
 | Phase | 0 |
-| Current step | Phase 0: P0-01 to P0-06 submitted (pending review; P0-06 partial); P0-07 / P0-08 next |
+| Current step | Phase 0: P0-01 to P0-06 and P0-08 submitted (pending review; P0-06 partial); P0-07 next |
 | Ticket in hand | phase0-feasibility |
 | Active Rattle commit | `3237c1496bb7566637d2bacf51c67d8c984d4e56` (see `PINS`) |
 | Rattle on build rig | yes: bootstrapped from scratch at the pin (stages 4 = 5), about 101 min; exit code not captured (unknown). Smoke test, exprc and x86 model pass |
@@ -42,6 +42,10 @@ phase suite                  pass / total                   reference
 ```
 
 ## Done so far
+
+- 2026-12-19, P0-08 (tested `0b07e7e`): protected referee proof runner `referee/run-proofs.sh`
+  (commit 4884587, for owner review); controls `tools/referee-controls.sh` 6/6 refused. Ratchet floor
+  not initialized (owner's call).
 
 - 2026-12-19, P0-06 (partial, tested `6b2cd27`): verified executable `//cli:svm_run` (sha256 f1ed5756…),
   library contracts against Binding.Model, `Binding.End.end-to-end` in spec terms. Gaps: driver has no
@@ -100,8 +104,7 @@ phase suite                  pass / total                   reference
 
 1. P0-07: replay the executable against the original Lean (lean-svm-jit) and Firedancer on nonempty
    v3 cases of the covered subset, with observation masks and held-out cases (tools/phase0 census).
-2. P0-08: referee runner (protected `referee/` additions in their own commits): clean proof check
-   writing `referee/results/proofs.result` with the active Rattle commit.
+2. P0-08 submitted; the referee should rerun `referee/run-proofs.sh` on its own rig.
 3. P0-06 follow-ups if time: driver I/O contract (as Rattle's echo), Encodes from verifyProgram.
 4. Feasibility clock: bootstrap finished 2026-12-18 20:06 UTC; about three working days, then P0-09.
 
@@ -120,3 +123,7 @@ phase suite                  pass / total                   reference
 - Reminder: `docs/OWNER.md` recommends a ruleset on `main` that blocks force pushes and deletions.
   Only the owner can set it.
 - Keep the earlier hand-written subset as a historical experiment. It has no role in the active correctness claim.
+
+## Protected changes for owner review
+
+- 4884587 `protected: add the referee proof runner (P0-08)`: referee/run-proofs.sh, referee/README.md (additive).

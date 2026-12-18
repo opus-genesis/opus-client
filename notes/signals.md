@@ -76,3 +76,13 @@ for the relay are appended here and pushed, newest last, using the issue's first
 - Gaps: driver has no functional contract; Encodes not derived from verifyProgram; outside-subset
   opcodes refused; no oracle comparison yet.
 - Next: P0-07 replay, P0-08 referee runner.
+
+[WORKER] CHECKPOINT | P0-08 | 0b07e7e
+- Protected commit 4884587 adds referee/run-proofs.sh (owner review listed in STATE). Fresh
+  worktree, fresh Bazel output base, no disk/remote cache, antt --no-cache, approved axiom set,
+  executable = verdict, per-run record, atomic publish; older proofs.result moved aside first.
+- Worker test run on 0b07e7e: passed, 127 s, executable sha256 f1ed5756...3e80d. 6 of 6 failing
+  controls refused (tools/referee-controls.sh). Ratchet floor left for the owner.
+- Review of 3c3cbfd addressed: svm-smoke now compares exact stdout bytes and status; heap-input case
+  with sentinels and a swapped-argument control; 12 of 12 on the same digest. Wiring check only.
+- Next: P0-07 replay.

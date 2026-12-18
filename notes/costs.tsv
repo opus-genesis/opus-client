@@ -30,3 +30,5 @@
 2026-12-19	p005-exec	0	3237c14	114	30	120	1.52	P0-05: Model (state, 14 forms, enc, WF, mstep), StepRel/Jcc (ALU and jump forms), Mem/Wr8/MemStep (first-fit load/store, exact 8-byte footprint), OneStep.step-ok (cu/overrun/run precedence); step-limit on offsetOf avoided via shape lemmas; lem+eps (eps via spec)
 2026-12-19	p005-decoder	0	3237c14	44	14	60	1.47	P0-05: tools/copy-body.py, DecodeBody, Decode (15 opcodes by refl, raw word fields, table inversion, dec-ok), Load.u16-le, COVERAGE.md, tools/negative-controls.py (10 of 10 refused, 32 s)
 2026-12-19	p006-run-exec	0	3237c14	62	40	200	126	Binding.Run (run-ok, fuel-stable, spike-run); Rattle exec/step/run/decoder/wire/report/hex and svm_run driver; clean build 126 s; smoke 10/10; ~200 min estimate
+2026-12-19	p006-end-to-end	0	3237c14	9	14	70	128	P0-06 Init/Obs/End/list-dec-ok/fits_widths; 429/429 clean 1.4 s; submission written
+2026-12-19	p008-referee-runner	0	3237c14	0	4	35	127	tooling: referee/run-proofs.sh + 6 controls; runner pass 127 s, controls 73 s
