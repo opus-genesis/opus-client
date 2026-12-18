@@ -1,0 +1,13 @@
+name = "rattle-svm-lean-oracle"
+version = "0.1.0"
+defaultTargets = ["lean-oracle"]
+
+# The original Lean semantics (lean-svm-jit, Apache-2.0) at the pin in PINS, used unmodified as an
+# outside observer. Nothing from it is copied here.
+[[require]]
+name = "«lean-svm-jit»"
+path = "../../vendor/lean-svm-jit"
+
+[[lean_exe]]
+name = "lean-oracle"
+root = "Oracle.Main"

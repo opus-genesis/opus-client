@@ -1,6 +1,6 @@
 # Harness
 
-The execution driver is planned. Its job is to run the implementation over pinned inputs and return typed observations to the independent referee. See the [engineering guide](../docs/ENGINE.md) for the proposed case, build, run and comparison records. The [source census and offline checks](../tools/phase0/README.md) do not run an interpreter.
+The fixture-suite driver is planned. The first comparison tool exists: [replay/](replay/README.md) runs the verified Rattle executable against the original Lean semantics ([lean-oracle/](lean-oracle/Oracle/Main.lean)) on named generated populations (P0-07). Its job is to run the implementation over pinned inputs and return typed observations to the independent referee. See the [engineering guide](../docs/ENGINE.md) for the proposed case, build, run and comparison records. The [source census and offline checks](../tools/phase0/README.md) do not run an interpreter.
 
 - One subcommand per suite in `referee/targets.tsv`.
 - Observable results are defined by the fixture formats: what each fixture records as the expected effect.

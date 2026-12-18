@@ -1,0 +1,14 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "«lean-svm-jit»",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../../vendor/lean-svm-jit",
+   "copy": false,
+   "configFile": "lakefile.toml"}],
+ "name": "«rattle-svm-lean-oracle»",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
