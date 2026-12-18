@@ -1,8 +1,15 @@
 -- How the crate's machine types are read as the implementation model (Binding.Model).
-from Prim.Native.Nat use ℕ
+from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌, ◌^◌, ◌%◌, ◌≤◌, ◌<◌
+from std.Logic use ◌⊎◌
+from native.List use length
+from std.Path use ◌≡◌
+from Binding.State use at
+from Binding.Model use mdecode, slot, plen
 from std.List use List, [], ◌∷◌
 from Rattle.svm.types use Code, Ok, OutOfCompute, AccessViolation, ExecutionOverrun, Status, Cont, Halt, Machine, Region, Insn, Addi, Addr, Subi, Subr, Movi, Movr, Ja, Jeqi, Jeqr, Jnei, Jner, Ldxdw, Stxdw, Exit
 from Binding.State use RegionM
+from ml.Init.Prelude use Option, Option-some-con, Option-none-con
+use RattleGenerated.Prelude as RO
 from ml.LeanSvmJit.SbpfSem use ExitCode, ExitCode-ok-con, ExitCode-out_of_compute-con, ExitCode-access_violation-con, ExitCode-execution_overrun-con
 from Binding.Model use WF, MOut, mcont, mhalt, MState, MInsn, addi, addr, subi, subr, movi, movr, ja, jeqi, jeqr, jnei, jner, ldxdw, stxdw, exit
 
@@ -46,3 +53,35 @@ pv (x ∷ xs) = iv x ∷ pv xs
 abbrev pub AllWF : List MInsn → Type 0
 AllWF [] = Unit {0}
 AllWF (x ∷ xs) = WF x × AllWF xs
+
+abbrev pub InsnV : Type 0
+InsnV = Insn
+
+abbrev pub MInsnV : Type 0
+MInsnV = MInsn
+
+abbrev pub osome : MInsn → Option MInsn
+osome x = Option-some-con x
+
+abbrev pub oiv : RO.Option Insn → Option MInsn
+oiv RO.None = Option-none-con
+oiv (RO.Some x) = Option-some-con (iv x)
+
+-- The model decoder on slot k of a text given as a byte list (the fields rawop, rawr, rawo, rawi of
+-- Binding.Decode, read from the list).
+abbrev pub dec_at : List ℕ → ℕ → Option MInsn
+dec_at t k = mdecode (at t (k * 8)) (at t (k * 8 + 1)) (at t (k * 8 + 2) + at t (k * 8 + 3) * 2 ^ 8)
+    (at t (k * 8 + 4) + at t (k * 8 + 5) * 2 ^ 8 + at t (k * 8 + 6) * 2 ^ 16 + at t (k * 8 + 7) * 2 ^ 24)
+
+-- Every slot of P is what the model decoder reads at that slot of t, and is well formed.
+abbrev pub Decodes : List ℕ → List MInsn → Type 0
+Decodes t P = (k : ℕ) → k < plen P → (dec_at t k ≡ osome (slot P k)) × WF (slot P k)
+
+abbrev pub Bad : Option MInsn → Type 0
+Bad Option-none-con = Unit {0}
+Bad (Option-some-con y) = ¬ (WF y)
+
+-- Why a text is refused: its length is not a multiple of 8, or some slot does not decode to a
+-- well-formed instruction.
+abbrev pub Refused : List ℕ → Type 0
+Refused t = (¬ (length t % 8 ≡ 0)) ⊎ ((k : ℕ) × ((k * 8 + 8 ≤ length t) × Bad (dec_at t k)))

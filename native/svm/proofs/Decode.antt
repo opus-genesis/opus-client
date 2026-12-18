@@ -1,0 +1,41 @@
+from RattleGenerated.Prelude use ThisTarget
+mod Decode ⦃this_target : ThisTarget⦄ where
+
+from RattleGenerated.Prelude use inl, inr
+from Rattle.svm.crate.needs use pick_op-returns-goal
+from Rattle.svm.crate.proofs.Vm use meqb-f
+
+pub pick_op-returns {𝓁} : pick_op-returns-goal {𝓁}
+pick_op-returns known = elim known.match-op.branch [
+      inl way ↦ grind_qf
+    | inr (inl way) ↦ grind_qf
+    | inr (inr (inl way)) ↦ grind_qf
+    | inr (inr (inr (inl way))) ↦ grind_qf
+    | inr (inr (inr (inr (inl way)))) ↦ grind_qf
+    | inr (inr (inr (inr (inr (inl way))))) ↦ grind_qf
+    | inr (inr (inr (inr (inr (inr (inl way)))))) ↦ grind_qf
+    | inr (inr (inr (inr (inr (inr (inr (inl way))))))) ↦ grind_qf
+    | inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))) ↦ grind_qf
+    | inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))) ↦ grind_qf
+    | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))))) ↦ grind_qf
+    | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))))) ↦ grind_qf
+    | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))))))) ↦ grind_qf
+    | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way))))))))))))) ↦ grind_qf
+    | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inl way)))))))))))))) ↦ grind_qf
+    | inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (inr (way))))))))))))))) ↦
+          grind (meqb-f known.args.op 7 (way.in_default.is.0),
+            meqb-f known.args.op 15 (way.in_default.is.1.0),
+            meqb-f known.args.op 23 (way.in_default.is.1.1.0),
+            meqb-f known.args.op 31 (way.in_default.is.1.1.1.0),
+            meqb-f known.args.op 183 (way.in_default.is.1.1.1.1.0),
+            meqb-f known.args.op 191 (way.in_default.is.1.1.1.1.1.0),
+            meqb-f known.args.op 5 (way.in_default.is.1.1.1.1.1.1.0),
+            meqb-f known.args.op 21 (way.in_default.is.1.1.1.1.1.1.1.0),
+            meqb-f known.args.op 29 (way.in_default.is.1.1.1.1.1.1.1.1.0),
+            meqb-f known.args.op 85 (way.in_default.is.1.1.1.1.1.1.1.1.1.0),
+            meqb-f known.args.op 93 (way.in_default.is.1.1.1.1.1.1.1.1.1.1.0),
+            meqb-f known.args.op 121 (way.in_default.is.1.1.1.1.1.1.1.1.1.1.1.0),
+            meqb-f known.args.op 123 (way.in_default.is.1.1.1.1.1.1.1.1.1.1.1.1.0),
+            meqb-f known.args.op 149 (way.in_default.is.1.1.1.1.1.1.1.1.1.1.1.1.1.0),
+            meqb-f known.args.op 157 (way.in_default.is.1.1.1.1.1.1.1.1.1.1.1.1.1.1.0), way.value-is)
+    ]

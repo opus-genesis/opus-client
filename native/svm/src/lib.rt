@@ -27,7 +27,7 @@ ghost { from Binding.Ints use sx32 as model_sx32, sx16 as model_sx16, jt as mode
 ghost { from Binding.State use at as model_at, put as model_put };
 ghost { use Rattle.svm.specs.Vm as vm };
 ghost { from Binding.Run use mrun, meas };
-ghost { from Binding.Model use mhalt, mstep, eqb as model_eqb, ifb, setreg, setpc, exec, WF, fits as model_fits, le8 as model_le8, wr8 as model_wr8, mload, mstore };
+ghost { from Binding.Model use mdecode, mhalt, mstep, eqb as model_eqb, ifb, setreg, setpc, exec, WF, fits as model_fits, le8 as model_le8, wr8 as model_wr8, mload, mstore };
 
 /// Sign extension of a 32-bit immediate to 64 bits: Binding.Ints.sx32 (the model's reading of the
 /// spec's `UInt64.ofInt (Int32.toInt imm)`).
@@ -348,4 +348,94 @@ pub fn run(prog: &Vec<Insn>, m: &mut Machine) -> Code
             }
         }
     }
+}
+
+/// The model's table decoder mdecode on one slot's fields: the instruction its opcode names, with
+/// d = r % 16 and s = r / 16, or None for any other opcode.
+#[total]
+pub fn pick_op(op: u8, r: u8, o: u16, i: u32) -> Option<Insn>
+    ensures { vm.oiv result ≡ mdecode op r o i }
+{
+    let d = r % 16;
+    let s = r / 16;
+    match op {
+        0x07 => Some(Insn::Addi(d, i)),
+        0x0f => Some(Insn::Addr(d, s)),
+        0x17 => Some(Insn::Subi(d, i)),
+        0x1f => Some(Insn::Subr(d, s)),
+        0xb7 => Some(Insn::Movi(d, i)),
+        0xbf => Some(Insn::Movr(d, s)),
+        0x05 => Some(Insn::Ja(o)),
+        0x15 => Some(Insn::Jeqi(d, o, i)),
+        0x1d => Some(Insn::Jeqr(d, s, o)),
+        0x55 => Some(Insn::Jnei(d, o, i)),
+        0x5d => Some(Insn::Jner(d, s, o)),
+        0x79 => Some(Insn::Ldxdw(d, s, o)),
+        0x7b => Some(Insn::Stxdw(d, s, o)),
+        0x95 => Some(Insn::Exit),
+        0x9d => Some(Insn::Exit),
+        _ => None,
+    }
+}
+
+/// Whether an instruction is well formed: its registers are below 11 (the other bounds hold by type).
+#[total]
+pub fn well_formed(x: &Insn) -> bool
+    ensures yes { result ≡ true → WF (vm.iv x.now) }
+    ensures no { result ≡ false → ¬ (WF (vm.iv x.now)) }
+{
+    match x {
+        Insn::Addi(d, _) => *d < 11,
+        Insn::Addr(d, s) => *d < 11 && *s < 11,
+        Insn::Subi(d, _) => *d < 11,
+        Insn::Subr(d, s) => *d < 11 && *s < 11,
+        Insn::Movi(d, _) => *d < 11,
+        Insn::Movr(d, s) => *d < 11 && *s < 11,
+        Insn::Ja(_) => true,
+        Insn::Jeqi(d, _, _) => *d < 11,
+        Insn::Jeqr(d, s, _) => *d < 11 && *s < 11,
+        Insn::Jnei(d, _, _) => *d < 11,
+        Insn::Jner(d, s, _) => *d < 11 && *s < 11,
+        Insn::Ldxdw(d, s, _) => *d < 11 && *s < 11,
+        Insn::Stxdw(d, s, _) => *d < 11 && *s < 11,
+        Insn::Exit => true,
+    }
+}
+
+/// Decodes a text into a program. In plain language: Some P means the text has 8 bytes per slot of
+/// P, and every slot of P is what the model decoder reads at that slot and is well formed (so the
+/// whole program satisfies `step`'s and `run`'s precondition). None means the text is refused: its
+/// length is not a multiple of 8, or some slot is not a well-formed instruction of the subset.
+#[total]
+pub fn decode_text(text: &[u8]) -> Option<Vec<Insn>>
+    ensures some { (P : List vm.InsnV) → result ≡ Some P → (length text.now ≡ length P * 8) × vm.Decodes text.now (vm.pv P) }
+    ensures none { result ≡ None → vm.Refused text.now }
+{
+    if text.len() % 8 != 0 {
+        return None;
+    }
+    let n = text.len() / 8;
+    let mut prog = Vec::new();
+    let mut k = 0;
+    while k < n {
+        let b = k * 8;
+        let op = text[b];
+        let r = text[b + 1];
+        let o = (text[b + 2] as u16) + (text[b + 3] as u16) * 0x100;
+        let i = (text[b + 4] as u32) + (text[b + 5] as u32) * 0x100 + (text[b + 6] as u32) * 0x1_0000 + (text[b + 7] as u32) * 0x100_0000;
+        match pick_op(op, r, o, i) {
+            Some(x) => {
+                if well_formed(&x) {
+                    prog.push(x);
+                } else {
+                    return None;
+                }
+            }
+            None => {
+                return None;
+            }
+        }
+        k += 1;
+    }
+    Some(prog)
 }

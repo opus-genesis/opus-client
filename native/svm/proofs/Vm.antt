@@ -7,7 +7,11 @@ from native.List use get_elem?
 from std.Path use ap, subst, sym, ◌∙◌
 from Binding.Model use leb, eqb, slot, plen, WF, MInsn
 from Rattle.svm.types use Insn
-from Rattle.svm.specs.Vm use iv, pv, AllWF
+from Rattle.svm.specs.Vm use iv, pv, AllWF, dec_at, Decodes, osome
+from Binding.Model use mdecode
+from std.List use ◌++◌
+from std.Logic use ◌⊎◌, inl, inr
+from Prim.Native.Nat use ◌*◌
 from Binding.State use at, len
 from RattleGenerated.Prelude use length
 
@@ -55,3 +59,41 @@ pub allwf-slot : (P : List MInsn) → AllWF P → (k : ℕ) → k < plen P → W
 allwf-slot [] w k h = absurd omega
 allwf-slot (x ∷ xs) w zero h = w.0
 allwf-slot (x ∷ xs) w (suc k) h = allwf-slot xs w.1 k omega
+
+pub fields : (t : List ℕ) (k b v0 v1 v2 v3 v4 v5 v6 v7 : ℕ) → b ≡ k * 8
+    → get_elem? t b ≡ Some v0 → get_elem? t (b + 1) ≡ Some v1 → get_elem? t (b + 2) ≡ Some v2
+    → get_elem? t (b + 3) ≡ Some v3 → get_elem? t (b + 4) ≡ Some v4 → get_elem? t (b + 5) ≡ Some v5
+    → get_elem? t (b + 6) ≡ Some v6 → get_elem? t (b + 7) ≡ Some v7
+    → dec_at t k ≡ mdecode v0 v1 (v2 + v3 * 256) (v4 + v5 * 256 + v6 * 65536 + v7 * 16777216)
+fields t k b v0 v1 v2 v3 v4 v5 v6 v7 eb e0 e1 e2 e3 e4 e5 e6 e7 =
+    subst (λ c. dec_at t k ≡ mdecode (at t c) (at t (c + 1)) (at t (c + 2) + at t (c + 3) * 256)
+                 (at t (c + 4) + at t (c + 5) * 256 + at t (c + 6) * 65536 + at t (c + 7) * 16777216)) (sym eb) refl
+    ∙ grind (at-some t b v0 e0, at-some t (b + 1) v1 e1, at-some t (b + 2) v2 e2, at-some t (b + 3) v3 e3,
+             at-some t (b + 4) v4 e4, at-some t (b + 5) v5 e5, at-some t (b + 6) v6 e6, at-some t (b + 7) v7 e7)
+
+pub pv-snoc : (xs : List Insn) (x : Insn) → pv (xs ++ [ x ]) ≡ pv xs ++ [ iv x ]
+pv-snoc [] x = refl
+pv-snoc (y ∷ ys) x = ap (iv y ∷◌) (pv-snoc ys x)
+
+pub plen-snoc : (P : List MInsn) (y : MInsn) → plen (P ++ [ y ]) ≡ suc (plen P)
+plen-snoc [] y = refl
+plen-snoc (x ∷ xs) y = ap suc (plen-snoc xs y)
+
+pub slot-snoc-lt : (P : List MInsn) (y : MInsn) (k : ℕ) → k < plen P → slot (P ++ [ y ]) k ≡ slot P k
+slot-snoc-lt [] y k h = absurd omega
+slot-snoc-lt (x ∷ xs) y zero h = refl
+slot-snoc-lt (x ∷ xs) y (suc k) h = slot-snoc-lt xs y k omega
+
+pub slot-snoc-eq : (P : List MInsn) (y : MInsn) → slot (P ++ [ y ]) (plen P) ≡ y
+slot-snoc-eq [] y = refl
+slot-snoc-eq (x ∷ xs) y = slot-snoc-eq xs y
+
+pub decodes-snoc : (t : List ℕ) (P : List MInsn) (y : MInsn) → Decodes t P → dec_at t (plen P) ≡ osome y → WF y
+    → Decodes t (P ++ [ y ])
+decodes-snoc t P y D e w k h =
+    let c : (k < plen P) ⊎ (k ≡ plen P) = grind (h, plen-snoc P y) in
+    elim c [
+      inl lt ↦ subst (λ z. (dec_at t k ≡ osome z) × WF z) (sym (slot-snoc-lt P y k lt)) (D k lt)
+    | inr eq ↦ subst (λ j. (dec_at t j ≡ osome (slot (P ++ [ y ]) j)) × WF (slot (P ++ [ y ]) j)) (sym eq)
+                 (subst (λ z. (dec_at t (plen P) ≡ osome z) × WF z) (sym (slot-snoc-eq P y)) (e, w))
+    ]

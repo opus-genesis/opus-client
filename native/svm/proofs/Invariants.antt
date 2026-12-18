@@ -3,8 +3,9 @@ mod invariants ⦃this_target : ThisTarget⦄ where
 
 from Prim.Native.Nat use suc
 from RattleGenerated.Prelude use ◌≡◌, ◌+◌
-from Rattle.svm.crate.given use run-given
-from Rattle.svm.specs.Vm use mv, pv
+from Rattle.svm.crate.given use run-given, decode_text-given
+from RattleGenerated.Prelude use length, ◌*◌, ◌-◌, ◌≤◌
+from Rattle.svm.specs.Vm use mv, pv, Decodes
 from Binding.Run use mrun, meas
 
 abbrev pub run {𝓁} : run-given {𝓁, _}
@@ -12,4 +13,10 @@ run = record {
   steps = λ now. mrun (meas (mv now.args.m.old) + 1) (pv now.prog.now) (mv now.args.m.old)
                ≡ mrun (meas (mv now.m.old) + 1) (pv now.prog.now) (mv now.m.old);
   steps-measure = λ now. meas (mv now.m);
+}
+
+abbrev pub decode_text {𝓁} : decode_text-given {𝓁, _}
+decode_text = record {
+  loop-k = λ now. (length now.prog ≡ now.k) × ((now.k ≤ now.n) × ((now.n * 8 ≡ length now.text.now) × Decodes now.text.now (pv now.prog)));
+  loop-k-measure = λ now. now.n - now.k;
 }

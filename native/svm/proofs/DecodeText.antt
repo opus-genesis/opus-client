@@ -1,0 +1,64 @@
+from RattleGenerated.Prelude use ThisTarget
+mod DecodeText ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, List, None, Option, Some, [], false, true, ℕ, ◌+◌, ◌-◌, ◌<◌, ◌∷◌, ◌≡◌, ◌≤◌, ◌⊎◌, ◌^◌, ◌*◌, ◌/◌, ◌%◌, inl, inr, refl, length
+from std.List use ◌++◌
+from native.List use get_elem?, lengths
+from std.Path use ap, subst, sym, ◌∙◌
+from ml.Init.Prelude use Option-none-con, Option-some-con
+from Rattle.svm.crate.needs use decode_text-returns-in-None-clause-none-goal, decode_text-returns-else-well_formed-clause-none-goal, decode_text-loop-k-preserved-goal
+from Rattle.svm.crate.proofs.Vm use fields, pv-snoc, plen-pv, decodes-snoc
+from Rattle.svm.specs.Vm use pv, iv, oiv, dec_at, Bad, Decodes
+from Binding.Model use plen
+
+pub decode_text-returns-in-None-clause-none {𝓁} : decode_text-returns-in-None-clause-none-goal {𝓁}
+decode_text-returns-in-None-clause-none known _ =
+    let t = known.args.text.now in
+    let k = known.loop-k.k in
+    let fld = fields t k known.b.result known.element-text.value known.element-text-2.value known.element-text-3.value
+        known.element-text-4.value known.element-text-5.value known.element-text-6.value known.element-text-7.value
+        known.element-text-8.value known.b.is known.element-text.is known.element-text-2.is known.element-text-3.is
+        known.element-text-4.is known.element-text-5.is known.element-text-6.is known.element-text-7.is known.element-text-8.is in
+    let eqn : dec_at t k ≡ oiv known.pick_op.result = grind (fld, known.o.is, known.i.is, known.pick_op.ensures.value) in
+    let none : dec_at t k ≡ Option-none-con = eqn ∙ ap oiv known.in-None.is in
+    let inv = known.loop-k.invariant in
+    inr (k, (grind (known.loop-k-test.is, inv.1.1.0, known.n.is), subst Bad (sym none) tt))
+
+pub decode_text-returns-else-well_formed-clause-none {𝓁} : decode_text-returns-else-well_formed-clause-none-goal {𝓁}
+decode_text-returns-else-well_formed-clause-none known _ =
+    let t = known.args.text.now in
+    let k = known.loop-k.k in
+    let fld = fields t k known.b.result known.element-text.value known.element-text-2.value known.element-text-3.value
+        known.element-text-4.value known.element-text-5.value known.element-text-6.value known.element-text-7.value
+        known.element-text-8.value known.b.is known.element-text.is known.element-text-2.is known.element-text-3.is
+        known.element-text-4.is known.element-text-5.is known.element-text-6.is known.element-text-7.is known.element-text-8.is in
+    let eqn : dec_at t k ≡ oiv known.pick_op.result = grind (fld, known.o.is, known.i.is, known.pick_op.ensures.value) in
+    let some : dec_at t k ≡ Option-some-con (iv known.in-Some.field-0) = eqn ∙ ap oiv known.in-Some.is in
+    let inv = known.loop-k.invariant in
+    inr (k, (grind (known.loop-k-test.is, inv.1.1.0, known.n.is),
+             subst Bad (sym some) (known.well_formed.ensures.no known.if-well_formed.is)))
+
+pub decode_text-loop-k-preserved {𝓁} : decode_text-loop-k-preserved-goal {𝓁}
+decode_text-loop-k-preserved known =
+    let t = known.args.text.now in
+    let k = known.loop-k.k in
+    let old = known.loop-k.prog in
+    let x = known.in-Some.field-0 in
+    let fld = fields t k known.b.result known.element-text.value known.element-text-2.value known.element-text-3.value
+        known.element-text-4.value known.element-text-5.value known.element-text-6.value known.element-text-7.value
+        known.element-text-8.value known.b.is known.element-text.is known.element-text-2.is known.element-text-3.is
+        known.element-text-4.is known.element-text-5.is known.element-text-6.is known.element-text-7.is known.element-text-8.is in
+    let eqn : dec_at t k ≡ oiv known.pick_op.result = grind (fld, known.o.is, known.i.is, known.pick_op.ensures.value) in
+    let some : dec_at t k ≡ Option-some-con (iv x) = eqn ∙ ap oiv known.in-Some.is in
+    let inv = known.loop-k.invariant in
+    let atlen : dec_at t (plen (pv old)) ≡ Option-some-con (iv x) =
+        subst (λ j. dec_at t j ≡ Option-some-con (iv x)) (sym (plen-pv old ∙ inv.0)) some in
+    let D : Decodes t (pv old ++ [ iv x ]) =
+        decodes-snoc t (pv old) (iv x) inv.1.1.1 atlen (known.well_formed.ensures.yes known.if-well_formed.is) in
+    let pe : known.borrow-push.new ≡ old ++ [ x ] = known.push.ensures.value in
+    ( grind (lengths, pe, inv.0, known.k.is)
+    , ( grind (known.loop-k-test.is, known.k.is)
+      , ( inv.1.1.0
+        , subst (λ L. Decodes t (pv L)) (sym pe) (subst (Decodes t) (sym (pv-snoc old x)) D) ) ) )

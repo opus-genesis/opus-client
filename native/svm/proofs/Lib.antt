@@ -3,5 +3,7 @@ pub mod Alu
 pub mod Vm
 pub mod Mem
 pub mod Step
+pub mod Decode
+pub mod DecodeText
 
 pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic

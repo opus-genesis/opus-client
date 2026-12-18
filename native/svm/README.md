@@ -80,8 +80,10 @@ Controls ran as temporary local edits, never committed.
 | `load`, `store` | the model's `mload` / `mstore` (first fitting region; writability; access violation leaves the machine unchanged) |
 | `exec` | one decoded instruction on a charged machine equals the model's `exec`, for every well-formed instruction |
 | `step` | equals the model's `mstep` (cu test, then overrun, then charge and exec), for every program whose instructions are well formed |
+| `pick_op`, `well_formed` | the model's table decoder `mdecode` exactly; registers below 11 |
+| `decode_text` | Some P: 8 bytes per slot, and each slot of P is what `mdecode` reads there (the fields of `Binding.Decode`'s `rawop`/`rawr`/`rawo`/`rawi`) and is well formed. None: the length is not a multiple of 8, or some slot is not a well-formed instruction of the subset (`specs/Vm.antt` `Refused`) |
 | `run` | loops `step` until a halt; the code and final machine are what the model's run gives with fuel toNat(cu) + 1 (`Binding.Run.mrun (meas M + 1)`); terminates by the budget |
 
 With `Binding.Run.spike-run` this links the implementation to the spec's `runFuel` for related states.
-Still open: decoding raw bytes into `Insn` in Rattle, building the initial `Machine` from the spec's
+Still open: building the initial `Machine` from the spec's
 state, an executable with I/O, and the final observations.
