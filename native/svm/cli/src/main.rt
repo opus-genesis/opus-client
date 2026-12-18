@@ -1,0 +1,55 @@
+//! svm_run: runs a program of the sBPF v3 subset on a machine given in hex on the command line.
+//!
+//! Usage: svm_run TEXT HEADER RODATA STACK HEAP INPUT, each argument lowercase hex.
+//! TEXT is the program, 8 bytes per instruction. HEADER is 140 bytes: cu, pc, r0..r10, the starts of
+//! the four regions (8 bytes each, little-endian) and their writable flags (1 byte each). The other
+//! four are the regions' bytes. On success it prints svm::report of the halted machine in hex and a
+//! newline, and exits 0. Exit 1: an argument is missing or not hex; 2: the header is not 140 bytes;
+//! 3: the program is refused (not a multiple of 8 bytes, or a slot outside the subset); 4: output failed.
+//!
+//! This driver is proved memory safe and free of undefined behaviour. It has no functional
+//! contract: the claims are those of svm::unhex, svm::machine_from, svm::interpret, svm::report and
+//! svm::hex, which it calls in that order.
+
+use std::env::{self, Args};
+use std::io::{self, Errno};
+use svm::{Code, Machine, hex, interpret, machine_from, report, unhex};
+
+const OUTPUT: u32 = 1;
+
+#[unconfined]
+fn next_hex(arguments: &mut Args) -> Option<Vec<u8>> {
+    match arguments.next_bytes() {
+        Some(text) => unhex(text),
+        None => None,
+    }
+}
+
+#[unconfined]
+fn write_all(mut bytes: &[u8]) -> Result<(), Errno> {
+    while bytes.len() > 0 {
+        let written = io::write(OUTPUT, bytes)?;
+        bytes = bytes.split_at(written).1;
+    }
+    Ok(())
+}
+
+#[unconfined]
+fn main() -> u8 {
+    let mut arguments = env::args();
+    let _path = arguments.next_bytes();
+    let Some(text) = next_hex(&mut arguments) else { return 1; };
+    let Some(header) = next_hex(&mut arguments) else { return 1; };
+    let Some(ro) = next_hex(&mut arguments) else { return 1; };
+    let Some(st) = next_hex(&mut arguments) else { return 1; };
+    let Some(hp) = next_hex(&mut arguments) else { return 1; };
+    let Some(inp) = next_hex(&mut arguments) else { return 1; };
+    let Some(mut m) = machine_from(&header, ro, st, hp, inp) else { return 2; };
+    let Some(code) = interpret(&text, &mut m) else { return 3; };
+    let mut out = hex(&report(&code, &m));
+    out.push(10);
+    match write_all(&out) {
+        Ok(()) => 0,
+        Err(_) => 4,
+    }
+}

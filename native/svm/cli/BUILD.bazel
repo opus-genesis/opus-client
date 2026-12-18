@@ -1,0 +1,17 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+# The command-line driver: reads hex arguments, calls the proved library, prints the observation.
+# Proved memory safe and free of undefined behaviour; it has no functional contract (see README).
+rattle_binary(
+    name = "svm_run",
+    axioms = [
+        "Prim.Axiom.ac",
+        "Prim.Axiom.lem",
+        "ml.Base.Choice.eps",
+    ],
+    logic = "//:svm_logic",
+    deps = [
+        "//:svm",
+        "@rattle//library/std",
+    ],
+)

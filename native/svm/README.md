@@ -87,3 +87,13 @@ Controls ran as temporary local edits, never committed.
 With `Binding.Run.spike-run` this links the implementation to the spec's `runFuel` for related states.
 Still open: building the initial `Machine` from the spec's
 state, an executable with I/O, and the final observations.
+
+### The executable (cli/, `//cli:svm_run`)
+
+`bazel build //cli:svm_run` proves the driver and writes `bazel-bin/cli/svm_run.verdict`, the verified
+executable (`bazel-bin/cli/svm_run` is a copy), and `svm_run.verdict.axioms` (ac, lem, eps: T2-T4).
+Usage and exit statuses are in `cli/src/main.rt`. The driver is `#[unconfined]` with no functional
+contract, as in Rattle's exprc example: the verdict says it is memory safe and has no undefined
+behaviour, and the functional claims are those of the library functions it calls in order
+(`unhex`, `machine_from`, `interpret`, `report`, `hex`). That the driver passes their results along
+correctly is checked by reading `main.rt` and by `tools/svm-smoke.py`, not proved.

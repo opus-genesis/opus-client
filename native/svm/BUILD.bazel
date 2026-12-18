@@ -13,6 +13,7 @@ rattle_logic(
         "//logic/ml": "ml",
         "//logic/binding": "Binding",
     },
+    visibility = ["//cli:__pkg__"],
 )
 
 # Approved inherited axioms (ledger T2-T4, owner decision 2026-12-18). What each theorem actually
@@ -25,5 +26,6 @@ rattle_library(
         "ml.Base.Choice.eps",
     ],
     logic = ":svm_logic",
+    visibility = ["//cli:__pkg__"],
     deps = ["@rattle//library/std"],
 )
