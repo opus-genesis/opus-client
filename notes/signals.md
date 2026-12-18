@@ -51,3 +51,17 @@ for the relay are appended here and pushed, newest last, using the issue's first
   Int.toNat (Int64.toInt cu)); spike-run (both, at fuel toNat cu + 1). Two new negative controls refused.
 - Not yet: the Rattle implementation of the model, a binary, a verdict, observables and I/O. Not submitted.
 - Next: Rattle step/run functions with contracts against Binding.Model, in native/svm.
+
+[WORKER] CHECKPOINT | P0-06 | 3c3cbfd
+- Evidence: clean build (bazel clean --expunge; bazel build //:svm //cli:svm_run) status 0, 126 s,
+  dirty=no. Verified executable native/svm/bazel-bin/cli/svm_run.verdict sha256
+  f1ed57562eb3c6ea9d9cd1387e38e417a85615ff4ced6ea191832d6c8ec3e80d; verdict axioms ac, lem, eps only
+  (T2-T4). tools/svm-smoke.py on that file: 10 of 10 hand-worked cases.
+- Claims (Rattle contracts, all #[total]): exec/step/run equal Binding.Model's exec/mstep/mrun at fuel
+  toNat(cu)+1; decode_text is exact against mdecode with stated refusals; machine_from, report,
+  unhex, hex equal specs/Wire.antt. Binding.Run links mrun to runFuel (run-ok, fuel-stable, spike-run).
+- Open through the executable: the driver has no functional contract (memory safety only, as in
+  exprc); Encodes not derived from verifyProgram; no spec-side VmState built from the input;
+  dec_at on lists vs decode_at on ByteArray not yet linked; frames=0 start only; printed observation
+  not yet proved equal to a function of the spec's final state. Not submitted.
+- Next: close the list/ByteArray and observation links, then submit P0-06 as partial with gaps.
