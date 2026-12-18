@@ -10,11 +10,12 @@ The referee decides what counts as progress. It is deliberately mechanical.
 | `targets.tsv` | The fixture suites, in ladder order, with the counts the Asymmetric Research model reports, for reference |
 | `score.sh` | Prints the scoreboard; `--ratchet` fails if any metric is worse than the recorded floor |
 | `ratchet.tsv` | The recorded floor. Written only by `score.sh`, never by hand |
-| `results/` | Result files from the referee's own run. Not committed |
+| `run-proofs.sh` | The proof runner: rebuilds one revision from clean in a fresh worktree and output base, and writes `results/proofs.result` only if every proof target checked |
+| `results/` | Result files from the referee's own run, and one record per run under `results/runs/`. Not committed |
 
 ## What exists today
 
-The host and score scripts are present. The independent result producer remains a Phase 0 deliverable. A clean checkout without results reads "not run". When no ratchet file exists, `--ratchet` reports that there is no floor and exits successfully. That gives no evidence of a clean check or an improvement.
+The host and score scripts are present, with the proof runner `run-proofs.sh` (added 2026-12-19 for P0-08; its failing controls are `tools/referee-controls.sh`). The runner for fixture suites remains to be built. A clean checkout without results reads "not run". When no ratchet file exists, `--ratchet` reports that there is no floor and exits successfully. That gives no evidence of a clean check or an improvement.
 
 The [contract board](../board/README.md), [development diagnostics](../tools/phase0/README.md) and agent reports cannot issue verdicts or promote scores. See [the engineering guide](../docs/ENGINE.md) for the proposed runner and negative controls.
 
