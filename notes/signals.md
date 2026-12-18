@@ -65,3 +65,14 @@ for the relay are appended here and pushed, newest last, using the issue's first
   dec_at on lists vs decode_at on ByteArray not yet linked; frames=0 start only; printed observation
   not yet proved equal to a function of the spec's final state. Not submitted.
 - Next: close the list/ByteArray and observation links, then submit P0-06 as partial with gaps.
+
+[WORKER] CHECKPOINT | P0-06 | 6b2cd27
+- Submitted as PARTIAL: board/submissions/P0-06.json; claim and gaps in native/svm/CLAIM.md.
+- Evidence: clean build of //:svm //cli:svm_run at 6b2cd27 (dirty=no) status 0, 128 s; verified
+  executable sha256 f1ed5756...3e80d (same as at 3c3cbfd); verdict axioms ac, lem, eps only; 429 of
+  429 binding declarations from clean; 16 of 16 negative controls refused; smoke 10 of 10.
+- New: Binding.End.end-to-end (runFuel from a spec start built from the machine halts with the same
+  code and the printed observation), spec-of-rel, obs-rel, list-dec-ok, fits_widths.
+- Gaps: driver has no functional contract; Encodes not derived from verifyProgram; outside-subset
+  opcodes refused; no oracle comparison yet.
+- Next: P0-07 replay, P0-08 referee runner.

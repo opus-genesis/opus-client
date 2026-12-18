@@ -6,7 +6,7 @@ The agent updates this at the end of every session. Keep it short and current. A
 |---|---|
 | Last updated | 2026-12-19 (rig session) |
 | Phase | 0 |
-| Current step | Phase 0: P0-01 to P0-05 submitted (pending review); P0-06 in progress (verified executable at 3c3cbfd, gaps open) |
+| Current step | Phase 0: P0-01 to P0-06 submitted (pending review; P0-06 partial); P0-07 / P0-08 next |
 | Ticket in hand | phase0-feasibility |
 | Active Rattle commit | `3237c1496bb7566637d2bacf51c67d8c984d4e56` (see `PINS`) |
 | Rattle on build rig | yes: bootstrapped from scratch at the pin (stages 4 = 5), about 101 min; exit code not captured (unknown). Smoke test, exprc and x86 model pass |
@@ -42,6 +42,10 @@ phase suite                  pass / total                   reference
 ```
 
 ## Done so far
+
+- 2026-12-19, P0-06 (partial, tested `6b2cd27`): verified executable `//cli:svm_run` (sha256 f1ed5756…),
+  library contracts against Binding.Model, `Binding.End.end-to-end` in spec terms. Gaps: driver has no
+  functional contract; Encodes not derived from verifyProgram. [CLAIM](../native/svm/CLAIM.md).
 
 - 2026-12-19, P0-05: one-step equivalence (tested `d1ed369`). `OneStep.step-ok` (decoded execution:
   14 forms, cu/overrun precedence, access violations) and `Decode.dec-ok` (decodeAt v3 on the 15
@@ -94,14 +98,12 @@ phase suite                  pass / total                   reference
 
 ## Next
 
-1. P0-06: `Binding.Run` (e0451c1) has run-ok, fuel-stable, meas-tonat, spike-run. Next the Rattle
-   implementation and binary. Originally: iterate over `runFuel` with fuel ≥ toNat(cu) + 1 and fuel
-   stability (notes/spike-theorem.md); preserve zero frames from an empty start; bind final
-   observations. Open from P0-05: derive `Encodes` from `verifyProgram v3` (admission, static
-   checks: r10 writes, jump bounds), and a Rattle implementation of `Model.mstep`/`mdecode` with
-   contracts against the model, then a binary with a verdict.
-2. Feasibility clock: the bootstrap finished 2026-12-18 20:06 UTC. About three working days of
-   spike effort from then; then the report regardless.
+1. P0-07: replay the executable against the original Lean (lean-svm-jit) and Firedancer on nonempty
+   v3 cases of the covered subset, with observation masks and held-out cases (tools/phase0 census).
+2. P0-08: referee runner (protected `referee/` additions in their own commits): clean proof check
+   writing `referee/results/proofs.result` with the active Rattle commit.
+3. P0-06 follow-ups if time: driver I/O contract (as Rattle's echo), Encodes from verifyProgram.
+4. Feasibility clock: bootstrap finished 2026-12-18 20:06 UTC; about three working days, then P0-09.
 
 ## For the owner
 

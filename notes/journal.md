@@ -111,3 +111,22 @@ named a lemma that spells the model out explicitly instead of the consumer (fixe
 Left behind: `tools/copy-body.py`, `tools/negative-controls.py`, `native/binding/COVERAGE.md`, shared
 lemmas (`Mem`, `Wr8`, `Jcc`, `Ints`, `Load.u16-le`), and the playbook section "Stepping the translated
 spec (P0-05)".
+
+## 2026-12-19, rig session: P0-06 (partial)
+
+Lifted step-ok to runs (run-ok, fuel stability at toNat(cu)+1), then wrote the Rattle interpreter
+against Binding.Model: exec, step and run proved with the default tactic plus a handful of answers;
+the decoder, machine construction, report and hex layers likewise; a verified driver executable
+`svm_run` (memory safety only, as in exprc). Closed the spec-side links: spec-of (a related spec start
+state for every machine), obs-rel (printed observation = the spec state's), list-dec-ok and
+end-to-end. Submitted P0-06 as partial at 6b2cd27.
+
+Lessons (playbook candidates): Rattle's default tactic with the model's leb/eqb lemmas in the ruleset
+proves most straight-line and loop goals; Vec range facts only appear when a function takes the Vec
+itself; extend_from_slice needs equal_clones; a 140-byte fixed header with read8 avoids parser proofs;
+cubical `λ j.` paths combine field equalities where grind will not look inside mdecode.
+
+Failures: grind on mdecode with abstract arguments; Nat-mul/Nat-add vs native operators (use
+Nat-mul_native, Nat-add_native, mind argument order); an edit script that inserted at a regex bracket.
+
+Left behind: tools/svm-smoke.py, four more negative controls, native/svm/CLAIM.md, Binding.Init/Obs/End.

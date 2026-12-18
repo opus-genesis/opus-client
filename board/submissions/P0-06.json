@@ -1,0 +1,27 @@
+{
+  "id": "P0-06",
+  "context": "79537ad16cbfc35c70f9820aec93739dd8a0aa515f68aecfc37d58603de1811e",
+  "state": "submitted",
+  "commit": "6b2cd2745fa387111e903ae9ebc410c01e858734",
+  "summary": "PARTIAL. The step proof is lifted to whole runs and down to a verified executable, with every remaining gap named (native/svm/CLAIM.md). Spec side: Binding.Run.run-ok (runFuel and the model's run give related outcomes for every fuel, by induction over step-ok); fuel-stable (for related states every fuel above toNat(cu) gives the spec the same outcome); spike-run (both at fuel toNat(cu)+1). Binding.Init.spec-of-rel (every in-range model state has a related spec state: same registers, pc, cu bits, regions, no frames); Binding.Obs.obs-rel (for related states the spec state's observation sobs, i.e. cu, pc, r0..r10 and the stack, heap and input bytes, equals the printed one); Binding.End.end-to-end (for a v3 program encoding P and any in-range machine, if the model's run halts with c on M', runFuel from spec-of M at toNat(cu)+1 halts with c on s' with sobs s' = mobs M', and larger fuel agrees); Binding.Decode.list-dec-ok (the Rattle decoder's list reading gives decodeAt v3 on the same bytes as a ByteArray). Rattle side (native/svm, every function #[total]): exec/step/run equal Binding.Model's exec/mstep/mrun at fuel meas+1 (termination by the budget); decode_text is exact against the model decoder with stated refusals (Vm.Refused); interpret = decode then run; machine_from = Wire.mk; report = Wire.render = code byte then mobs (render-mobs); unhex/hex equal their specs; fits_widths (every Machine is in range). Executable: //cli:svm_run, a verified driver (memory safe, no undefined behaviour; axioms ac, lem, eps) that calls unhex, machine_from, interpret, report, hex in order.",
+  "checks": [
+    "tools/run-logged.sh svm-clean-p006b: bazel clean --expunge && bazel build //:svm //cli:svm_run in native/svm at 6b2cd27, dirty=no: status 0, 128 s",
+    "bazel-bin/cli/svm_run.verdict.axioms at 6b2cd27: Prim.Axiom.ac, Prim.Axiom.lem, ml.Base.Choice.eps only (T2-T4)",
+    "python3 -B tools/svm-smoke.py native/svm/bazel-bin/cli/svm_run.verdict: 10 of 10 hand-worked cases (ok, sign extension, out of compute by loop and by signed cu, overrun, store/load, read-only store, jeq/jne, refused opcode, bad header); smoke only, not an oracle comparison",
+    "antt check --no-cache src in native/binding at 6b2cd27: exit 0, 27 modules, 429 of 429, 1.37 s",
+    "axiom audit (antt print --standalone): run-ok, fuel-stable, spike-run, end-to-end, list-dec-ok reach lem and eps (eps via the spec's step_insn/decode_at, T4); spec-of-rel and obs-rel reach lem only; none reaches ac",
+    "python3 -B tools/negative-controls.py at 6b2cd27: 16 of 16 deliberate wrong changes refused (adds: fuel 0 reporting ok, any positive fuel stable, spec state with cu off by one, observation reading the heap for the stack)",
+    "Rattle-side negative checks during development: a run contract with the old machine, a constant loop measure, and a wrong unhex body were each refused by bazel build",
+    "an earlier clean build at 3c3cbfd (svm-clean-p006, dirty=no) also passed; the executable's sha256 is the same at both commits",
+    "spec/translate.sh --verify: exit 0; unittest tools/phase0: OK; referee/score.sh --ratchet: exit 0 (no floor recorded, nothing compared)"
+  ],
+  "artifacts": [
+    "native/svm/CLAIM.md: the claim in plain language and every gap through the executable",
+    "verified executable native/svm/bazel-bin/cli/svm_run.verdict sha256 f1ed57562eb3c6ea9d9cd1387e38e417a85615ff4ced6ea191832d6c8ec3e80d (local build output, not committed); the copy bazel-bin/cli/svm_run is identical",
+    "native/svm/bazel-bin/svm.theorem sha256 f6ae000c48a9ebeed15507dba32e89d8357715d7534a3ca411019e937ab98903; cli/svm_run.theorem sha256 d14690e77d3ffffd5fd9c1238ae083fbdde51569eae801cda4c51f80d48ec665",
+    "native/binding/src/{Run,Init,Obs,End}.antt, Decode.list-dec-ok; native/svm/src/lib.rt, specs/{Vm,Wire}.antt, proofs/*.antt; native/svm/cli",
+    "tools/svm-smoke.py; tools/negative-controls.py (16 controls)"
+  ],
+  "limitations": "Partial, as the card requires for a conditional result. (1) The driver cli/src/main.rt is #[unconfined] with no functional contract, as in Rattle's exprc CLI: that it threads the library results and prints the report is checked by reading and by smoke runs, not proved; arguments-to-output is therefore not one theorem. (2) Encodes prog P is a premise of end-to-end: it is not derived from verifyProgram v3 (admission, insns table, static checks); the executable also runs programs writing r10, which the verifier rejects. (3) Opcodes outside the 15 are refused although the spec accepts some (e.g. 0x04): a coverage gap, not a disagreement. (4) Starts have zero call frames; frames stay zero along the run by the shape of step-ok but that is not stated as a run lemma. (5) Width-8 memory only. (6) No comparison with the original Lean or Firedancer yet (P0-07). (7) Trusts T1 (translation fidelity), T2-T4, the Rattle compiler, checker and linker; Rattle is a research preview.",
+  "cost": "About 200 agent minutes for this card (one cost row, p006-run-exec, plus this submission), roughly 60 attempts across about 70 obligations; clean binding check 1.4 s, clean library and executable build 126-128 s, negative controls about 60 s, smoke under 1 s."
+}
