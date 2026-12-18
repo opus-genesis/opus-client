@@ -38,3 +38,8 @@ Current and planned uses of the Apache-2.0 sources above:
 
 - Rattle, https://github.com/anthropics/rattle
   Its standard library is intended for the Rattle executable targets.
+
+- Firedancer, https://github.com/firedancer-io/firedancer (Apache-2.0), commit 1cebc9c1da1c3f52749baf2c370846766d490089
+  harness/fd-adapter/fd_replay.c follows the VM setup of src/flamenco/vm/test_vm_instr.c
+  (run_input) and calls Firedancer's VM API; harness/fd-adapter/build.sh reuses the compile and
+  link commands of that test. No Firedancer source is copied into this repository.

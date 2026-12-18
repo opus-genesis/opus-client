@@ -20,3 +20,4 @@ target/
 # Local Python diagnostics and art tooling
 __pycache__/
 *.py[cod]
+harness/fd-adapter/build/

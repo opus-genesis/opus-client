@@ -38,4 +38,17 @@ uses 2 and 3. Fuel is toNat(cu) + 1, the fuel of the proved claim. Starts have n
 For every case both sides admit: the outcome, cu, pc, r0–r10 and the stack, heap and input bytes.
 Rodata is not printed (nothing can write it). Every other case is counted by class (`svm-only`,
 `lean-only`, `both-refuse`, `error`), with Lean's verifier error or the reason for Rattle's refusal.
-Firedancer is not run here: it is reported as unavailable.
+## Firedancer
+
+`harness/fd-adapter` builds `fd_replay`, a small driver for Firedancer's VM at the pin
+(`harness/fd-adapter/build.sh`, after `(cd vendor/firedancer && MACHINE=linux_gcc_x86_64 make -j test_vm_instr)`;
+`deps.sh` is not needed and was not run). Firedancer's model is narrower: rodata is the text, the
+stack and heap are its own, and there is one writable input region. So only the `spike-v3-fd-*`
+populations are run on all three sides, with the fields outcome, cu, pc, r0–r10 and input bytes. On
+out-of-compute only outcome and cu are compared (Firedancer meters by block), and the differences
+that mask hides are counted. Firedancer-against-spec mismatches are sorted by fixed rules K1–K5 (see
+`notes/spec-proposals/v3-firedancer-differences.md`); any other mismatch is printed as UNEXPLAINED.
+`fd-v1` was the first attempt; `fd-v2` avoids the admission and layout differences v1 found.
+
+`replay.py official` runs the official v3 file (`instr_test/v3/jump.instr`, 126 rows) through
+`svm_run`: all are refused, since none uses a subset opcode.
