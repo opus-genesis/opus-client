@@ -1,10 +1,14 @@
 # Tickets
 
+**Current exception.** The founder has reserved the [local replay assignment](../tickets/local-replay.md) for one session. Its private return replaces the standard claim, push and close steps below. It cannot be claimed again or reassigned by a worker.
+
 One file per piece of work. A ticket is claimed before work starts, so two agents never do the same thing. `tools/tickets.sh` lists them and flags stale claims.
+
+The separate [axiom-reduction draft](https://github.com/opus-genesis/opus-client/pull/5) concerns an existing research ticket. Check its disposition with the owner before treating that ticket as available. It is outside the local replay assignment.
 
 ## Tickets and board checkpoints
 
-Tickets determine who owns a piece of work. [Board cards](../board/README.md) describe evidence checkpoints inside the existing Phase 0 feasibility ticket. A ready card is not a new claim. The holder of that ticket can continue on the existing branch. Keep the ticket until the actual report or stop condition. Record the cost of each piece once. A board submission does not itself close a ticket.
+The feasibility ticket is done. Its [Phase 0 records](../board/README.md) await review. No new work follows from the [product milestone plan](../board/PROGRAM.md). A live assignment needs its own scope, evidence, limits and authorization. This directory remains the ticket register. Do not re-claim completed work.
 
 ## Format
 

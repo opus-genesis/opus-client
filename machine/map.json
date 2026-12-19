@@ -1,0 +1,264 @@
+{
+  "purpose": "Read-only source index for the v3 research subset. No proof verdict, execution, score or permission.",
+  "revision": "89a39df3607163384039baca7c2ff38d49e9d187",
+  "pins": "PINS",
+  "source_git_blobs": {
+    "PINS": "34a57248072c647bab9036cd46b3a3681aa4ceb5",
+    "harness/lean-oracle/Oracle/Main.lean": "293eb46e0400a888d4923daba9f12254af594251",
+    "native/binding/COVERAGE.md": "9934403b91653ba435f5133b5fa0c7bcaa6e85ee",
+    "native/binding/src/Decode.antt": "925fc2ab93db83413fab570daa1198f36e78dce7",
+    "native/binding/src/End.antt": "ea55a70d7d896954ab5b917d0a56fa1f5086320c",
+    "native/binding/src/Init.antt": "3091f53bf2a9581f0688805d463da5fa1e1c6cb0",
+    "native/binding/src/MemStep.antt": "0d5f2d568db65e5645d2fe5e2a6e1915bbbf222f",
+    "native/binding/src/Model.antt": "2ebb799977d9d36fba84ae8939eeb5a1ce196b0f",
+    "native/binding/src/Obs.antt": "77f4e9e105533d6a50ee9a4c05d23ba9563d8317",
+    "native/binding/src/OneStep.antt": "5d64e9e53ea923353816a4fa93d2f432ee04db86",
+    "native/binding/src/Run.antt": "7ecdd94691712139226970b2b2534f97bdda4129",
+    "native/binding/src/Step.antt": "af581d5a8d6d70d5fa3ae2993a9d4d46e5927618",
+    "native/binding/src/StepRel.antt": "4455c67bffc244c9889c8e3b5aa3b60e003b05bb",
+    "native/svm/CLAIM.md": "514f90c57acd1c725ba820ad4d73dc28fd54fb17",
+    "native/svm/cli/src/main.rt": "b2a63cbcdbf2609cad49c3392f5ae65ee645290c",
+    "native/svm/proofs/Vm.antt": "07c7c9a1a541d78b6592083ae0972355463d92ac",
+    "native/svm/src/lib.rt": "b3937810a730b23c5b1990859cfec5d9bf9506cb",
+    "spec/translated/src/LeanSvmJit/Sbpf.antt": "897dd41f5729975f10d1365ee79e28e56b0a02f7",
+    "spec/translated/src/LeanSvmJit/SbpfSem.antt": "f9228cc407b2608a19e700b58c771a3f2d1f5880"
+  },
+  "scope": "15 opcode bytes, 14 instruction forms. Decoder recognition does not establish verifier admission.",
+  "instructions": [
+    {
+      "opcode": "0x07",
+      "form": "Addi",
+      "assembly": "add64 dst, imm",
+      "pick": "native/svm/src/lib.rt#L362",
+      "execute": "native/svm/src/lib.rt#L251",
+      "decoder_lemma": "native/binding/src/Decode.antt#L41",
+      "step_shape": "native/binding/src/Step.antt#L61",
+      "relation": "native/binding/src/StepRel.antt#L89"
+    },
+    {
+      "opcode": "0x0f",
+      "form": "Addr",
+      "assembly": "add64 dst, src",
+      "pick": "native/svm/src/lib.rt#L363",
+      "execute": "native/svm/src/lib.rt#L256",
+      "decoder_lemma": "native/binding/src/Decode.antt#L46",
+      "step_shape": "native/binding/src/Step.antt#L68",
+      "relation": "native/binding/src/StepRel.antt#L97"
+    },
+    {
+      "opcode": "0x17",
+      "form": "Subi",
+      "assembly": "sub64 dst, imm",
+      "pick": "native/svm/src/lib.rt#L364",
+      "execute": "native/svm/src/lib.rt#L261",
+      "decoder_lemma": "native/binding/src/Decode.antt#L51",
+      "step_shape": "native/binding/src/Step.antt#L75",
+      "relation": "native/binding/src/StepRel.antt#L105"
+    },
+    {
+      "opcode": "0x1f",
+      "form": "Subr",
+      "assembly": "sub64 dst, src",
+      "pick": "native/svm/src/lib.rt#L365",
+      "execute": "native/svm/src/lib.rt#L266",
+      "decoder_lemma": "native/binding/src/Decode.antt#L56",
+      "step_shape": "native/binding/src/Step.antt#L82",
+      "relation": "native/binding/src/StepRel.antt#L113"
+    },
+    {
+      "opcode": "0xb7",
+      "form": "Movi",
+      "assembly": "mov64 dst, imm",
+      "pick": "native/svm/src/lib.rt#L366",
+      "execute": "native/svm/src/lib.rt#L271",
+      "decoder_lemma": "native/binding/src/Decode.antt#L61",
+      "step_shape": "native/binding/src/Step.antt#L89",
+      "relation": "native/binding/src/StepRel.antt#L121"
+    },
+    {
+      "opcode": "0xbf",
+      "form": "Movr",
+      "assembly": "mov64 dst, src",
+      "pick": "native/svm/src/lib.rt#L367",
+      "execute": "native/svm/src/lib.rt#L276",
+      "decoder_lemma": "native/binding/src/Decode.antt#L66",
+      "step_shape": "native/binding/src/Step.antt#L96",
+      "relation": "native/binding/src/StepRel.antt#L129"
+    },
+    {
+      "opcode": "0x05",
+      "form": "Ja",
+      "assembly": "ja off",
+      "pick": "native/svm/src/lib.rt#L368",
+      "execute": "native/svm/src/lib.rt#L281",
+      "decoder_lemma": "native/binding/src/Decode.antt#L71",
+      "step_shape": "native/binding/src/Step.antt#L105",
+      "relation": "native/binding/src/StepRel.antt#L161"
+    },
+    {
+      "opcode": "0x15",
+      "form": "Jeqi",
+      "assembly": "jeq dst, imm, off",
+      "pick": "native/svm/src/lib.rt#L369",
+      "execute": "native/svm/src/lib.rt#L285",
+      "decoder_lemma": "native/binding/src/Decode.antt#L76",
+      "step_shape": "native/binding/src/Step.antt#L112",
+      "relation": "native/binding/src/StepRel.antt#L167"
+    },
+    {
+      "opcode": "0x1d",
+      "form": "Jeqr",
+      "assembly": "jeq dst, src, off",
+      "pick": "native/svm/src/lib.rt#L370",
+      "execute": "native/svm/src/lib.rt#L289",
+      "decoder_lemma": "native/binding/src/Decode.antt#L81",
+      "step_shape": "native/binding/src/Step.antt#L119",
+      "relation": "native/binding/src/StepRel.antt#L175"
+    },
+    {
+      "opcode": "0x55",
+      "form": "Jnei",
+      "assembly": "jne dst, imm, off",
+      "pick": "native/svm/src/lib.rt#L371",
+      "execute": "native/svm/src/lib.rt#L293",
+      "decoder_lemma": "native/binding/src/Decode.antt#L86",
+      "step_shape": "native/binding/src/Step.antt#L126",
+      "relation": "native/binding/src/StepRel.antt#L183"
+    },
+    {
+      "opcode": "0x5d",
+      "form": "Jner",
+      "assembly": "jne dst, src, off",
+      "pick": "native/svm/src/lib.rt#L372",
+      "execute": "native/svm/src/lib.rt#L297",
+      "decoder_lemma": "native/binding/src/Decode.antt#L91",
+      "step_shape": "native/binding/src/Step.antt#L133",
+      "relation": "native/binding/src/StepRel.antt#L191"
+    },
+    {
+      "opcode": "0x79",
+      "form": "Ldxdw",
+      "assembly": "ldxdw dst, [src+off]",
+      "pick": "native/svm/src/lib.rt#L373",
+      "execute": "native/svm/src/lib.rt#L301",
+      "decoder_lemma": "native/binding/src/Decode.antt#L96",
+      "step_shape": "native/binding/src/Step.antt#L158",
+      "relation": "native/binding/src/MemStep.antt#L75"
+    },
+    {
+      "opcode": "0x7b",
+      "form": "Stxdw",
+      "assembly": "stxdw [dst+off], src",
+      "pick": "native/svm/src/lib.rt#L374",
+      "execute": "native/svm/src/lib.rt#L305",
+      "decoder_lemma": "native/binding/src/Decode.antt#L101",
+      "step_shape": "native/binding/src/Step.antt#L163",
+      "relation": "native/binding/src/MemStep.antt#L137"
+    },
+    {
+      "opcode": "0x95",
+      "form": "Exit",
+      "assembly": "exit",
+      "pick": "native/svm/src/lib.rt#L375",
+      "execute": "native/svm/src/lib.rt#L310",
+      "decoder_lemma": "native/binding/src/Decode.antt#L106",
+      "step_shape": "native/binding/src/Step.antt#L170",
+      "relation": "native/binding/src/OneStep.antt#L28"
+    },
+    {
+      "opcode": "0x9d",
+      "form": "Exit",
+      "assembly": "exit (second encoding, tracked)",
+      "pick": "native/svm/src/lib.rt#L376",
+      "execute": "native/svm/src/lib.rt#L310",
+      "decoder_lemma": "native/binding/src/Decode.antt#L111",
+      "step_shape": "native/binding/src/Step.antt#L170",
+      "relation": "native/binding/src/OneStep.antt#L28"
+    }
+  ],
+  "lookups": {
+    "decode": [
+      "native/svm/src/lib.rt#L410",
+      "native/svm/src/lib.rt#L383",
+      "native/binding/src/Decode.antt#L257",
+      "spec/translated/src/LeanSvmJit/Sbpf.antt#L853"
+    ],
+    "admission": [
+      "spec/translated/src/LeanSvmJit/Sbpf.antt#L1943",
+      "native/binding/src/OneStep.antt#L75"
+    ],
+    "initial_state": [
+      "native/svm/src/lib.rt#L519",
+      "native/binding/src/Init.antt#L72"
+    ],
+    "step": [
+      "native/svm/src/lib.rt#L318",
+      "native/binding/src/Model.antt#L185",
+      "spec/translated/src/LeanSvmJit/SbpfSem.antt#L503",
+      "native/binding/src/OneStep.antt#L120"
+    ],
+    "run": [
+      "native/svm/src/lib.rt#L339",
+      "native/binding/src/Run.antt#L43",
+      "spec/translated/src/LeanSvmJit/SbpfSem.antt#L601",
+      "native/binding/src/End.antt#L34"
+    ],
+    "outcome": [
+      "native/svm/src/lib.rt#L462",
+      "native/svm/src/lib.rt#L475",
+      "native/svm/proofs/Vm.antt#L118",
+      "native/binding/src/Obs.antt#L31",
+      "native/binding/src/Obs.antt#L39"
+    ],
+    "driver": [
+      "native/svm/cli/src/main.rt#L38",
+      "native/svm/src/lib.rt#L546"
+    ],
+    "original_lean": [
+      "harness/lean-oracle/Oracle/Main.lean#L72"
+    ]
+  },
+  "obligations": [
+    {
+      "at": "admission",
+      "open": "Derive Encodes for the instruction table actually returned by the verifier on the specified domain."
+    },
+    {
+      "at": "run",
+      "open": "Account for the no-saved-frame restriction throughout the run."
+    },
+    {
+      "at": "driver",
+      "open": "Link CLI inputs, library calls, output bytes and process status with a functional argument."
+    }
+  ],
+  "case": {
+    "id": "opus-client/store-load/v2",
+    "file": "cases/one-instruction/case.json",
+    "text_sha256": "4af76f310ca0cc752c40da971fae5a6203c45704855edb6ed3450dd7f6f99724",
+    "slot_opcodes": [
+      "0xb7",
+      "0x7b",
+      "0x79",
+      "0x95"
+    ],
+    "compare_budgets": [
+      3,
+      4
+    ],
+    "expected_different_offsets": [
+      0
+    ],
+    "status": "prediction",
+    "observations": null,
+    "independent_verdict": null
+  },
+  "review": [
+    "native/svm/CLAIM.md",
+    "ledger/TRUST.md",
+    "board/submissions/P0-06.json",
+    "board/submissions/P0-07.json",
+    "notes/phase0-report.md",
+    "proofs/REFEREES.md"
+  ]
+}

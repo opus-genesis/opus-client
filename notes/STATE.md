@@ -1,13 +1,21 @@
 # State
 
-The agent updates this at the end of every session. Keep it short and current. A new session starts by reading it.
+> **Start with the [local replay assignment](../tickets/local-replay.md).** One bounded author session is authorized by [owner decision](owner-decisions.md). A fresh reader needs the founder's direct handoff. No run, result or acceptance can be inferred from this record.
+>
+> **P0-09 still stops the general queue.** The [feasibility ticket](../tickets/phase0-feasibility.md) is done. The [report](phase0-report.md) and eight submissions await review. Worker polling is suspended. The [product roadmap](../board/PROGRAM.md) cannot dispatch work.
+>
+> The worker reports preserving the local records separately. In P0-07, `89a39df` is the attributed source for reconstruction. The final replay files did not record their source revision. Keep historical attribution separate from a new clean run.
+
+## Historical Phase 0 snapshot
+
+The table, scoreboard and work log below describe the original feasibility session. Keep new author records private.
 
 | | |
 |---|---|
 | Last updated | 2026-12-19 (rig session) |
 | Phase | 0 |
 | Current step | Phase 0 STOPPED for the owner: notes/phase0-report.md written (P0-09); P0-01..P0-08 submitted, pending review |
-| Ticket in hand | phase0-feasibility |
+| Ticket at report time | None. Feasibility report submitted. |
 | Active Rattle commit | `3237c1496bb7566637d2bacf51c67d8c984d4e56` (see `PINS`) |
 | Rattle on build rig | yes: bootstrapped from scratch at the pin (stages 4 = 5), about 101 min; exit code not captured (unknown). Smoke test, exprc and x86 model pass |
 | lean-svm-jit on build rig | yes: `lake build` at its pin, 84 jobs, 0 warnings, 2 min 20 s |
@@ -95,7 +103,7 @@ phase suite                  pass / total                   reference
 ## Planning and tooling
 
 - [Phase 0 board](../board/README.md) and [engineering guide](../docs/ENGINE.md) added
-  for the current ticket. Read the rig state before using the queue. See the [handoff](../board/HANDOFF.md) for review cadence.
+  for the feasibility ticket. See the [handoff](../board/HANDOFF.md) for the current review arrangement.
 - Static census of the pinned Firedancer v3 jump file found zero primary matches in 126
   rows. This is a selection gap. Preserve the original target and report generated v3
   comparisons separately. A substitution would need an owner decision.
@@ -106,11 +114,10 @@ phase suite                  pass / total                   reference
 
 ## Next
 
-1. STOP: waiting for the owner's Phase 0 decision (notes/phase0-report.md). Only reviews of
-   submitted cards, and a fresh run on request, until then.
-2. P0-08 submitted; the referee should rerun `referee/run-proofs.sh` on its own rig.
-3. P0-06 follow-ups if time: driver I/O contract (as Rattle's echo), Encodes from verifyProgram.
-4. Feasibility clock: bootstrap finished 2026-12-18 20:06 UTC; about three working days, then P0-09.
+1. Only the founder-designated author may follow the [local ticket](../tickets/local-replay.md). Keep the report stop and the original feasibility timebox closed.
+2. Await a separate independent reproduction assignment and the owner’s Phase 0 disposition.
+3. Keep driver wiring, admission, official eligibility and external differences open. Read [the new decision](owner-decisions.md) before considering later work.
+4. The original feasibility clock began at bootstrap completion on 2026-12-18 at 20:06 UTC. The report closed that window. The author ticket has its own nonrenewable deadline.
 
 ## For the owner
 

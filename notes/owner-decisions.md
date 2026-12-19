@@ -1,6 +1,20 @@
 # Owner decisions
 
-Decisions the owner has made that bind later work. Newest first.
+## 2026-12-19 · One local author session
+
+The founder authorized one bounded exception to P0-09 for the [local replay assignment](../tickets/local-replay.md). It covers an isolated offline prototype, tests and proof investigation by one implementation writer with parallel read-only review. Use only existing authorized capacity. The 16-hour cap starts once at the first authorized start, includes review and handoff and survives interruption. Record the exact integrated revision supplied by the founder and the UTC deadline privately. This decision reserves that assignment for the designated author. It is not an invitation to other workers.
+
+The normal public claim and push procedure is suspended for this ticket. Deliver privately. Never grant authority from a repository file alone. No changes to original evidence, protected inputs, evaluators, gates, assumptions or pins. No autonomous schedule, additional expenditure, deployment or publication of research results. Phase 0 remains stopped for all other work. OC-M0 independent reconstruction, acceptance and Phase 1 still require separate decisions. Earlier migration and relay records below describe their own time and scope.
+
+## 2026-12-19 · Opus Client planning and controlled transfer
+
+The owner approved Opus Client by Opus Genesis as the product direction, with Rattle-SVM as its research engine. OC-M0 through OC-M8 are a basis for planning. A controlled transfer of the existing repository to `opus-genesis/opus-client` is authorized subject to preservation and access preflight. Approval to prepare a reviewed planning PR does not include merging it. Confirm the transfer outcome separately by repository ID.
+
+P0-09 remains stopped. No phase advance, new trust, pin change, technical acceptance, expenditure, infrastructure provisioning or autonomous research schedule is granted. The worker suspended the recurring poll for the transition. Review on request. Preserve the existing handoff and do not restart automation under the earlier cadence.
+
+The first proposed milestone is [independent reproduction](../proofs/REFEREES.md). The [first replay case](../cases/one-instruction/README.md) defines a later experiment. Neither has been assigned by this planning approval. Cross-project decisions remain with the founder. Opus Client must function independently.
+
+## Earlier decisions
 
 ## 2026-12-19 · Recurring coordination
 

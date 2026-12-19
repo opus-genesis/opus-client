@@ -1,21 +1,56 @@
-# rattle-svm
+# Opus Client
 
-![Opus Genesis. A golden trace through an alien eye engraved with sBPF bytes.](docs/assets/rattle-svm-opus-genesis.png)
+[![Opus Client. Two suspended intelligences focus on an instruction wheel as amber inputs pass through a machine and emerge on blue rails.](docs/assets/opus-client.jpg)](docs/assets/opus-client.jpg)
 
-**Phase 0 is in progress.** The [translated sBPF specification](spec/TRANSLATION.md) and [AnTT bindings](native/binding/README.md) are checked in. The worker has submitted the [add64 contract](board/submissions/P0-03.json) and [state and memory relation](board/submissions/P0-04.json) for review. The interpreter proof and a clean executable verdict are separate milestones. See the [current state](notes/STATE.md) and [roadmap](ROADMAP.md).
+**An execution engine and a map of the Solana Virtual Machine, built by [Opus Genesis](https://github.com/opus-genesis).**
 
-rattle-svm aims to build a Solana Virtual Machine in [Rattle](https://github.com/anthropics/rattle) that is machine-checked down to the bytes of its x86-64 executable. It also aims to build it with a loop that speeds itself up: agents write the code and the proofs, a proof checker decides correctness, measurement decides speed, and every finished piece is meant to make the next one cheaper. `docs/LOOP.md` describes that loop.
+We want a new intelligence to arrive with no project history, pick a byte in a program and discover what it does, what would change if it moved, and which claims someone else has checked. Eventually it should be able to follow that byte all the way to a change in a ledger.
+
+[Current work](tickets/local-replay.md) · [Machine](machine/README.md) · [Proofs](proofs/README.md) · [Research](research/README.md) · [Product](product/README.md) · [Roadmap](ROADMAP.md) · [Agent instructions](AGENTS.md)
 
 ## Start here
 
-- **Building on Ubuntu** — follow [AGENTS.md](AGENTS.md), check [the active ticket](tickets/phase0-feasibility.md) and read the [contract board](board/README.md). Run `python3 -B tools/board.py` to see which checkpoints lack evidence.
-- **Coordinating agents** — follow the [handoff](board/HANDOFF.md) and read [worker signals](https://github.com/veryvanya/rattle-svm/blob/main/notes/signals.md) for checkpoints and [issue #2](https://github.com/veryvanya/rattle-svm/issues/2) for reviewer feedback and material upstream changes.
-- **Reviewing progress** — use the [engineering guide](docs/ENGINE.md) for proof boundaries, comparison cases and the review procedure. A planning approval cannot advance the official score.
-- **Using the machine** — the first proposed interface is offline replay of an explicit, versioned sBPF case. Full transaction simulation, signing and live-network execution are unavailable here.
+**Our first working question is whether one extra compute unit changes the outcome of a four-instruction program.** The [local replay assignment](tickets/local-replay.md) defines one bounded author prototype with two observers and a recovery test. Its results will require separate review. [Owner decisions](notes/owner-decisions.md) govern who may take part.
+
+## Start with one byte
+
+A program stores `0x1234`, loads it into r0 and tries to exit. The value is already there. Has it succeeded?
+
+| Starting budget | Predicted r0 | PC | CU left | Guest outcome | First decoded byte |
+|---|---|---|---|---|---|
+| 3 | `0x1234` | 3 | 0 | Out of compute | `01` |
+| 4 | `0x1234` | 3 | 0 | Success | `00` |
+
+Under this model, the exit itself costs one unit. All 120 state bytes should match. A tool that ignores byte zero would miss the entire difference.
+
+[Inspect all five inputs](cases/one-instruction/case.json) · [Follow the four instructions](machine/README.md#follow-the-bytes) · [Find the open proof obligations](proofs/README.md) · [Read the proposed replay](cases/one-instruction/README.md)
+
+These are **predictions**. The committed case contains no measured observations or independent verdict.
+
+## What exists today
+
+The [Opus Client interpreter](native/svm/README.md) implements a small sBPF v3 subset in [Rattle](https://github.com/anthropics/rattle), connects contracts to [translated Lean semantics](spec/TRANSLATION.md) through AnTT, and includes a [local comparison harness](harness/replay/README.md). The long-term goal is a checked executable and cheaper investigation of the next program change.
+
+| Evidence | What it supports |
+|---|---|
+| [Functional claim](native/svm/CLAIM.md) | Worker-submitted conditional argument over the subset. Program admission and driver wiring remain open. |
+| [Generated replay](board/submissions/P0-07.json) | The worker reports 4,430 jointly admitted Rattle–Lean comparisons across six populations with zero reported mismatches or errors on the observed fields. |
+| [Official v3 coverage](board/submissions/P0-02.json) | Zero of 126 rows eligible. Target unmet. |
+| [Independent evaluation](proofs/REFEREES.md) | Outstanding. No initial ratchet floor. |
+
+**The general Phase 0 queue remains stopped at P0-09.** The private prototype is the sole exception. The [feasibility report](notes/phase0-report.md) is in. The eight submissions await review. Product milestones do not authorize implementation. This is research on a limited machine model. It provides no production assurance, transaction signing or live execution service.
+
+## From instructions to an independent validator
+
+Our [long-term test](ROADMAP.md#validator-progression) is an independently implemented Solana validator. Along the way every part should be useful on its own. A developer should be able to explain a failure, a researcher to test a faster execution strategy and an agent to reuse a checked fact on an unfamiliar problem.
+
+[Opus Universe](https://github.com/opus-genesis/opus-universe) is where we want to explore and compose those capabilities into larger systems. [Opus Organism](https://github.com/opus-genesis/opus-organism) studies how people and agents can sustain that work across generations. Either can disconnect. The local engine, evidence and methods must remain usable.
+
+[Vision](VISION.md) · [Architecture](ARCHITECTURE.md) · [Machine-readable map](machine/map.json) · [Proposed contracts](board/PROGRAM.md) · [Current decision](notes/owner-decisions.md)
 
 ## Where it sits
 
-AnTT projects [svm-antt](https://github.com/aeyakovenko/svm-antt) and [percolator-rattle](https://github.com/aeyakovenko/percolator-rattle) connect application promises to serialized account effects. Our [proposed first integration](docs/PERCOLATOR.md) would check how sBPF instructions implement those effects and measure how much proof a second handler can reuse.
+[Upstream work](research/ECOSYSTEM.md) connects application promises to serialized effects and compiled programs. Our [proposed Percolator investigation](research/PERCOLATOR.md) asks which execution and compute claims carry across machine models.
 
 Three Lean 4 projects already cover parts of this ground.
 
@@ -25,55 +60,37 @@ Three Lean 4 projects already cover parts of this ground.
 | [aeyakovenko/lean-svm-jit](https://github.com/aeyakovenko/lean-svm-jit) | A formal sBPF semantics, a reference sBPF-to-x86-64 JIT with Lean proofs, and a fast Rust JIT whose output a Lean validator checks | Apache-2.0 |
 | [asymmetric-research/lean-svm](https://github.com/asymmetric-research/lean-svm) | A Lean model of the whole runtime that replays mainnet blocks | AGPL-3.0 |
 
-lean-svm-jit is open about what it still trusts. rattle-svm is aimed at that list.
+The [machine research design](docs/DESIGN.md) describes the target JIT, processor model, proof strategy and remaining assumptions. A proposed component should be judged by the guarantee it can demonstrate at a named revision.
 
-| lean-svm-jit trusts today | What Rattle offers instead |
-|---|---|
-| A hand-written model of a 77-instruction subset of x86-64 | A processor model that boots Linux and runs real JIT compilers |
-| The Rust compiler, for the fast JIT | A compiler backend proved to preserve the program's meaning |
-| A validator that checks each output of the fast JIT, and only structurally for about 15% of the code blocks in mainnet programs | A proof about the JIT itself, covering every program it accepts |
-| Hand-written assembly helper stubs | Inline assembly with proofs |
+## How the reference works
 
-These are intentions. Whether Rattle delivers them at a tolerable cost is what Phase 0 tests.
+Opus Client targets the sBPF semantics in lean-svm-jit. The original Rattle-SVM research remains here with its history and proof obligations. The project [translates](spec/TRANSLATION.md) Lean definitions into AnTT and connects them to Rattle contracts. Original Lean also runs as a separate observer. Both paths share a semantic source. A match says something about that model and the compared fields. Establishing behavior in a live runtime requires further evidence.
 
-## The specification
+The Asymmetric Research model remains an external reference. The [design](docs/DESIGN.md) describes the relationships and limitations.
 
-rattle-svm does not write its own definition of sBPF. It proves against the sBPF semantics in lean-svm-jit (`Sbpf.lean` and `SbpfSem.lean`). That project proves its semantics equivalent, instruction by instruction, to a reference model that mirrors the step function of the Asymmetric Research model, and a separate bridge package proves parts of it against the Asymmetric Research definitions themselves. That model in turn is tested against Firedancer and mainnet. So a result here connects, through proofs and tests made elsewhere, to a model that reproduces the live chain. `docs/DESIGN.md` says exactly how strong each link is.
+## Repository guide
 
-The Asymmetric Research model is used here only as an outside oracle: built and run for comparison, never copied or translated into this repository.
+| Question | Start here | Primary sources |
+|---|---|---|
+| Which rule ran? | [Machine map](machine/README.md) | [Rattle](native/svm/src/lib.rt), [translated semantics](spec/translated/), [versions](PINS) |
+| How far does a claim reach? | [Proofs](proofs/README.md) | [Binding library](native/binding/), [contracts](native/svm/specs/), [ledger](ledger/TRUST.md) |
+| Can the next agent do better? | [Research](research/README.md) | [Cost history](notes/costs.tsv), [replay harness](harness/replay/README.md), [independent referee](referee/README.md) |
+| What can a user inspect? | [Product](product/README.md) | [Case](cases/one-instruction/README.md), [evidence](product/EVIDENCE.md), [integration](product/INTEGRATION.md) |
+| Where did work stop? | [Current state](notes/STATE.md) | [Board](board/README.md), [tickets](tickets/README.md), [handoff](board/HANDOFF.md) |
 
-## What is in this repository
-
-| Path | Contents |
-|---|---|
-| `docs/DESIGN.md` | What rattle-svm is, the target theorem, the component map, open questions |
-| `docs/LOOP.md` | The self-accelerating loop: what compounds and how it is measured |
-| [Contract board](board/README.md) | Phase 0 checkpoints, evidence and the review queue |
-| [Offline diagnostics](tools/phase0/README.md) | Coverage inventory and synthetic checks, separate from official scores |
-| `docs/PLAYBOOK.md` | What agents have learned, written for the next agent |
-| `ROADMAP.md` | Phases, targets and the signal that decides each one |
-| `AGENTS.md` | Working instructions for coding agents |
-| `PINS` | Upstream commits and the active Rattle version |
-| `ledger/TRUST.md` | Every assumption the results will rest on |
-| `tickets/` | One file per piece of work, with who has claimed it |
-| `CONTRIBUTING.md` | What a contribution must contain and how it is judged |
-| `docs/OWNER.md` | The owner's jobs: access, merge modes, what waits for a decision |
-| `referee/` | Host check, scoreboard and ratchet. Protected |
-| `spec/`, `fixtures/` | Translated specification, reproduction steps and test vector rules. Protected |
-| `native/`, `harness/` | Binding lemmas, feasibility experiments and the planned execution harness |
-| `tools/` | Fetches pinned upstreams; reports upstream Rattle movement; reports whether the loop is speeding up |
-| `patches/rattle/` | Local patches to the active Rattle commit, if any are ever needed |
-| `notes/` | Current state, journal, cost log, Rattle version log, logs and spec proposals |
+[Engineering library](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Owner guide](docs/OWNER.md)
 
 ## How progress is measured
 
-`referee/score.sh` prints a scoreboard: whether every proof checks from a clean state, how many assumptions the project has added, and the pass count on each fixture suite. A ratchet records the best accepted scores, and a change that makes any of them worse is rejected. `tools/loop-report.sh` reports the cost of each proved piece over time, which is how to tell whether the loop is accelerating. `notes/STATE.md` says where the work stands, and `tickets/` says who is doing what.
+The [protected referee](referee/README.md) owns product scores. A missing floor can give a successful ratchet command without demonstrating improvement. Track proof progress, assumptions and real fixture coverage separately from wall time, guest compute and cost per comparable task. Include failed attempts.
 
 ## The active Rattle version
 
 Rattle is new and may change quickly. Exactly one Rattle commit is active at a time: the `rattle` line in `PINS`. Every proof and score is a result for that commit, and the scoreboard ignores results produced with any other. Moving to a newer commit is a deliberate step with its own procedure (see `AGENTS.md`), logged in `notes/rattle-upgrades.md`.
 
-## Getting started
+## Local development references
+
+The commands below describe separate operations for a reviewed, authorized environment. Fetching and building are outside the read-only example. A stopped worker does not run this sequence.
 
 ```
 referee/check-host.sh              # does this machine meet Rattle's build requirements?
@@ -85,7 +102,7 @@ tools/tickets.sh                   # open and claimed work
 tools/state-check.sh               # is notes/STATE.md behind the repository?
 ```
 
-Rattle needs x86-64 Linux, AVX2, 32 GiB of RAM, about 100 GB of disk and several hours for its first bootstrap. See `AGENTS.md` for the Phase 0 plan.
+Rattle needs x86-64 Linux, AVX2, 32 GiB of RAM, about 100 GB of disk and several hours for its first bootstrap. Read [AGENTS.md](AGENTS.md) and the current stop before proposing work.
 
 ## Warnings
 
@@ -95,7 +112,7 @@ Rattle needs x86-64 Linux, AVX2, 32 GiB of RAM, about 100 GB of disk and several
 
 ## Artwork
 
-[Opus Genesis](docs/assets/rattle-svm-opus-genesis.png) is a procedural print of the spike instruction set and the three-slot example. See the [generator and reproducibility notes](tools/art/README.md).
+The [instruction wheel](docs/assets/opus-client.jpg) was drawn in code with a C++ scene and an x64 assembly rasterizer. Fifteen groups of eight windows encode the [mapped opcode bytes](machine/map.json). Start beside the red lamp and read clockwise, low bit first. The first three lit windows encode `07`. The flight paths are illustrative. [Social preview](docs/assets/opus-client-social.png) · [Earlier artwork and reproduction guide](tools/art/README.md)
 
 ## Licence
 

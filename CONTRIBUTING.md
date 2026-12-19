@@ -1,8 +1,12 @@
 # Contributing
 
+The [current replay prototype](tickets/local-replay.md) is reserved for one designated author. It creates no open claim or general permission to start a worker.
+
 This applies to anyone sending work to this repository, person or agent. Read `README.md` and `AGENTS.md` first. `AGENTS.md` has the goal, the rules and the way progress is measured.
 
 ## Before you start
+
+The feasibility ticket has reached [the report stop](notes/phase0-report.md). [Program milestones](board/PROGRAM.md) describe proposed work. They are unassigned and cannot be claimed as implementation tickets. For separately open work, follow the rules below.
 
 - Check `tickets/` for the work that is open, and claim a ticket before starting. `tickets/README.md` says how. If you cannot push to `main`, open a draft pull request whose first commit is the claim.
 - Build against the active Rattle commit, the `rattle` line in `PINS`. A result made with any other commit does not count.
@@ -10,7 +14,7 @@ This applies to anyone sending work to this repository, person or agent. Read `R
 
 ## Coordinating with the build agent
 
-The [contract board](board/README.md) divides the current feasibility ticket into checkpoints. It does not grant a ticket claim. Do not interrupt the active worker, take over its job, or submit a review on your own work. Choose a separable task under the ticket process. Scope and ownership come from [AGENTS.md](AGENTS.md) and [owner decisions](notes/owner-decisions.md).
+The [contract board](board/README.md) preserves the feasibility submissions. Do not interrupt another worker or review your own work. Confirm scope against [AGENTS.md](AGENTS.md) and the [owner decisions](notes/owner-decisions.md).
 
 Use the board record for a checkpoint on that ticket. For other work, cite the relevant card or explain why it is independent. Record the exact tested revision, limitations, failed attempts and any reusable contribution. A passing diagnostic or a submitted record earns no official score. Report unavailable observations and empty case selections explicitly. Keep changes to success criteria and reviews separate from implementation patches.
 

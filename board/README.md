@@ -1,18 +1,21 @@
 # Phase 0 contract board
 
-**Goal** — obtain a credible executable result for the agreed v3 subset and a decision on cost. [Standing rules](../AGENTS.md) and [owner decisions](../notes/owner-decisions.md) govern the work. These planning cards subdivide [the existing ticket](../tickets/phase0-feasibility.md). Keep its current owner and branch. A card is a work request, distinct from a mathematical contract in Rattle.
+For the single founder-designated author, see the [local replay assignment](../tickets/local-replay.md). It leaves this board and its exit status unchanged.
 
-[Agent handoff and setup](HANDOFF.md) · [Shared issue #2](https://github.com/veryvanya/rattle-svm/issues/2) · [Proposed application bridge](../docs/PERCOLATOR.md)
+**Stopped after the [report](../notes/phase0-report.md).** P0-01 through P0-08 are submitted, pending review. The [product contracts](PROGRAM.md) are a separate planning reference and cannot dispatch work.
 
-## Start here on Ubuntu
+These are the historical checkpoints of the [completed feasibility ticket](../tickets/phase0-feasibility.md). The [standing rules](../AGENTS.md) and [owner decisions](../notes/owner-decisions.md) govern scope.
+
+[Agent handoff and setup](HANDOFF.md) · [Shared issue #2](https://github.com/opus-genesis/opus-client/issues/2) · [Proposed application bridge](../research/PERCOLATOR.md)
+
+## Inspect the stopped board from a reviewed checkout
 
 ```sh
 python3 -B tools/board.py
 python3 -B tools/board.py --json
-python3 -B tools/board.py --template P0-01
 ```
 
-Run these from a reviewed checkout. Read the current state, check the active build and reconcile any work already done before starting. Reuse existing evidence that still matches the current source. No duplicate bootstrap or new ticket claim is needed for the current holder. If the compiler is busy, take the independent census. If a stop condition has been reached, write the report now.
+The report makes both views return exit 3, with no next action. Submission templates and work selection require a permitted active state. Retain the report as evidence.
 
 | ID | Deliverable | Depends on |
 |---|---|---|
@@ -26,18 +29,20 @@ Run these from a reviewed checkout. Read the current state, check the active bui
 | P0-08 | Rebuild and score independently | P0-06 |
 | P0-09 | Deliver the owner decision packet | P0-07, P0-08 |
 
-[contracts.json](contracts.json) sets each goal, work item, dependency and evidence request. Card order breaks ties. The board reports everything actionable. If a higher item is waiting on a long build, work on the next independent item. A dependency permits exploratory follow-on work once the parent is submitted. Acceptance waits for parent acceptance. Preserve the current proof and cost priorities.
+[contracts.json](contracts.json) sets each goal, work item, dependency and evidence request. Card order breaks ties. A global stop overrides every local recommendation. If a higher item is waiting on a long build, work on the next independent item. A dependency permits exploratory follow-on work once the parent is submitted. Acceptance waits for parent acceptance. Preserve the current proof and cost priorities.
 
 ## Operating agreement
 
 - **Owner** decides assumptions, pins through the existing process, scope, rule changes, phase decisions and releases. The owner can stop the run at any time.
-- **Planner and reviewer** maintain the roadmap and criteria, compare new evidence with the fixed claims, and give the next bounded objective. Check pushed work and both upstream repositories hourly and on request. Use the handoff only for material updates.
+- **Planner and reviewer** inspect pushed evidence and upstream references on request. Review the tested artifact separately from the submission. Use [the handoff](HANDOFF.md) for actionable decisions.
 - **Ubuntu worker** selects implementation, proof decomposition, tactics, tests and local iteration. It submits evidence. It never reviews its own submission, edits criteria to clear a task or promotes a result.
 - **Independent referee** reproduces official results from a clean checkout. Only the approved referee affects the scoreboard. No board operation runs a submitted command or writes a result.
 
 The board is a coordination aid. File ownership is conventional unless enforced separately. A shared GitHub identity cannot authenticate which agent wrote a file. Review the diff against the last owner-approved version, including rules, scripts, tests, policy and board. A changed criterion, forged review or missing record invalidates any apparent progress until reconciled. The board alone does not verify a commit, a proof, a binary or a check result.
 
-## Submit a checkpoint
+## Historical checkpoint procedure
+
+The report stop overrides the instructions below. They document the process used to create the submitted records.
 
 1. Test a specific clean revision. Keep a failed attempt in the cost history. Work locally between submissions. Push once per meaningful checkpoint under the repository workflow. If the code is committed at A, use A in the later evidence commit B. Avoid a self-referential commit ID.
 2. Print `python3 -B tools/board.py --template P0-01` for the relevant ID. Copy the JSON to **a temporary file outside the repository** and fill it in. Never redirect over the current record, as the shell truncates files before launching the command.

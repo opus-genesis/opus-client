@@ -1,0 +1,281 @@
+{
+  "id": "opus-client/store-load/v2",
+  "status": "proposed, no execution observed by this record",
+  "question": "Can the same stack word and return register accompany different VM outcomes when only the budget changes?",
+  "source": {
+    "github_repository_id": "1502409004",
+    "revision": "89a39df3607163384039baca7c2ff38d49e9d187",
+    "paths_git_blob": {
+      "tools/svm-smoke.py": "919b28ff84c9e40275e2f491a0080846c5edd2ff",
+      "native/svm/cli/src/main.rt": "b2a63cbcdbf2609cad49c3392f5ae65ee645290c",
+      "harness/lean-oracle/Oracle/Main.lean": "293eb46e0400a888d4923daba9f12254af594251",
+      "harness/replay/replay.py": "263b474b74edd4c2c13fe8d48138743c3c129806",
+      "PINS": "34a57248072c647bab9036cd46b3a3681aa4ceb5",
+      "native/svm/CLAIM.md": "514f90c57acd1c725ba820ad4d73dc28fd54fb17"
+    },
+    "case": "https://github.com/opus-genesis/opus-client/blob/89a39df3607163384039baca7c2ff38d49e9d187/tools/svm-smoke.py#L66-L70",
+    "worker_report": "https://github.com/opus-genesis/opus-client/blob/1b860a08b2c2a7297627dbd92f9dc2e7f640207c/board/submissions/P0-06.json",
+    "worker_tested_revision": "6b2cd2745fa387111e903ae9ebc410c01e858734",
+    "distinction": "Worker reported a smoke suite with this 20-CU case at its own revision. No new binary or Lean observation is claimed."
+  },
+  "semantics": {
+    "model": "sBPF v3, Rattle-SVM covered subset, no call frames",
+    "rattle": "3237c1496bb7566637d2bacf51c67d8c984d4e56",
+    "lean_svm_jit": "ec0f91e5554dedd1ac675e524960830e1af5ca2e",
+    "lean": "4.36.0",
+    "rule": "Test signed CU before each instruction. Each of these four instructions including exit costs one. Lean fuel = toNat(cu) + 1.",
+    "admission": "Require Rattle decoder acceptance and original Lean verifyProgram v3 at entry 0 separately. Refusal is recorded and cannot count as agreement."
+  },
+  "scope": {
+    "claim": "Concrete final VM observations only. No universal equivalence, loader, runtime commitment, instruction trace, transaction or production claim.",
+    "proof_reference": "https://github.com/opus-genesis/opus-client/blob/89a39df3607163384039baca7c2ff38d49e9d187/native/svm/CLAIM.md",
+    "proof": "Binding.End.end-to-end is conditional on encoding and related state. Verifier-to-Encodes and functional CLI wiring remain open. No theorem is rerun here.",
+    "assumptions": "Pinned models, translation fidelity, toolchain and observers. Permissions lem, ac, eps are inherited. No project axiom or new authority is added.",
+    "coverage": "One synthetic v3 program, four instructions, 5 budgets. No official test coverage. Observable fields are exit cause, remaining CU, PC, r0-r10 and stack, heap, input bytes."
+  },
+  "argv_order": [
+    "text",
+    "header",
+    "rodata",
+    "stack",
+    "heap",
+    "input"
+  ],
+  "case_digest_rule": "SHA-256 of the six lowercase ASCII hex arguments separated by one NUL byte, matching the repository replay recipe. Preserve all empty arguments.",
+  "text_sha256": "4af76f310ca0cc752c40da971fae5a6203c45704855edb6ed3450dd7f6f99724",
+  "variants": [
+    {
+      "id": "stack-cu2",
+      "budget": 2,
+      "origin": "unrun prediction",
+      "argv": [
+        "b7020000341200007b2108000000000079100800000000009500000000000000",
+        "0200000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000020000000000000003000000000000000400000000010101",
+        "",
+        "00000000000000000000000000000000",
+        "",
+        ""
+      ],
+      "input_id": "bd2fdca60101de4773d06670fa6ce47b9265db154e25710adf020f9e02d8922a",
+      "raw_sha256": {
+        "text": "4af76f310ca0cc752c40da971fae5a6203c45704855edb6ed3450dd7f6f99724",
+        "header": "d40d10797d60f551265cf420087dfe52f91e7102542c853d41f5d28d16409d7e",
+        "rodata": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stack": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "heap": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "process_status": 0,
+        "exit_cause": "out_of_compute",
+        "remaining_cu": 0,
+        "pc": 2,
+        "registers": [
+          0,
+          8589934592,
+          4660,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stack_hex": "00000000000000003412000000000000",
+        "heap_hex": "",
+        "input_hex": "",
+        "rattle_stdout_sha256": "fb97fae47b1cda60c89423e596cd0f5c38ccb313f588ea40a9b6575ff09a2e13",
+        "lean_stdout_sha256": "6c8d1cc3caf149e291580134e5b3478b4db8cd0cd76877a86fdc0bb8a1073ee8"
+      }
+    },
+    {
+      "id": "stack-cu3",
+      "budget": 3,
+      "origin": "unrun prediction",
+      "argv": [
+        "b7020000341200007b2108000000000079100800000000009500000000000000",
+        "0300000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000020000000000000003000000000000000400000000010101",
+        "",
+        "00000000000000000000000000000000",
+        "",
+        ""
+      ],
+      "input_id": "1460cf9b7d0d6af4f25308f9caefefc1e1de6101aad1fa1cd96e8930843e4859",
+      "raw_sha256": {
+        "text": "4af76f310ca0cc752c40da971fae5a6203c45704855edb6ed3450dd7f6f99724",
+        "header": "f25d6da679f4da3bc9fe88fce33690d0e955ff2537db38540be5751ac79f249c",
+        "rodata": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stack": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "heap": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "process_status": 0,
+        "exit_cause": "out_of_compute",
+        "remaining_cu": 0,
+        "pc": 3,
+        "registers": [
+          4660,
+          8589934592,
+          4660,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stack_hex": "00000000000000003412000000000000",
+        "heap_hex": "",
+        "input_hex": "",
+        "rattle_stdout_sha256": "dfca4756adddbd841f8e6392861799545529331f06de339abe4e0e824f348c3f",
+        "lean_stdout_sha256": "c2eef5f72857e6735217f08309bc227739004b552c6dcd8c590f332439a6edec"
+      }
+    },
+    {
+      "id": "stack-cu4",
+      "budget": 4,
+      "origin": "unrun prediction",
+      "argv": [
+        "b7020000341200007b2108000000000079100800000000009500000000000000",
+        "0400000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000020000000000000003000000000000000400000000010101",
+        "",
+        "00000000000000000000000000000000",
+        "",
+        ""
+      ],
+      "input_id": "b5fe602c608ba5e29719258125054a07570c4f90295e4085fa1d05d4a4b7711a",
+      "raw_sha256": {
+        "text": "4af76f310ca0cc752c40da971fae5a6203c45704855edb6ed3450dd7f6f99724",
+        "header": "ef9f29b7807a81b72095c8b78ca52f6849d7f9ed6796166c13c1185edebaaf6f",
+        "rodata": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stack": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "heap": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "process_status": 0,
+        "exit_cause": "ok",
+        "remaining_cu": 0,
+        "pc": 3,
+        "registers": [
+          4660,
+          8589934592,
+          4660,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stack_hex": "00000000000000003412000000000000",
+        "heap_hex": "",
+        "input_hex": "",
+        "rattle_stdout_sha256": "b5f822611134afcde2e3d610826bd143339e4797df847c1e043e9555205d1205",
+        "lean_stdout_sha256": "c2bb9374464ab6e37c322e6646e3ee14622c7ffdbe03acae0d196df3e1188ac6"
+      }
+    },
+    {
+      "id": "stack-cu5",
+      "budget": 5,
+      "origin": "unrun prediction",
+      "argv": [
+        "b7020000341200007b2108000000000079100800000000009500000000000000",
+        "0500000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000020000000000000003000000000000000400000000010101",
+        "",
+        "00000000000000000000000000000000",
+        "",
+        ""
+      ],
+      "input_id": "5aed0484c389ffbf5bac905a121fd3a003281899d49ff707b37405561f1afba5",
+      "raw_sha256": {
+        "text": "4af76f310ca0cc752c40da971fae5a6203c45704855edb6ed3450dd7f6f99724",
+        "header": "c11ecb9afd01680a459a134dc0ac69a6ff014f9a0f8a5d19265fb74597154165",
+        "rodata": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stack": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "heap": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "process_status": 0,
+        "exit_cause": "ok",
+        "remaining_cu": 1,
+        "pc": 3,
+        "registers": [
+          4660,
+          8589934592,
+          4660,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stack_hex": "00000000000000003412000000000000",
+        "heap_hex": "",
+        "input_hex": "",
+        "rattle_stdout_sha256": "66705a8066af3096215b54ed0a981d22b00d8d2cddd09d9fa9e8400724cfecc5",
+        "lean_stdout_sha256": "e8e335d36d92d58323fefc65f7de3cf09e6167c12c1dfd63fa2f4816b2a59d01"
+      }
+    },
+    {
+      "id": "stack-cu20",
+      "budget": 20,
+      "origin": "pinned smoke expectation",
+      "argv": [
+        "b7020000341200007b2108000000000079100800000000009500000000000000",
+        "1400000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000020000000000000003000000000000000400000000010101",
+        "",
+        "00000000000000000000000000000000",
+        "",
+        ""
+      ],
+      "input_id": "fc8d51dbaa8bb1e2ce25f9b29cac2c22a9e1a7373f1c1343992a0fc3760090a3",
+      "raw_sha256": {
+        "text": "4af76f310ca0cc752c40da971fae5a6203c45704855edb6ed3450dd7f6f99724",
+        "header": "3f40789af837598c25151e4e66f8330f936b16166d6e4adf91c40d46c03393e8",
+        "rodata": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stack": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+        "heap": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "input": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "expected": {
+        "process_status": 0,
+        "exit_cause": "ok",
+        "remaining_cu": 16,
+        "pc": 3,
+        "registers": [
+          4660,
+          8589934592,
+          4660,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stack_hex": "00000000000000003412000000000000",
+        "heap_hex": "",
+        "input_hex": "",
+        "rattle_stdout_sha256": "b4e4b7f3b254dc5f57b31636ffee37d8b4fc5e1e3ae6099681da0a03255637b3",
+        "lean_stdout_sha256": "6bc1a0e4cd2cb539bedb54fc3ea54e0e64b1af3635b785ccee5d94345268be68"
+      }
+    }
+  ],
+  "results": null,
+  "independent_evaluation": null,
+  "permissions": []
+}

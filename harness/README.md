@@ -8,6 +8,6 @@ The fixture-suite driver is planned. The first comparison tool exists: [replay/]
 
 Fixture decoding is not part of the proved core at first. See `docs/DESIGN.md`, section 6.
 
-A later goal is a C interface compatible with lean-svm-jit's, so its C integration test can be run against rattle-svm.
+A later goal is a C interface compatible with lean-svm-jit's, so its C integration test can be run against Opus Client.
 
 Keep raw request bytes and admission outcomes separate from decoded execution. Track discovered, eligible, executed, matched and incomplete cases by identity. Record unavailable fields. A zero-case selection earns no agreement claim. Generated, official and held-out populations have different identities.

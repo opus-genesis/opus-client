@@ -1,12 +1,16 @@
 # The loop
 
-rattle-svm is meant to be built by a loop that speeds itself up. This document says what the loop is, what makes it compound, and how to tell whether it is working.
+Opus Client tests whether solving one problem reduces the cost of the next. This guide describes what to keep, how to reuse it and how to measure the effect.
 
-## Run the current loop
+## Measure reuse before scaling search
 
-The [Phase 0 board](../board/README.md) divides the active feasibility ticket into evidence checkpoints. The worker can continue in scope after submitting a parent. Use the [agent handoff](../board/HANDOFF.md) for scheduled and requested reviews of pushed work. Only the independent referee and the existing owner process can establish a score or change phase.
+[Phase 0](../board/README.md) is stopped for review. Use the [research contracts](../board/PROGRAM.md) to plan the next experiment. Independent evaluation precedes autonomous optimization. No recurring schedule is enabled by this guide.
+
+For OC-M4, record one baseline task and an unseen second consumer before tuning. Compare the same task with access to the reusable lemma enabled and withheld, holding the stated guarantee, environment, evaluator and effort limit fixed. Rotate task order or use independent attempts to reduce learning effects. Include timeouts and rejected attempts. Track new proof effort, context required, recheck time and the reusable dependency separately. A single result establishes a case study. Repeated comparable trials are needed for an acceleration claim.
 
 [The engineering guide](ENGINE.md) describes a controlled trial for proof reuse. Keep the historic cost report. Compare like tasks with a fixed success definition, include failed effort and tool costs, and show completion rates alongside time. A cheaper batch of examples is insufficient evidence of faster implementation proofs.
+
+Distinguish cheaper reuse from cumulative savings. Count creation once, then charge each path for maintenance, failed attempts and independent review. If extraction costs six hours and each accepted reuse saves two net hours, the third breaks even. Report the number of observed uses and keep a record of costs even when neither path finishes.
 
 ## The ingredients
 

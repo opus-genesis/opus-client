@@ -1,4 +1,6 @@
-# Notes
+# Research records
+
+The [Phase 0 report](phase0-report.md) is the current stop. Read the [owner decisions](owner-decisions.md) and [new program](../board/PROGRAM.md) before interpreting historic recommendations. Keep old claims bound to their original inputs.
 
 Working records. Keep entries short and dated. Start with [the standing instructions](../AGENTS.md), [owner decisions](owner-decisions.md) and [current state](STATE.md). Use the [board](../board/README.md) for checkpoints. The spike log, early host check and translation trial are historical observations. Recheck the rig before inferring live status.
 

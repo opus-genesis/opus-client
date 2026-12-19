@@ -1,23 +1,20 @@
-# Rattle-SVM • Engineering handoff for the build agent
+# Opus Client engineering guide
 
-**19 December 2026 | veryvanya/rattle-svm | Engineering plan and working instructions**
+The [local replay assignment](../tickets/local-replay.md) is a bounded exception. The general feasibility workflow remains stopped.
+
+**P0-09 stop.** Read [the current decision](../notes/owner-decisions.md), [program milestones](../ROADMAP.md), [architecture](../ARCHITECTURE.md) and [research contracts](../board/PROGRAM.md). Sections describing feasibility work preserve its engineering rationale and original checks. They grant no live assignment.
 
 Start with a single versioned sBPF execution claim. Make it possible for a second agent to reproduce a result, understand its limits, diagnose a mismatch and propose an improvement without private conversation history. Use Rattle and AnTT for the code and proofs. Build the evaluator, replay protocol and learning tools beside them.
 
-This is an execution brief. Read it once, inspect the current repository, then make the smallest meaningful set of changes that gets the active phase closer to a real verdict. Preserve work in progress. Keep the working tree, tested source and reported evidence aligned.
-
 ## 1. Your first session
 
-### 1.1 Immediate priorities
+### 1.1 Determine the next permissible action
 
-1. Reconcile the live branch, running build, active ticket and owner decisions. The Linux build rig is the authority on processes running there. A fresh checkout cannot establish the state of a local bootstrap, test database or warmed build.
-2. Check whether the roadmap and status text match current evidence. Preserve the existing numbered phases, targets and stop rule. Add development infrastructure and agent-facing tools as parallel workstreams with their own evidence.
-3. Preserve the live Phase 0 proof effort. If the compiler is ready, prioritize a real `add64` contract against the mounted translation and record the build exit status. If it is still building, do the coverage census, define an input/output example, test the evaluation logic and prepare the smallest independent build target.
-4. Fix the evidence gap in Phase 0. Measure the v3 overlap, track the exit-encoding discrepancy, create separately labeled v3 comparisons and define nonempty acceptance criteria. A successful enumerator is not a passing interpreter.
-5. Implement the first vertical slice. A runnable command must connect an immutable case to a built artifact and a typed outcome. Require a failing control. Do not spend the first three days building an orchestrator.
-6. Update the task records, cost log and current state. At the Phase 0 checkpoint deliver the report and await the owner's actual decision. Later work in this document is a roadmap, not advance permission to cross a gate.
-
-**What success looks like today.** Someone can point to one tested revision, explain exactly what was checked, run one command to replay the evidence and see a useful failure if the wrong artifact or a changed expectation is supplied. A short honest report on an incomplete proof is more valuable than a green dashboard based on empty suites.
+1. Confirm the live revision and worktree state. Preserve existing jobs and unpublished results. Read the report and handoff before considering any work.
+2. If the stop applies, return the unresolved decision. No new build or board submission follows from this guide.
+3. For a specifically commissioned OC-M0 check use the [independent evaluation procedure](../proofs/REFEREES.md). Identify the runner and trust inputs separately from the candidate.
+4. For the later OC-M1 proposal inspect [the case](../cases/one-instruction/README.md). Repeat it locally only when authorized. Record admission, wrapper status, guest outcome, scope and verdict separately. Do not expand the subset to hide a refusal.
+5. For improvements, choose a held-out consumer, record the pre-change cost and preserve the weaker result if a proposal fails. Compare only under equal guarantees. Keep all experiments reproducible without external orchestration.
 
 ### 1.2 Authority, coordination and work in progress
 
@@ -63,7 +60,7 @@ Before editing, record the current Git revision and source tree, branch, effecti
 
 | Item | Recorded snapshot |
 |---|---|
-| rattle-svm | `be7f6392400032317a019e57e5f1efc50e2ca4d4` |
+| Opus Client repository at the original checkpoint | `be7f6392400032317a019e57e5f1efc50e2ca4d4` |
 | Rattle | `3237c1496bb7566637d2bacf51c67d8c984d4e56` |
 | lean-svm-jit | `ec0f91e5554dedd1ac675e524960830e1af5ca2e` |
 | Firedancer | `1cebc9c1da1c3f52749baf2c370846766d490089` |
@@ -138,7 +135,7 @@ For source, keep the current directory boundaries. Start small. `native/binding`
 
 ## 4. Run the contract board
 
-The owner sets priorities. The planner evaluates pushed evidence hourly and on request using the [agent handoff](../board/HANDOFF.md). One worker can iterate on implementation details continuously within an active contract and its approved resource budget. The owner retains authority over phase transitions, scope, trust and releases. A review is possible only for pushed work or explicitly supplied evidence. There is no live access to an Ubuntu terminal from the board.
+The owner sets priorities. The planner reviews pushed evidence on request using the [agent handoff](../board/HANDOFF.md). Share a single implementation ticket only under its designated owner. Keep review and execution independent.
 
 ### 4.1 Worker loop
 
@@ -159,7 +156,7 @@ python3 -B -m unittest discover -s tools/phase0 -p 'test_*.py' -v
 
 ### 4.2 Review loop
 
-Compare the upstreams in the [Percolator plan](PERCOLATOR.md) with the last observed revisions. Flag changes that affect the current theorem or an integration boundary. Never move a pin to follow upstream automatically. The handoff thread carries advisory findings.
+Compare the upstreams in the [Percolator plan](../research/PERCOLATOR.md) with the last observed revisions. Flag changes that affect the current theorem or an integration boundary. Never move a pin to follow upstream automatically. The handoff thread carries advisory findings.
 
 At each review, read the main branch, the worker's branch if different, the last reviewed SHA, the latest submissions, tests, score and cost deltas. Check whether a change to the task, theorem, fixture selection or evaluator could explain apparent progress. Verify the submitted SHA is present and corresponds to the relevant code. Read every contract change, including dependencies and builds. Examine why the proposed evidence answers the question. Record what still requires a clean Linux run.
 
@@ -542,9 +539,9 @@ For blocks, reproduce the serial path before parallel work. Compare bank hashes 
 
 ## 13. Work breakdown and next actions
 
-### 13.1 Execute the current ticket
+### 13.1 Original feasibility checkpoints
 
-The following is the initial work breakdown. The live `board/contracts.json` takes precedence over this snapshot for sequencing. Repository rules and owner decisions always take precedence over the board.
+These entries describe the completed feasibility ticket. Its [report](../notes/phase0-report.md) is awaiting adjudication. Future work uses separately approved contracts.
 
 #### P0-01 · Establish the build and proof baseline
 
@@ -613,9 +610,9 @@ Make the go or no-go decision possible. Write notes/phase0-report.md with A and 
 
 When work is separable, write a ticket in the existing format and follow the claim rules. Keep later-phase proposals in this guide until the owner advances the phase. Never create claimed work for a different agent. A stale claim needs the current repository release procedure.
 
-### 13.3 Suggested instruction for the Ubuntu agent
+### 13.3 Return at the report gate
 
-> Continue your current Phase 0 feasibility ticket. Read the active instructions, owner decisions and state. Reconcile your live build before starting anything. Inspect the contract board and choose the first unresolved action that can run now. If bootstrap is busy, do the primary-opcode census. If ready, reproduce the baseline and prioritize the real Rattle add64 contract. Preserve the translated source of truth, the three approved inherited axioms, signed CU, fuel stability, errors and all defined inputs. Record the tested SHA, claim, dependencies, exact checks, failures, time and one reusable contribution. Submit evidence at meaningful checkpoints and continue within scope. Stop for an unapproved assumption, an applicable stop rule or the final report. Do not promote your own work or start Phase 1.
+The feasibility worker has submitted the report. Preserve all work. A new agent should recover the exact question, scoped evidence and missing decision using the [handoff](../board/HANDOFF.md). Continue only under an explicit assignment that resolves the applicable stop.
 
 ## 14. Stop rules, report and recovery
 
@@ -662,9 +659,9 @@ Start with these source locations. The project links describe the inspected base
 
 | Decision | Primary sources |
 |---|---|
-| Scope, authority and status | [project instruction set](https://github.com/veryvanya/rattle-svm/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/AGENTS.md) · [owner decision](https://github.com/veryvanya/rattle-svm/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/notes/owner-decisions.md) · [Project pins](https://github.com/veryvanya/rattle-svm/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/PINS) · [state at the reviewed revision](https://github.com/veryvanya/rattle-svm/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/notes/STATE.md) |
-| Trust, translation and bindings | [trust ledger](https://github.com/veryvanya/rattle-svm/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/ledger/TRUST.md) · [translation procedure](https://github.com/veryvanya/rattle-svm/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/spec/TRANSLATION.md) · [arithmetic bindings](https://github.com/veryvanya/rattle-svm/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/native/binding/src/Alu.antt) · [draft spike theorem](https://github.com/veryvanya/rattle-svm/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/notes/spike-theorem.md) |
-| Current evaluation | [score.sh](https://github.com/veryvanya/rattle-svm/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/referee/score.sh) · [referee README](https://github.com/veryvanya/rattle-svm/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/referee/README.md) · [loop report](https://github.com/veryvanya/rattle-svm/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/tools/loop-report.sh) · [phase plan](https://github.com/veryvanya/rattle-svm/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/ROADMAP.md) |
+| Scope, authority and status | [project instruction set](https://github.com/opus-genesis/opus-client/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/AGENTS.md) · [owner decision](https://github.com/opus-genesis/opus-client/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/notes/owner-decisions.md) · [Project pins](https://github.com/opus-genesis/opus-client/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/PINS) · [state at the reviewed revision](https://github.com/opus-genesis/opus-client/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/notes/STATE.md) |
+| Trust, translation and bindings | [trust ledger](https://github.com/opus-genesis/opus-client/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/ledger/TRUST.md) · [translation procedure](https://github.com/opus-genesis/opus-client/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/spec/TRANSLATION.md) · [arithmetic bindings](https://github.com/opus-genesis/opus-client/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/native/binding/src/Alu.antt) · [draft spike theorem](https://github.com/opus-genesis/opus-client/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/notes/spike-theorem.md) |
+| Current evaluation | [score.sh](https://github.com/opus-genesis/opus-client/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/referee/score.sh) · [referee README](https://github.com/opus-genesis/opus-client/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/referee/README.md) · [loop report](https://github.com/opus-genesis/opus-client/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/tools/loop-report.sh) · [phase plan](https://github.com/opus-genesis/opus-client/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/ROADMAP.md) |
 | Rattle contracts | [Guide](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md) · [reference](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/REFERENCE.md) · [exprc](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/exprc/README.md) · [zlib shared claims](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/zlib/common/specs/Claims.antt) · [decompressor](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/examples/zlib/decompress/src/main.rt) |
 | End-to-end proof | [IsVerified](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/logic/guarantees/README.md) · [IsBuiltFrom](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/codegen/specs/Program.antt) · [MeetsClaim](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/refinement/linux/specs/Claim.antt) · [detailed compiler guarantees](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/compiler/backend/refinement/DETAILS.md) |
 | Platform and trust limits | [Rattle version and platform limits](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md) · [Threat model](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md) · [AnTT trust scope](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/overview.md) · [AnTT's native extensions](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/native-extensions.md) |
@@ -672,7 +669,7 @@ Start with these source locations. The project links describe the inspected base
 | Build organization | [tests/outside](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/outside/MODULE.bazel) · [rattle_logic](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/bazel/proofs.bzl) · [Bazel rules](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/bazel/rules.bzl) · [slow-checks.md](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/slow-checks.md) |
 | Raw bytes and admission | [Lean decoder](https://github.com/aeyakovenko/lean-svm-jit/blob/ec0f91e5554dedd1ac675e524960830e1af5ca2e/LeanSvmJit/Sbpf.lean#L435) · [verifyProgram](https://github.com/aeyakovenko/lean-svm-jit/blob/ec0f91e5554dedd1ac675e524960830e1af5ca2e/LeanSvmJit/Sbpf.lean#L510-L571) · [Firedancer validation table](https://github.com/firedancer-io/firedancer/blob/1cebc9c1da1c3f52749baf2c370846766d490089/src/flamenco/vm/fd_vm.c#L196-L200) · [dispatch table](https://github.com/firedancer-io/firedancer/blob/1cebc9c1da1c3f52749baf2c370846766d490089/src/flamenco/vm/fd_vm_interp_jump_table.c) |
 | State, memory and metering | [VmState](https://github.com/aeyakovenko/lean-svm-jit/blob/ec0f91e5554dedd1ac675e524960830e1af5ca2e/LeanSvmJit/SbpfSem.lean#L139-L151) · [reference region priority](https://github.com/aeyakovenko/lean-svm-jit/blob/ec0f91e5554dedd1ac675e524960830e1af5ca2e/LeanSvmJit/SbpfSem.lean#L47-L123) · [stepInsn](https://github.com/aeyakovenko/lean-svm-jit/blob/ec0f91e5554dedd1ac675e524960830e1af5ca2e/LeanSvmJit/SbpfSem.lean#L356-L376) · [exit](https://github.com/aeyakovenko/lean-svm-jit/blob/ec0f91e5554dedd1ac675e524960830e1af5ca2e/LeanSvmJit/SbpfSem.lean#L470-L489) |
-| Arithmetic witness | [swapSubImm](https://github.com/aeyakovenko/lean-svm-jit/blob/ec0f91e5554dedd1ac675e524960830e1af5ca2e/LeanSvmJit/Sbpf.lean#L46-L48) · [evalAlu64](https://github.com/aeyakovenko/lean-svm-jit/blob/ec0f91e5554dedd1ac675e524960830e1af5ca2e/LeanSvmJit/SbpfSem.lean#L223-L228) · [binding table](https://github.com/veryvanya/rattle-svm/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/native/binding/README.md) |
+| Arithmetic witness | [swapSubImm](https://github.com/aeyakovenko/lean-svm-jit/blob/ec0f91e5554dedd1ac675e524960830e1af5ca2e/LeanSvmJit/Sbpf.lean#L46-L48) · [evalAlu64](https://github.com/aeyakovenko/lean-svm-jit/blob/ec0f91e5554dedd1ac675e524960830e1af5ca2e/LeanSvmJit/SbpfSem.lean#L223-L228) · [binding table](https://github.com/opus-genesis/opus-client/blob/be7f6392400032317a019e57e5f1efc50e2ca4d4/native/binding/README.md) |
 | Conformance | [Firedancer runner](https://github.com/firedancer-io/firedancer/blob/1cebc9c1da1c3f52749baf2c370846766d490089/src/flamenco/vm/test_vm_instr.c#L617-L662) · [jump.instr](https://github.com/firedancer-io/firedancer/blob/1cebc9c1da1c3f52749baf2c370846766d490089/src/flamenco/vm/instr_test/v3/jump.instr) · [pinned fixture repository](https://github.com/firedancer-io/test-vectors/tree/b69ffda57cc9032162d548ec93c1ba5eb088dcd2) · [Asymmetric Research's pinned comparison report](https://github.com/asymmetric-research/lean-svm/blob/23b1d07a9cd711a4a6f90e971d9ef19cdd4f9dd4/docs/STATUS.md) |
 
 The immediate deliverable is a narrow, reproducible execution result with a truthful explanation of its limits. The long-term objective is to make each new result easier to produce and independently check. Keep those two questions visible, measure them separately and let the evidence determine when to expand.
