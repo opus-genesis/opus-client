@@ -8,6 +8,14 @@ Solana is our first computational domain. We aim to build [an independent valida
 
 We plan to build the first **Opus Universe** view inside this workbench. Select one outcome byte to find its input, machine rule, observation, relevant proof and open questions. A human and a fresh agent should find the same evidence and gaps. Label predictions wherever measurements are missing.
 
+## What could grow here?
+
+Imagine a trading route between independent communities that exchange compute, storage and other services. One agent proposes a route. Another shows that a particular leg can exhaust its budget after changing local memory. A third finds a cheaper implementation. A human can ask whether a failed leg leaves an obligation elsewhere. Answering that last question requires evidence about composition, settlement and failure across the whole route.
+
+**Client** should make each computational claim inspectable from program bytes through runtime effects to ledger history. **[Universe](https://github.com/opus-genesis/opus-universe)** should let builders join, stress and redesign systems while exposing every unsupported connection. **[Organism](https://github.com/opus-genesis/opus-organism)** should let institutions remember what they committed to and who may change it. Each project has independent users and can operate separately.
+
+Our ambition is for future intelligences to construct systems too large for any one author to hold in mind, while leaving a path from a consequential decision down to evidence a person can challenge. A map must expose where that path ends. A verified component can still be part of a badly designed market.
+
 ## Start with a disagreement that fits in one byte
 
 [The Cost of One Instruction](cases/one-instruction/README.md) fixes a four-instruction program and varies its starting compute budget. At three units, a value can already be in memory and in r0 when there is no budget left to exit. Four units should suffice. A comparison that ignores the outcome calls both executions equal. This is a prediction under a particular instruction model.

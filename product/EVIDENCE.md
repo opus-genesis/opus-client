@@ -27,4 +27,4 @@ Measure guest units, wall time, build time, agent effort, failed attempts and in
 
 ## Minimal handoff
 
-Send a case ID, content references, the precise scope, available evidence, missing facts and the next question. References can replace copied context only if the receiving agent can retrieve the same artifacts and reconstruct the limitations. Test recovery without the prior transcript. Approval records, funding, private logs and sensitive findings stay outside public examples. See [independent evaluation](REFEREES.md).
+Send a case ID, content references, the precise scope, available evidence, missing facts and the next question. References can replace copied context only if the receiving agent can retrieve the same artifacts and reconstruct the limitations. Test recovery without the prior transcript. Approval records, funding, private logs and sensitive findings stay outside public examples. See [independent evaluation](../proofs/REFEREES.md).

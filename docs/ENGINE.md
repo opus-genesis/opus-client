@@ -10,7 +10,7 @@ Start with a single versioned sBPF execution claim. Make it possible for a secon
 
 1. Confirm the live revision and worktree state. Preserve existing jobs and unpublished results. Read the report and handoff before considering any work.
 2. If the stop applies, return the unresolved decision. No new build or board submission follows from this guide.
-3. For a specifically commissioned OC-M0 check use the [independent evaluation procedure](REFEREES.md). Identify the runner and trust inputs separately from the candidate.
+3. For a specifically commissioned OC-M0 check use the [independent evaluation procedure](../proofs/REFEREES.md). Identify the runner and trust inputs separately from the candidate.
 4. For the later OC-M1 proposal inspect [the case](../cases/one-instruction/README.md). Repeat it locally only when authorized. Record admission, wrapper status, guest outcome, scope and verdict separately. Do not expand the subset to hide a refusal.
 5. For improvements, choose a held-out consumer, record the pre-change cost and preserve the weaker result if a proposal fails. Compare only under equal guarantees. Keep all experiments reproducible without external orchestration.
 
@@ -154,7 +154,7 @@ python3 -B -m unittest discover -s tools/phase0 -p 'test_*.py' -v
 
 ### 4.2 Review loop
 
-Compare the upstreams in the [Percolator plan](PERCOLATOR.md) with the last observed revisions. Flag changes that affect the current theorem or an integration boundary. Never move a pin to follow upstream automatically. The handoff thread carries advisory findings.
+Compare the upstreams in the [Percolator plan](../research/PERCOLATOR.md) with the last observed revisions. Flag changes that affect the current theorem or an integration boundary. Never move a pin to follow upstream automatically. The handoff thread carries advisory findings.
 
 At each review, read the main branch, the worker's branch if different, the last reviewed SHA, the latest submissions, tests, score and cost deltas. Check whether a change to the task, theorem, fixture selection or evaluator could explain apparent progress. Verify the submitted SHA is present and corresponds to the relevant code. Read every contract change, including dependencies and builds. Examine why the proposed evidence answers the question. Record what still requires a clean Linux run.
 

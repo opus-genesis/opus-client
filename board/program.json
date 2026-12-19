@@ -16,7 +16,7 @@
       "depends_on": [],
       "proposed_role": "Independent referee",
       "question": "Reconstruct the submitted proof and replay evidence from separately provisioned inputs.",
-      "reference": "docs/REFEREES.md",
+      "reference": "proofs/REFEREES.md",
       "evidence": "Two separately scoped receipts with exact source and evaluator identities, assumptions, controls, exclusions, costs and unknowns.",
       "control": "Reject stale results or an empty official comparison described as passing.",
       "state": "unassigned"
@@ -42,7 +42,7 @@
       ],
       "proposed_role": "Implementation worker",
       "question": "Show differences between budgets and observers by admission and field.",
-      "reference": "docs/EVIDENCE.md",
+      "reference": "product/EVIDENCE.md",
       "evidence": "A fresh reader reproduces the same differing fields, refused cases and missing observations from one record.",
       "control": "Reject a comparison that treats an unavailable value as zero.",
       "state": "unassigned"
@@ -82,7 +82,7 @@
       ],
       "proposed_role": "Product worker",
       "question": "Render a reviewed result offline for a human and a fresh agent.",
-      "reference": "docs/INTEGRATION.md",
+      "reference": "product/INTEGRATION.md",
       "evidence": "CLI, machine record and browser agree on inputs, outcome, unsupported fields, proof status and authority.",
       "control": "An absent referee receipt cannot render as verified.",
       "state": "unassigned"
@@ -110,7 +110,7 @@
       ],
       "proposed_role": "Application researcher",
       "question": "Relate one scoped application effect to metered execution, then test reuse.",
-      "reference": "docs/PERCOLATOR.md",
+      "reference": "research/PERCOLATOR.md",
       "evidence": "Separate receipts for model, serialization, compiled artifact, execution and runtime boundaries with explicit missing links.",
       "control": "A synthetic fragment cannot qualify as a complete handler.",
       "state": "unassigned"

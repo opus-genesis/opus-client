@@ -4,7 +4,7 @@ The things only the repository owner can do or decide. Agents: read this to know
 
 ## Running the contract board
 
-Control phase transitions, assumptions, acceptance criteria, spending, schedules and releases. The [handoff](../board/HANDOFF.md) is on request during this transition. The feasibility worker stopped after the [report](../notes/phase0-report.md). The [independent baseline](REFEREES.md) still needs an appointed evaluator. No worker can accept their own submission.
+Control phase transitions, assumptions, acceptance criteria, spending, schedules and releases. The [handoff](../board/HANDOFF.md) is on request during this transition. The feasibility worker stopped after the [report](../notes/phase0-report.md). The [independent baseline](../proofs/REFEREES.md) still needs an appointed evaluator. No worker can accept their own submission.
 
 ## Transfer checklist
 

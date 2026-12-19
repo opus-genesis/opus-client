@@ -2,6 +2,8 @@
 
 **OC-M1 · Proposed replay case · No new measurements.** Inspect the [input and prediction file](case.json). The control is taken from the [existing smoke case](../../tools/svm-smoke.py#L66-L70). The other budgets exercise the boundary around the final instruction.
 
+[Walk the instruction bytes](../../machine/README.md) · [Inspect the premises](../../proofs/README.md) · [Explore the proposed view](../../product/README.md)
+
 The program starts with r1 pointing at a 16-byte zeroed writable stack. Its four instructions are
 
 ```asm
@@ -45,4 +47,4 @@ In a measurement, capture each process status and exact stdout independently bef
 
 The JSON is a case specimen only. The content identity of each of the three earlier design inputs (3, 4, 20) stays unchanged. Budgets 2 and 5 expand the trial to ten observations. A fresh evaluation must reject an omitted outcome byte, changed stack byte, duplicate, missing row and stale binary. Track attempt cost and wall time separately from guest units.
 
-**Return for review** with the [required evidence](../../docs/EVIDENCE.md). A failure is a useful finding. A matched example grants no phase, proof or deployment verdict.
+**Return for review** with the [required evidence](../../product/EVIDENCE.md). A failure is a useful finding. A matched example grants no phase, proof or deployment verdict.

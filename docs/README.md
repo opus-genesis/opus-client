@@ -1,6 +1,10 @@
 # Opus Client engineering documentation
 
-Read the [vision](../VISION.md), [architecture](../ARCHITECTURE.md) and [product research contracts](../board/PROGRAM.md). The [one-instruction case](../cases/one-instruction/README.md) links a specific question to [evidence](EVIDENCE.md), [independent evaluation](REFEREES.md) and [external recovery](INTEGRATION.md). [Ecosystem research](ECOSYSTEM.md) distinguishes adjacent guarantees from the current subset.
+Read the [vision](../VISION.md), [architecture](../ARCHITECTURE.md) and [product research contracts](../board/PROGRAM.md). The [one-instruction case](../cases/one-instruction/README.md) links a specific question to [evidence](../product/EVIDENCE.md), [independent evaluation](../proofs/REFEREES.md) and [external recovery](../product/INTEGRATION.md). [Ecosystem research](../research/ECOSYSTEM.md) distinguishes adjacent guarantees from the current subset.
+
+[Machine and source index](../machine/README.md) · [Proof obligations](../proofs/README.md) · [Research and reuse](../research/README.md) · [Product and readers](../product/README.md)
+
+The four project areas hold the current briefs. This directory retains cross-cutting engineering guidance and the historical paths used by submissions and tools.
 
 | Start with | Use it for |
 |---|---|

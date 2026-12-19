@@ -4,7 +4,7 @@
 
 These are the historical checkpoints of the [completed feasibility ticket](../tickets/phase0-feasibility.md). The [standing rules](../AGENTS.md) and [owner decisions](../notes/owner-decisions.md) govern scope.
 
-[Agent handoff and setup](HANDOFF.md) · [Shared issue #2](https://github.com/opus-genesis/opus-client/issues/2) · [Proposed application bridge](../docs/PERCOLATOR.md)
+[Agent handoff and setup](HANDOFF.md) · [Shared issue #2](https://github.com/opus-genesis/opus-client/issues/2) · [Proposed application bridge](../research/PERCOLATOR.md)
 
 ## Inspect the stopped board from a reviewed checkout
 

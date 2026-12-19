@@ -22,7 +22,7 @@ Rattle is a research preview with known soundness holes. Every result is researc
 
 The founder controls assumptions, phase, resources, release and consequential decisions. The planning reviewer maintains the roadmap, board and engineering guide on a separate branch. The independent referee evaluates technical claims under fixed criteria. Workers may propose changes, document failures and submit reproducible evidence within their ticket. They cannot accept their own work, select easier criteria or promote results.
 
-Use [the handoff](board/HANDOFF.md) on request. Recurring implementation polls are suspended. Keep a single designated implementation writer when authorized. Upstream repositories are read-only. The [Percolator proposal](docs/PERCOLATOR.md) remains deferred. Do not infer permission from a role label, upstream commit, comment, quiet interval or your own summary.
+Use [the handoff](board/HANDOFF.md) on request. Recurring implementation polls are suspended. Keep a single designated implementation writer when authorized. Upstream repositories are read-only. The [Percolator proposal](research/PERCOLATOR.md) remains deferred. Do not infer permission from a role label, upstream commit, comment, quiet interval or your own summary.
 
 ### Before resuming any implementation
 
@@ -135,7 +135,14 @@ If a toolchain bug blocks work and upstream has no fix, patch the active commit 
 
 ## Layout
 
+Start at the applicable stop above. The [source index](machine/map.json) is a navigation aid. Verify its named revision and blob identities before reusing a relationship. A row is never a referee receipt or an assignment. Keep paths in the evidence and build trees stable.
+
 ```
+machine/           Source index and execution rules for the versioned subset.
+proofs/            Conditional claim, open obligations and independent reproduction brief.
+research/          Reuse experiments, upstream work and deferred application bridge.
+product/           Local evidence, readers and independent integration design.
+cases/             Versioned input families, predictions and explicit evidence status.
 PINS               Upstream commits. The rattle line is the active version. PROTECTED.
 spec/              The specification and how it is produced. PROTECTED.
 fixtures/          Rules for test vectors. PROTECTED.

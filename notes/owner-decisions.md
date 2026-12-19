@@ -6,7 +6,7 @@ The owner approved Opus Client by Opus Genesis as the product direction, with Ra
 
 P0-09 remains stopped. No phase advance, new trust, pin change, technical acceptance, expenditure, infrastructure provisioning or autonomous research schedule is granted. The worker suspended the recurring poll for the transition. Review on request. Preserve the existing handoff and do not restart automation under the earlier cadence.
 
-The first proposed milestone is [independent reproduction](../docs/REFEREES.md). The [first replay case](../cases/one-instruction/README.md) defines a later experiment. Neither has been assigned by this planning approval. Cross-project decisions remain with the founder. Opus Client must function independently.
+The first proposed milestone is [independent reproduction](../proofs/REFEREES.md). The [first replay case](../cases/one-instruction/README.md) defines a later experiment. Neither has been assigned by this planning approval. Cross-project decisions remain with the founder. Opus Client must function independently.
 
 ## Earlier decisions
 

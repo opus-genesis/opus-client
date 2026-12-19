@@ -2,9 +2,11 @@
 
 **Planning only. No contract below is assigned.** The [feasibility board](README.md) is stopped at P0-09. Its eight submissions, fingerprints, reviews, evaluator and historical report remain separate from this [proposed work list](program.json). The owner approved planning the product direction and a controlled migration. That decision does not authorize a run, a new phase, spending, deployment or merging.
 
+Use the [machine source index](../machine/map.json) to locate a declaration, [proofs](../proofs/README.md) to inspect its premises, [research](../research/README.md) to frame a controlled comparison and [product](../product/README.md) to interpret a case. The index names the original source revision separately from the planning documents.
+
 ## OC-M0 · Establish truth
 
-The first candidate assignment belongs to an independent referee. Use the [reproduction brief](../docs/REFEREES.md) to review the protected runner and separately reconstruct proof and replay evidence. A read-only assessment may identify a missing prerequisite. Record that as a blocker. Substituting implementation artifacts for an independent build changes the claim.
+The first candidate assignment belongs to an independent referee. Use the [reproduction brief](../proofs/REFEREES.md) to review the protected runner and separately reconstruct proof and replay evidence. A read-only assessment may identify a missing prerequisite. Record that as a blocker. Substituting implementation artifacts for an independent build changes the claim.
 
 **Deliverable.** A private report of reproduced, disputed and unresolved claims tied to source, evaluator and artifact identities. Include incomplete historical provenance and negative controls. Stop for the owner. Preserve the original report even if the reconstruction succeeds.
 

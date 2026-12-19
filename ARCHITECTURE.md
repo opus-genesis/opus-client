@@ -2,6 +2,21 @@
 
 The unit of work is an execution question with a fixed input, specified semantics and observable fields. Keep a question reusable across observers. Keep an observation bound to the exact program, observer and run that produced it.
 
+## Where a change belongs
+
+The four directories below organize the work around questions a contributor can answer. Keep one source of truth for every executable, statement and result.
+
+| Area | Owns | Reuses in place |
+|---|---|---|
+| [Machine](machine/README.md) | Versioned instruction map, state and execution rules | `spec/`, `native/svm/`, `PINS` |
+| [Proofs](proofs/README.md) | Relationships, premises, unresolved obligations and evaluation brief | `native/binding/`, `native/svm/proofs/`, `ledger/` and the separately controlled `referee/` |
+| [Research](research/README.md) | Comparable experiments, proposed improvements and external model relationships | `harness/`, `fixtures/`, `notes/`, `tools/` |
+| [Product](product/README.md) | Case interpretation, local readers and external handoff | `cases/`, typed observations and independent evidence when available |
+
+Build roots, translated files, evaluator paths and historical references stay in place. Existing Bazel mounts, theorem imports and submissions depend on them. The [board](board/README.md) remains the sole engineering queue. The map contains no scheduler, authority or replacement score.
+
+Follow a result in either direction. From `0x95` find the exit rule and its premises. From a disputed outcome trace back through the report encoder, charge and input. When a toolchain changes, recover the original claim at its own revision before asking whether it still holds.
+
 ## What exists
 
 | Layer | Existing reference | Boundary |
@@ -62,6 +77,6 @@ Rattle supplies executable code and contracts. AnTT checks translated definition
 
 ## Organizational boundary
 
-Opus Client defines technical tasks and produces local evidence. The independent referee checks technical validity. The owner controls trust, resources, phase changes and publication. An external coordinator can record assignments, permission, recovery and organizational acceptance. No coordinator is needed to run the local comparison. See [the integration trial](docs/INTEGRATION.md).
+Opus Client defines technical tasks and produces local evidence. The independent referee checks technical validity. The owner controls trust, resources, phase changes and publication. An external coordinator can record assignments, permission, recovery and organizational acceptance. No coordinator is needed to run the local comparison. See [the integration trial](product/INTEGRATION.md).
 
-[Engineering details](docs/ENGINE.md) · [Execution research](docs/DESIGN.md) · [Evidence](docs/EVIDENCE.md) · [Referee procedure](docs/REFEREES.md) · [Ecosystem](docs/ECOSYSTEM.md)
+[Engineering details](docs/ENGINE.md) · [Execution research](docs/DESIGN.md) · [Evidence](product/EVIDENCE.md) · [Referee procedure](proofs/REFEREES.md) · [Ecosystem](research/ECOSYSTEM.md)
