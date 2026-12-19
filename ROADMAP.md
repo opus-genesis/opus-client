@@ -1,4 +1,4 @@
-# Roadmap
+# Opus Client roadmap
 
 Start with the [current state](notes/STATE.md), [owner decisions](notes/owner-decisions.md) and [working rules](AGENTS.md). The [engineering guide](docs/ENGINE.md) breaks each goal into implementation steps, including the proposed replay and evidence tools. [The scoreboard](referee/README.md) is the authority for product scores. None of the proposed tools can advance it.
 
@@ -6,7 +6,27 @@ Start with the [current state](notes/STATE.md), [owner decisions](notes/owner-de
 
 A developer or agent can submit a reproducible SVM execution question, get a scoped result, replay the exact case, identify why two implementations differ and see which claims are supported by checked proofs. Each accepted contribution should strengthen that service or reduce the measured cost of the next contribution. Preserve both the VM correctness targets and the proof-cost target. Publish the two independently.
 
-Phase 0 is active at this revision. Only the owner moves the active phase. See `AGENTS.md` for standing rules. Use `notes/STATE.md` for current progress, `PINS` for revisions, `ledger/TRUST.md` for trust and the referee for accepted measurements. An unchecked box below describes a deliverable. It does not erase partial work.
+**Phase 0 report delivered. P0-09 stop remains active.** See [status](notes/STATE.md), [historical submissions](board/README.md) and [the report](notes/phase0-report.md). The owner approved planning the product milestones below. The numbered engineering phases still govern machine coverage. Neither list dispatches work.
+
+## Product milestones
+
+| ID | What a user can do | Evidence required to demonstrate it |
+|---|---|---|
+| OC-M0 · Establish truth | Distinguish an independently reproduced claim from an unresolved one | [Proof and replay receipts](docs/REFEREES.md) at an identified revision, including partial results and failures |
+| OC-M1 · Replay | Repeat [one four-instruction case](cases/one-instruction/README.md) locally | Five budgets, two observers, ten typed observations and outcome-sensitive controls |
+| OC-M2 · Compare | Explain a difference between programs or observers | Reproducible field-level comparison with explicit admission, failure and exclusion counts |
+| OC-M3 · Verify | Inspect which behavioral claims reach the executable | Checked verifier-to-encoding link and functional driver argument with explicit assumptions |
+| OC-M4 · Reuse | Apply a proven relation to a second problem | A second checked consumer and a comparable cost record |
+| OC-M5 · Workbench | Inspect the same evidence in a terminal, machine record and browser | Independent readers agree on scope, observations, gaps and verdicts |
+| OC-M6 · Accelerate | Evaluate a candidate improvement under fixed rules | Held-out reproduction of a measured benefit without weakened guarantees |
+| OC-M7 · Compose | Trace an application promise to metered execution | Same artifact, relevant runtime assumptions, failure and commit behavior, and a second consumer |
+| OC-M8 · Build | Use an established capability in an Opus Genesis application | Independent replay of an application claim without a private coordinator |
+
+The [planning inventory](board/program.json) records dependencies and negative controls. A workbench can display partial evidence before full proof coverage. Independent evaluation precedes autonomous optimization. Start with [OC-M0 and OC-M1](board/PROGRAM.md) only after their respective owner decisions. No application bridge is commissioned.
+
+## Engineering phases
+
+The checklists below retain the original targets. An unchecked target may have partial worker evidence. Review actual submissions before proposing any repeated work. The original feasibility timebox ended at the report.
 
 ## Phase 0 • Feasibility and one credible replay
 
@@ -61,7 +81,7 @@ Resolve the two original questions.
 
 ## Proposed integration after the Phase 0 decision
 
-Test whether a real application can reuse the machine proof. The [Percolator plan](docs/PERCOLATOR.md) connects ordered serialized effects in svm-antt and percolator-rattle to checked sBPF stores. Start with CancelWithdraw and measure the second use on RequestWithdraw. Distinguish a synthetic fragment, a reachable compiled block and a complete handler with commit. A deployed claim needs its own artifact and environment checks.
+Test whether a real application can reuse a machine proof. The [Percolator plan](docs/PERCOLATOR.md) considers CancelWithdraw and a second consumer, RequestWithdraw. Distinguish a synthetic fragment, an emitted block and a complete handler with commit. The [accounting gap](docs/ECOSYSTEM.md) needs a separate argument.
 
 Bring a bounded proposal to the owner gate. Preserve all current phase targets and score definitions. Follow [the handoff](board/HANDOFF.md) for upstream observations and worker review. Monitoring by itself adds no application or compiler dependency.
 

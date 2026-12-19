@@ -1,18 +1,18 @@
 # From serialized effects to sBPF execution
 
-**Proposed work after the Phase 0 decision.** The [roadmap](../ROADMAP.md) and [owner gates](../AGENTS.md) remain in force. This page adds no active ticket, score, dependency, fixture, promise of compatibility or permission to start another phase.
+**Deferred research proposal.** Read the [upstream theorem scope](ECOSYSTEM.md) first. The cited upstream lines now include compiled-program results under stated assumptions. The open question here is the relation to the same bytes and our instruction meter. Complete independent baseline review before considering a bridge ticket. No dependency, promotion or permission to start follows from this document.
 
 Can a second handler inherit the first handler’s proof about machine execution? Use two external consumers to measure that directly. The eventual query for an agent is which program bytes implement a specific promise, under which conditions, and how to reproduce the result.
 
 ## Why this boundary
 
-[Percolator Lean #232](https://github.com/aeyakovenko/percolator-lean/issues/232) asks for reusable compiled-code refinement in Lean. Application promises should depend on functional models. [svm-antt](https://github.com/aeyakovenko/svm-antt) expresses handler conditions, effects and serialized account changes in AnTT. [percolator-rattle](https://github.com/aeyakovenko/percolator-rattle) uses those to state properties of a real application.
+[Percolator Lean #232](https://github.com/aeyakovenko/percolator-lean/issues/232) asks for reusable compiled-code refinement in Lean. Application promises should depend on functional models. [svm-antt](https://github.com/aeyakovenko/svm-antt) expresses handler conditions, effects and serialized account changes in AnTT. [percolator-antt](https://github.com/aeyakovenko/percolator-antt) uses those to state properties of a real application.
 
 Rattle-SVM can independently connect ordered byte writes to the pinned sBPF semantics, signed budget, failure behavior and eventually the checked x86 host. Keep the existing semantic authority. A theorem about the host interpreter and one about a guest binary answer different questions.
 
 ## First experiment
 
-Read the [AnTT action](https://github.com/aeyakovenko/percolator-rattle/blob/b4a6a5dd37e9f359fce88b5a4c8d50d31245b602/src/Ins/Module.antt#L330-L349), [Lean action](https://github.com/aeyakovenko/percolator-lean/blob/d1a497b93c031641474f554f46f6d8a00735c548/Percolator/InsuranceModule.lean#L833-L849) and [serialized layout](https://github.com/aeyakovenko/svm-antt/blob/be3e62356b872c96851b62b2b9bf2d30de214a31/src/Serial.antt#L41-L76). The two actions describe the same ordered five 64-bit stores for Insurance CancelWithdraw. One value comes from Clock, which is separate from serialized account input. A single receipt in the first full account is a useful starting point.
+Read the [AnTT action](https://github.com/aeyakovenko/percolator-antt/blob/b4a6a5dd37e9f359fce88b5a4c8d50d31245b602/src/Ins/Module.antt#L330-L349), [Lean action](https://github.com/aeyakovenko/percolator-lean/blob/d1a497b93c031641474f554f46f6d8a00735c548/Percolator/InsuranceModule.lean#L833-L849) and [serialized layout](https://github.com/aeyakovenko/svm-antt/blob/be3e62356b872c96851b62b2b9bf2d30de214a31/src/Serial.antt#L41-L76). The two actions describe the same ordered five 64-bit stores for Insurance CancelWithdraw. One value comes from Clock, which is separate from serialized account input. A single receipt in the first full account is a useful starting point.
 
 An external Python exploration of a hand-encoded fragment suggests three controls. Reproduce them independently on the rig. Keep synthetic cases separate from compiled programs, official fixtures and blind tests.
 
@@ -28,7 +28,7 @@ This exploration is unscored. It assumes selected addresses, guard success and a
 |---|---|---|
 | A. One store | Prove an in-bounds eight-byte list write satisfies the existing memory relation for all canonical byte lists, offsets and words. Expose reached axioms. | Reject an invalid span, a shadowing read-only region and an incorrect inside byte. |
 | B. Ordered effects | Lift A through a list, threading intermediate states. Check a synthetic CancelWithdraw fragment through the pinned Lean semantics and the Rattle executable, then prove its exact scope for all admitted states, slots and budgets. | Retain budget and Clock controls, errors, observable masks and a concrete success witness. |
-| C. Reuse | Apply the same theorem to [RequestWithdraw](https://github.com/aeyakovenko/percolator-rattle/blob/b4a6a5dd37e9f359fce88b5a4c8d50d31245b602/src/Ins/Module.antt#L318-L327). Derive the receipt location again. Initially pass calculated values explicitly, then justify their arithmetic. | Report any new field-specific memory proof. Compare agent time, failed attempts, proof lines and clean-check cost at matched scope. |
+| C. Reuse | Apply the same theorem to [RequestWithdraw](https://github.com/aeyakovenko/percolator-antt/blob/b4a6a5dd37e9f359fce88b5a4c8d50d31245b602/src/Ins/Module.antt#L318-L327). Derive the receipt location again. Initially pass calculated values explicitly, then justify their arithmetic. | Report any new field-specific memory proof. Compare agent time, failed attempts, proof lines and clean-check cost at matched scope. |
 | D. Compiled path | Identify one reproducible compiler artifact, source, digest, feature profile, loaded bytes, PC range and reachable entry state. Decode real instructions and justify live registers. | Reject a changed digest or path. Report unsupported instructions precisely. The compiler may choose another sequence. |
 | E. Handler and commit | Derive dispatch, guards, rejection order, Clock provenance, logs, address calculations, writeback and rollback from entry. Include success and failure witnesses. | Compare both error and committed state. Account for aliases, CPI and histories before extending the claim to them. |
 

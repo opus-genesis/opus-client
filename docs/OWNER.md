@@ -4,9 +4,14 @@ The things only the repository owner can do or decide. Agents: read this to know
 
 ## Running the contract board
 
-You decide phase transitions, new assumptions, changes to claims and acceptance criteria, and releases. The planning agent maintains the roadmap and board. The [agent handoff](../board/HANDOFF.md) describes hourly reviews and the Ubuntu worker’s 15-minute checks. You can also request a specific review. Only pushed commits or explicitly shared evidence are visible. Stop the schedules separately. A review should identify the tested revision, the missing evidence, the next bounded task and any decision only you can make.
+Control phase transitions, assumptions, acceptance criteria, spending, schedules and releases. The [handoff](../board/HANDOFF.md) is on request during this transition. The feasibility worker stopped after the [report](../notes/phase0-report.md). The [independent baseline](REFEREES.md) still needs an appointed evaluator. No worker can accept their own submission.
 
-Claude Code on Ubuntu retains its [active ticket](../tickets/phase0-feasibility.md), live build and local logs. It may iterate inside the agreed scope and submit work using the [board protocol](../board/README.md). A worker never accepts its own record. The referee alone produces official results. A planning review may be useful even when no score exists yet.
+## Transfer checklist
+
+- Preserve a verified Git backup, public collaboration records and a separate private copy of untracked research results. Record refs, active PRs, the handoff and any running jobs. Review effective branch rules, collaborators, organization defaults, Apps, workflows, hooks, keys, secret scope, packages and Pages before moving. Resolve any unexpected access change with the founder.
+- Transfer the original repository to `opus-genesis/opus-client`. Keep the previous path unused. Confirm repository ID `1502409004`, public visibility, default branch, refs, issue #2 and any open PRs against the preflight record. Do not rewrite history to adjust old citations.
+- Recheck the eight original card contexts and P0-09 stop. Coordinate local remotes, updated live links and any installed relay at a safe checkpoint. Verify effective access without changing it. On a discrepancy, pause writes and preserve the evidence. Do not infer a right to reverse a move or alter permissions.
+- Confirm any new assignment in the [decision record](../notes/owner-decisions.md) before implementation. The project’s mode and protected paths remain unchanged. A scheduling decision is independent of transfer and merge.
 
 The board does not enforce permissions. Check the submission, review and applicable policy diffs against the last trusted revision. In particular, inspect changes to the board definitions, review records, agent rules and evidence checking scripts. Keep holdouts separate. A shared GitHub identity does not prove which person or agent made a change.
 

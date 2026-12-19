@@ -1,8 +1,8 @@
-# Design
+# Rattle-SVM machine design
 
 This document says what rattle-svm is meant to be. Facts about other projects are as read at the commits in `PINS`. The component map describes targets. See [current progress](../notes/STATE.md) for completed experiments and remaining checks.
 
-For implementation order, the draft state relation, proof boundaries and evidence design see the [engineering guide](ENGINE.md). [The board](../board/README.md) coordinates worker submissions and [scheduled or requested reviews](../board/HANDOFF.md). It has no scoring authority.
+See [product architecture](../ARCHITECTURE.md), [engineering detail](ENGINE.md) and the [review handoff](../board/HANDOFF.md). The [Phase 0 board](../board/README.md) is stopped for owner adjudication. Keep its evidence separate from official scores.
 
 ## 1. What exists
 

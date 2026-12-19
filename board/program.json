@@ -1,0 +1,133 @@
+{
+  "document": "Opus Client product roadmap",
+  "purpose": "Planning reference only",
+  "dispatch": false,
+  "authority": [],
+  "phase0": {
+    "gate": "P0-09",
+    "status": "stopped",
+    "record": "notes/phase0-report.md",
+    "board": "board/contracts.json"
+  },
+  "milestones": [
+    {
+      "id": "OC-M0",
+      "title": "Establish truth",
+      "depends_on": [],
+      "proposed_role": "Independent referee",
+      "question": "Reconstruct the submitted proof and replay evidence from separately provisioned inputs.",
+      "reference": "docs/REFEREES.md",
+      "evidence": "Two separately scoped receipts with exact source and evaluator identities, assumptions, controls, exclusions, costs and unknowns.",
+      "control": "Reject stale results or an empty official comparison described as passing.",
+      "state": "unassigned"
+    },
+    {
+      "id": "OC-M1",
+      "title": "Replay",
+      "depends_on": [
+        "OC-M0"
+      ],
+      "proposed_role": "Implementation worker",
+      "question": "Reproduce one four-instruction program at five budgets on Rattle and original Lean.",
+      "reference": "cases/one-instruction/case.json",
+      "evidence": "Ten identified observations, full outcome comparison and independent replay. Preserve blocked attempts explicitly.",
+      "control": "Detect an omitted outcome, altered stack byte, missing record and wrong executable.",
+      "state": "unassigned"
+    },
+    {
+      "id": "OC-M2",
+      "title": "Compare",
+      "depends_on": [
+        "OC-M1"
+      ],
+      "proposed_role": "Implementation worker",
+      "question": "Show differences between budgets and observers by admission and field.",
+      "reference": "docs/EVIDENCE.md",
+      "evidence": "A fresh reader reproduces the same differing fields, refused cases and missing observations from one record.",
+      "control": "Reject a comparison that treats an unavailable value as zero.",
+      "state": "unassigned"
+    },
+    {
+      "id": "OC-M3",
+      "title": "Verify",
+      "depends_on": [
+        "OC-M0",
+        "OC-M2"
+      ],
+      "proposed_role": "Proof worker",
+      "question": "Relate admitted bytes to the instruction table and account for functional driver wiring.",
+      "reference": "native/svm/CLAIM.md",
+      "evidence": "Independent clean check of the scoped functional link. Keep each remaining premise visible.",
+      "control": "Reject an invalid encoding and a swapped region argument.",
+      "state": "unassigned"
+    },
+    {
+      "id": "OC-M4",
+      "title": "Reuse",
+      "depends_on": [
+        "OC-M3"
+      ],
+      "proposed_role": "Proof worker",
+      "question": "Extract a checked relation with a second independent consumer.",
+      "reference": "docs/LOOP.md",
+      "evidence": "Two checked consumers and a matched task comparison including failure and recheck costs.",
+      "control": "Withhold the speed claim if the domain shrank or a new assumption was introduced.",
+      "state": "unassigned"
+    },
+    {
+      "id": "OC-M5",
+      "title": "Workbench",
+      "depends_on": [
+        "OC-M2"
+      ],
+      "proposed_role": "Product worker",
+      "question": "Render a reviewed result offline for a human and a fresh agent.",
+      "reference": "docs/INTEGRATION.md",
+      "evidence": "CLI, machine record and browser agree on inputs, outcome, unsupported fields, proof status and authority.",
+      "control": "An absent referee receipt cannot render as verified.",
+      "state": "unassigned"
+    },
+    {
+      "id": "OC-M6",
+      "title": "Accelerate",
+      "depends_on": [
+        "OC-M3",
+        "OC-M4"
+      ],
+      "proposed_role": "Research worker",
+      "question": "Test one candidate transformation against a frozen reference and independent evaluation.",
+      "reference": "docs/ENGINE.md",
+      "evidence": "Comparable held-out run with preserved guarantees and a repeatable benefit in one declared metric, counting failures.",
+      "control": "Retain a rejected transformation as a regression test. Reject mask drift.",
+      "state": "unassigned"
+    },
+    {
+      "id": "OC-M7",
+      "title": "Compose",
+      "depends_on": [
+        "OC-M3",
+        "OC-M4"
+      ],
+      "proposed_role": "Application researcher",
+      "question": "Relate one scoped application effect to metered execution, then test reuse.",
+      "reference": "docs/PERCOLATOR.md",
+      "evidence": "Separate receipts for model, serialization, compiled artifact, execution and runtime boundaries with explicit missing links.",
+      "control": "A synthetic fragment cannot qualify as a complete handler.",
+      "state": "unassigned"
+    },
+    {
+      "id": "OC-M8",
+      "title": "Build",
+      "depends_on": [
+        "OC-M5",
+        "OC-M7"
+      ],
+      "proposed_role": "Application team",
+      "question": "Use a reviewed capability in a first Opus Genesis application.",
+      "reference": "VISION.md",
+      "evidence": "An external reader can reproduce the stated application claim and its limits without the originating session.",
+      "control": "Missing host or runtime requirements prevent a deployment claim.",
+      "state": "unassigned"
+    }
+  ]
+}

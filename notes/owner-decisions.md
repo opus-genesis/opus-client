@@ -1,6 +1,14 @@
 # Owner decisions
 
-Decisions the owner has made that bind later work. Newest first.
+## 2026-12-19 · Opus Client planning and controlled transfer
+
+The owner approved Opus Client by Opus Genesis as the product direction, with Rattle-SVM as its research engine. OC-M0 through OC-M8 are a basis for planning. A controlled transfer of the existing repository to `opus-genesis/opus-client` is authorized subject to preservation and access preflight. Approval to prepare a reviewed planning PR does not include merging it. Confirm the transfer outcome separately by repository ID.
+
+P0-09 remains stopped. No phase advance, new trust, pin change, technical acceptance, expenditure, infrastructure provisioning or autonomous research schedule is granted. The worker suspended the recurring poll for the transition. Review on request. Preserve the existing handoff and do not restart automation under the earlier cadence.
+
+The first proposed milestone is [independent reproduction](../docs/REFEREES.md). The [first replay case](../cases/one-instruction/README.md) defines a later experiment. Neither has been assigned by this planning approval. Cross-project decisions remain with the founder. Opus Client must function independently.
+
+## Earlier decisions
 
 ## 2026-12-19 · Recurring coordination
 

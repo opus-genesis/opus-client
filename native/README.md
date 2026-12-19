@@ -2,7 +2,7 @@
 
 Phase 0 uses [binding](binding/README.md) for lemmas over the translated specification. The earlier [Lean translation trial](lean-route/) and [hand-written subset](spike/spec/) are experiments. The latter has no authority over the implementation. See [owner decisions](../notes/owner-decisions.md) and the [draft spike theorem](../notes/spike-theorem.md).
 
-Planned layout:
+See [the current subset interpreter](svm/README.md) and [conditional claim](svm/CLAIM.md). The following layout describes later phases.
 
 | Folder | Proved against | Reference for the port (lean-svm-jit's Rust) | Phase |
 |---|---|---|---|

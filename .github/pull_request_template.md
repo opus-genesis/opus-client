@@ -1,6 +1,6 @@
 ## What this changes
 
-<!-- One or two sentences. Name the ticket. -->
+<!-- Name the authorized scope, applicable stop and proposed change. OC milestones are planning labels only. Separate implementation, evaluation, acceptance and owner decisions. -->
 
 Ticket:
 
