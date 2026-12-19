@@ -130,3 +130,19 @@ Failures: grind on mdecode with abstract arguments; Nat-mul/Nat-add vs native op
 Nat-mul_native, Nat-add_native, mind argument order); an edit script that inserted at a regex bracket.
 
 Left behind: tools/svm-smoke.py, four more negative controls, native/svm/CLAIM.md, Binding.Init/Obs/End.
+
+## 2026-12-19, rig session: P0-08, P0-07, P0-09 (stop)
+
+Added the referee proof runner (protected commit 4884587) and its controls; built a Lean oracle and
+a Firedancer adapter and replayed six named populations three ways (Rattle vs Lean: 0 mismatches in
+4,430 compared cases; Firedancer vs spec: all differences under rules K1-K5, written up in
+notes/spec-proposals). Wrote notes/phase0-report.md with a go recommendation and conditions; the
+Phase 0 queue is stopped for the owner.
+
+Lessons: Firedancer's VM test builds without deps.sh (MACHINE=linux_gcc_x86_64 make test_vm_instr);
+its argv files run as v0, so a v3 adapter is needed; exit codes differ in numbering between Lean and
+the wire format, so compare by name; a comparer control that crashes one side can masquerade as a
+detection, so controls must require zero errors.
+
+Left behind: referee/run-proofs.sh, tools/referee-controls.sh, harness/lean-oracle,
+harness/fd-adapter, harness/replay.

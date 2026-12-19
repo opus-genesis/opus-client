@@ -33,3 +33,4 @@
 2026-12-19	p006-end-to-end	0	3237c14	9	14	70	128	P0-06 Init/Obs/End/list-dec-ok/fits_widths; 429/429 clean 1.4 s; submission written
 2026-12-19	p008-referee-runner	0	3237c14	0	4	35	127	tooling: referee/run-proofs.sh + 6 controls; runner pass 127 s, controls 73 s
 2026-12-19	p007-replay	0	3237c14	0	20	110	n/a	tooling: Lean oracle, Firedancer adapter, replay of 6 populations (~80 s), 4 controls
+2026-12-19	p009-report	0	3237c14	0	1	25	n/a	documentation: notes/phase0-report.md; edit-to-trial 7 s measured

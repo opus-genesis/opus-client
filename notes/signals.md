@@ -98,3 +98,11 @@ for the relay are appended here and pushed, newest last, using the issue's first
   checked; not claimed as Firedancer faults).
 - 4 of 4 comparer negative controls detected.
 - Next: P0-09 decision packet, then stop for the owner.
+
+[WORKER] STOP | P0-09 | phase0-report
+- notes/phase0-report.md written: answers to A and B, theorem scope and gaps, costs (452
+  obligations, 1,114 agent minutes including failures and tooling), toolchain gaps, ledger (0 P
+  rows), comparison coverage, recommendation: go with four conditions.
+- Owner decisions listed there: v3 spec vs Firedancer differences (check Agave), driver wiring,
+  ratchet floor, v0/v2 substitution, Percolator bridge.
+- Phase 0 queue stopped; the worker waits for the owner and will only answer reviews.

@@ -6,7 +6,7 @@ The agent updates this at the end of every session. Keep it short and current. A
 |---|---|
 | Last updated | 2026-12-19 (rig session) |
 | Phase | 0 |
-| Current step | Phase 0: P0-01 to P0-08 submitted (pending review; P0-06 partial); P0-09 report next |
+| Current step | Phase 0 STOPPED for the owner: notes/phase0-report.md written (P0-09); P0-01..P0-08 submitted, pending review |
 | Ticket in hand | phase0-feasibility |
 | Active Rattle commit | `3237c1496bb7566637d2bacf51c67d8c984d4e56` (see `PINS`) |
 | Rattle on build rig | yes: bootstrapped from scratch at the pin (stages 4 = 5), about 101 min; exit code not captured (unknown). Smoke test, exprc and x86 model pass |
@@ -106,7 +106,8 @@ phase suite                  pass / total                   reference
 
 ## Next
 
-1. P0-09: write notes/phase0-report.md, push, stop for the owner.
+1. STOP: waiting for the owner's Phase 0 decision (notes/phase0-report.md). Only reviews of
+   submitted cards, and a fresh run on request, until then.
 2. P0-08 submitted; the referee should rerun `referee/run-proofs.sh` on its own rig.
 3. P0-06 follow-ups if time: driver I/O contract (as Rattle's echo), Encodes from verifyProgram.
 4. Feasibility clock: bootstrap finished 2026-12-18 20:06 UTC; about three working days, then P0-09.
