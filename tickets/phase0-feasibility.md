@@ -1,6 +1,6 @@
 # phase0-feasibility
 
-Status: claimed
+Status: done
 Owner: claude-code@build-rig
 Claimed: 2026-12-18
 Branch: main
@@ -19,3 +19,7 @@ This is one ticket because the steps depend on each other and suit one agent on 
 ## Notes
 
 If you were already working on Phase 0 before this ticket existed, claim it and carry on.
+- 2026-12-19: done. notes/phase0-report.md pushed (aec7555); P0-01..P0-08 submitted for review, the
+  owner decides Phase 0. Left behind: Binding library (429 declarations), native/svm crate and
+  verified svm_run, referee/run-proofs.sh with controls, harness/lean-oracle, harness/fd-adapter,
+  harness/replay, docs/PLAYBOOK.md entries, notes/spec-proposals/v3-firedancer-differences.md.
