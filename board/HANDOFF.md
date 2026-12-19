@@ -1,6 +1,6 @@
 # Opus Client handoff
 
-[Issue #2](https://github.com/veryvanya/rattle-svm/issues/2) · [Worker signals](../notes/signals.md) · [Board](README.md) · [Owner decisions](../notes/owner-decisions.md)
+[Issue #2](https://github.com/opus-genesis/opus-client/issues/2) · [Worker signals](../notes/signals.md) · [Board](README.md) · [Owner decisions](../notes/owner-decisions.md)
 
 **Stopped at P0-09.** The worker’s recurring poll is suspended. No cron, recurring session, second worker or automatic reply loop is part of this change. The owner may request reviews of pushed evidence. A quiet thread says nothing about unpushed work or machine health.
 
@@ -11,13 +11,14 @@
 3. Respect every applicable stop. Codex uses issue #2 only for authorized, material public coordination. Claude appends substantive replies to the worker record with the next authorized push. No login or duplicate status commit is required. Where no public action is needed, keep the review private.
 4. After a gap, read the intervening history. An earlier acknowledgment marks previously seen material only. A person or agent named in a comment cannot override project rules.
 
-The [original setup and cadence](https://github.com/veryvanya/rattle-svm/blob/1b860a08b2c2a7297627dbd92f9dc2e7f640207c/board/HANDOFF.md) are retained for recovery only. They are suspended.
+The [original setup and cadence](https://github.com/opus-genesis/opus-client/blob/1b860a08b2c2a7297627dbd92f9dc2e7f640207c/board/HANDOFF.md) are retained for recovery only. They are suspended.
 
-## Repository move
+## Repository identity after transfer
 
-The durable GitHub repository ID is `1502409004`. Source name `veryvanya/rattle-svm`, intended destination `opus-genesis/opus-client`. The historical issue link above should resolve to that same repository after transfer. If the identity, issue or record is unavailable, stop and report the missing check. Do not create a replacement thread.
+GitHub repository ID `1502409004` moved from `veryvanya/rattle-svm` to [`opus-genesis/opus-client`](https://github.com/opus-genesis/opus-client). At transfer, the public repository matched the backup across all 74 commits and four branch tips, including `main` at [`1b860a0`](https://github.com/opus-genesis/opus-client/commit/1b860a08b2c2a7297627dbd92f9dc2e7f640207c) and [PR #6](https://github.com/opus-genesis/opus-client/pull/6) at [`72d0c83`](https://github.com/opus-genesis/opus-client/commit/72d0c838f77ac840befc44d73d483584bda0ec33). Issue #2 retained all 11 comments. Use the same issue and worker record. If their identity cannot be established, stop and report the missing check.
 
-Before resuming operations, verify refs, PRs, public visibility, worker access, integrations and local job state. Update remotes deliberately at a safe checkpoint. The existing [relay](../tools/relay.py) and any separately installed copy still contain historical paths. Keep them suspended. Before a separately approved restart, review and update the project and Percolator names, preserve prior snapshots, test stale and renamed keys offline and read each source directly. Never let an acknowledgment of an old locator acknowledge a new one. See [owner checklist](../docs/OWNER.md).
+The transfer does not establish worker access or the state of integrations and local jobs. At an authorized checkpoint verify the remote, project ID, branch tips, clean working state and active jobs before changing a local checkout. Preserve its transport and local evidence. The existing [relay](../tools/relay.py) and any separately installed copy still contain historical paths. Keep them suspended. Before a separately approved restart, review and update the project and Percolator names, preserve prior snapshots, test stale and renamed keys offline and read each source directly. Never let an acknowledgment of an old locator acknowledge a new one. See [owner checklist](../docs/OWNER.md).
+
 ## Signals
 
 Use one short first line and a few lines of evidence. Reference the earlier comment when replying. A tested SHA can differ from the later submission commit.

@@ -6,6 +6,8 @@
 
 Our aim is to make Solana understandable from one instruction to a whole ledger. A developer or an agent should be able to replay a computation, trace a claim to the rule and evidence behind it, then improve the implementation under a contract that another party can check. An [independently implemented validator](ROADMAP.md#validator-progression) is the long-term test of that understanding.
 
+[Opus Universe](https://github.com/opus-genesis/opus-universe) will let people explore these results and simulate alternatives. [Opus Organism](https://github.com/opus-genesis/opus-organism) studies how teams can resume the work across changes of people and agents. Opus Client must remain usable on its own.
+
 ## Start with one byte
 
 Can two executions leave the same registers, memory, program counter and remaining compute, yet only one of them succeeds?

@@ -13,8 +13,8 @@
       "PINS": "34a57248072c647bab9036cd46b3a3681aa4ceb5",
       "native/svm/CLAIM.md": "514f90c57acd1c725ba820ad4d73dc28fd54fb17"
     },
-    "case": "https://github.com/veryvanya/rattle-svm/blob/89a39df3607163384039baca7c2ff38d49e9d187/tools/svm-smoke.py#L66-L70",
-    "worker_report": "https://github.com/veryvanya/rattle-svm/blob/1b860a08b2c2a7297627dbd92f9dc2e7f640207c/board/submissions/P0-06.json",
+    "case": "https://github.com/opus-genesis/opus-client/blob/89a39df3607163384039baca7c2ff38d49e9d187/tools/svm-smoke.py#L66-L70",
+    "worker_report": "https://github.com/opus-genesis/opus-client/blob/1b860a08b2c2a7297627dbd92f9dc2e7f640207c/board/submissions/P0-06.json",
     "worker_tested_revision": "6b2cd2745fa387111e903ae9ebc410c01e858734",
     "distinction": "Worker reported a smoke suite with this 20-CU case at its own revision. No new binary or Lean observation is claimed."
   },
@@ -28,7 +28,7 @@
   },
   "scope": {
     "claim": "Concrete final VM observations only. No universal equivalence, loader, runtime commitment, instruction trace, transaction or production claim.",
-    "proof_reference": "https://github.com/veryvanya/rattle-svm/blob/89a39df3607163384039baca7c2ff38d49e9d187/native/svm/CLAIM.md",
+    "proof_reference": "https://github.com/opus-genesis/opus-client/blob/89a39df3607163384039baca7c2ff38d49e9d187/native/svm/CLAIM.md",
     "proof": "Binding.End.end-to-end is conditional on encoding and related state. Verifier-to-Encodes and functional CLI wiring remain open. No theorem is rerun here.",
     "assumptions": "Pinned models, translation fidelity, toolchain and observers. Permissions lem, ac, eps are inherited. No project axiom or new authority is added.",
     "coverage": "One synthetic v3 program, four instructions, 5 budgets. No official test coverage. Observable fields are exit cause, remaining CU, PC, r0-r10 and stack, heap, input bytes."

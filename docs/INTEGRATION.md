@@ -2,7 +2,7 @@
 
 The first trial uses [The Cost of One Instruction](../cases/one-instruction/README.md). Everything here is a proposed experiment. Opus Client has no dependency on an external coordinator. No service, organization account, shared database or wallet is needed to read the case.
 
-| Technical responsibilities in Opus Client | Organizational responsibilities in a coordinator such as Organism |
+| Technical responsibilities in Opus Client | Organizational responsibilities in a coordinator such as [Opus Organism](https://github.com/opus-genesis/opus-organism) |
 |---|---|
 | Define the question, input identity, comparison and proof requirements | Decide which work to commission and under what mandate |
 | Run selected local observers and retain technical evidence | Assign workers, allocate capacity and recover after interruptions |
