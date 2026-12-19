@@ -1,6 +1,6 @@
 # native/svm: the Rattle crate
 
-rattle-svm's Rattle code, contracts and proofs, as a Bazel module outside Rattle's own (the layout of
+Opus Client’s Rattle code, contracts and proofs, as a Bazel module outside Rattle's own (the layout of
 Rattle's `tests/outside`). Phase 0. Nothing here is a referee result.
 
 ## Layout

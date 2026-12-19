@@ -23,7 +23,7 @@ Follow a result in either direction. From `0x95` find the exit rule and its prem
 |---|---|---|
 | Specification | [Pinned revisions](PINS), [translation](spec/TRANSLATION.md) | The reference is the pinned lean-svm-jit sBPF semantics. Translation fidelity remains an assumption. |
 | Formal model | [AnTT bindings](native/binding/README.md), [coverage](native/binding/COVERAGE.md) | The step argument relates a particular model and encoded program. Read the premises. |
-| Execution | [Rattle-SVM](native/svm/README.md), [functional claim](native/svm/CLAIM.md) | Selected v3 instructions on an x86-64 Linux implementation. Verifier admission and CLI wiring still have open obligations. |
+| Execution | [Opus Client interpreter](native/svm/README.md), [functional claim](native/svm/CLAIM.md) | Selected v3 instructions on an x86-64 Linux implementation. Verifier admission and CLI wiring still have open obligations. |
 | Observers | [Replay harness](harness/replay/README.md) | Rattle and original Lean compare a defined state projection. The Firedancer adapter has different admission and observation limits. |
 | Evaluation | [Referee](referee/README.md), [trust ledger](ledger/TRUST.md) | A clean proof runner exists. Official fixture runners and independent results are incomplete. |
 | Research history | [Board](board/README.md), [costs](notes/costs.tsv), [playbook](docs/PLAYBOOK.md) | Planning state, failures and lessons remain separate from technical verdicts. |

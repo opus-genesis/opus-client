@@ -1,12 +1,12 @@
-# Rattle-SVM machine design
+# Opus Client machine design
 
-This document says what rattle-svm is meant to be. Facts about other projects are as read at the commits in `PINS`. The component map describes targets. See [current progress](../notes/STATE.md) for completed experiments and remaining checks.
+This design covers the Opus Client interpreter and proposed JIT. Facts about other projects are as read at the commits in `PINS`. The component map describes targets. See [current progress](../notes/STATE.md) for completed experiments and remaining checks.
 
 See [product architecture](../ARCHITECTURE.md), [engineering detail](ENGINE.md) and the [review handoff](../board/HANDOFF.md). The [Phase 0 board](../board/README.md) is stopped for owner adjudication. Keep its evidence separate from official scores.
 
 ## 1. What exists
 
-**lean-svm** (Anatoly Yakovenko) compiles Lean 4 programs to sBPF. It is the program side: you write and prove a program in Lean and get bytecode. rattle-svm does not overlap with it.
+**lean-svm** (Anatoly Yakovenko) compiles Lean 4 programs to sBPF. It is the program side: you write and prove a program in Lean and get bytecode. Opus Client starts with the resulting bytes.
 
 **lean-svm-jit** (same author, Apache-2.0, Lean 4 with no dependencies) is the machine side. It contains:
 
@@ -21,11 +21,11 @@ Its README lists what remains trusted: the hand-written x86-64 model, the Rust c
 
 **lean-svm** (Asymmetric Research, AGPL-3.0) is an executable Lean model of the whole runtime, through transactions and blocks to the bank hash. By its own report it has zero mismatches against Firedancer on the fixture suites it runs and reproduces the cluster's bank hash for 562 consecutive mainnet blocks.
 
-## 2. What rattle-svm is
+## 2. The Opus Client execution engine
 
 An sBPF virtual machine written in Rattle, first an interpreter and then a JIT, with one kind of theorem throughout:
 
-> For every program, input and compute budget, the observable result produced by the rattle-svm executable equals the result the specification gives.
+> For every program, input and compute budget, the observable result produced by the Opus Client executable equals the result the specification gives.
 
 "The executable" is the point. The statement is about the compiled x86-64 program running on Rattle's processor model, reached through Rattle's verified backend. It is not about a function in a proof assistant that an unverified compiler later turns into machine code.
 
@@ -38,14 +38,14 @@ The specification for the machine is lean-svm-jit's `Sbpf.lean` and `SbpfSem.lea
 Reasons for this choice:
 
 - **Licence.** It is Apache-2.0, like Rattle. Its definitions, and a translation of them, can be committed here with attribution.
-- **It is already tied to a tested model.** lean-svm-jit carries proofs connecting its semantics to the Asymmetric Research model. rattle-svm inherits that link without touching AGPL code.
+- **It is already tied to a tested model.** lean-svm-jit carries proofs connecting its semantics to the Asymmetric Research model. Opus Client inherits that link without touching AGPL code.
 - **Tooling fit.** It builds on a Lean release with no dependencies.
 - **It is the model its author and the projects around it already use.** A result stated against it is directly comparable with theirs.
 
 The chain of evidence, once built:
 
 ```
-rattle-svm executable
+Opus Client executable
    = lean-svm-jit sBPF semantics             proved here, checked by AnTT
    = a mirror of Asymmetric Research's step  proved in lean-svm-jit, checked by Lean
    ~ the Asymmetric Research definitions     proved in part, by lean-svm-jit's bridge package
@@ -100,7 +100,7 @@ Phase 0 separates the translation experiment from the end-to-end Rattle contract
 5. **Specification drift.** lean-svm-jit changes quickly. Moving its pin means re-proving whatever depends on the changed definitions. Measure the cost of the first move.
 6. **Aborts.** Rattle models stack and heap exhaustion but cannot yet rule them out. The theorem reads "if the program does not abort, its result equals the specification" until that changes.
 7. **Fixture reach.** The public fixtures are thin in places. Passing them is necessary and not sufficient.
-8. **Whether full proof beats validation in practice.** lean-svm-jit validates each output of a fast unverified JIT. rattle-svm bets that proving the JIT itself is affordable with Rattle. If it is not, a proved validator written in Rattle is the fallback, and still shrinks the trusted base.
+8. **Whether full proof beats validation in practice.** lean-svm-jit validates each output of a fast unverified JIT. Opus Client will test whether proving the JIT itself is affordable with Rattle. If it is not, a proved validator written in Rattle is the fallback, and still shrinks the trusted base.
 
 ## 8. A moving toolchain
 

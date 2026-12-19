@@ -1,4 +1,4 @@
-# Opus Client · Rattle-SVM engineering guide
+# Opus Client engineering guide
 
 **P0-09 stop.** Read [the current decision](../notes/owner-decisions.md), [program milestones](../ROADMAP.md), [architecture](../ARCHITECTURE.md) and [research contracts](../board/PROGRAM.md). Sections describing feasibility work preserve its engineering rationale and original checks. They grant no live assignment.
 
@@ -58,7 +58,7 @@ Before editing, record the current Git revision and source tree, branch, effecti
 
 | Item | Recorded snapshot |
 |---|---|
-| rattle-svm | `be7f6392400032317a019e57e5f1efc50e2ca4d4` |
+| Opus Client repository at the original checkpoint | `be7f6392400032317a019e57e5f1efc50e2ca4d4` |
 | Rattle | `3237c1496bb7566637d2bacf51c67d8c984d4e56` |
 | lean-svm-jit | `ec0f91e5554dedd1ac675e524960830e1af5ca2e` |
 | Firedancer | `1cebc9c1da1c3f52749baf2c370846766d490089` |

@@ -8,7 +8,7 @@ Can a second handler inherit the first handler’s proof about machine execution
 
 [Percolator Lean #232](https://github.com/aeyakovenko/percolator-lean/issues/232) asks for reusable compiled-code refinement in Lean. Application promises should depend on functional models. [svm-antt](https://github.com/aeyakovenko/svm-antt) expresses handler conditions, effects and serialized account changes in AnTT. [percolator-antt](https://github.com/aeyakovenko/percolator-antt) uses those to state properties of a real application.
 
-Rattle-SVM can independently connect ordered byte writes to the pinned sBPF semantics, signed budget, failure behavior and eventually the checked x86 host. Keep the existing semantic authority. A theorem about the host interpreter and one about a guest binary answer different questions.
+Opus Client aims to connect ordered byte writes to the pinned sBPF semantics, signed budget, failure behavior and eventually the checked x86 host. Keep the existing semantic authority. A theorem about the host interpreter and one about a guest binary answer different questions.
 
 ## First experiment
 

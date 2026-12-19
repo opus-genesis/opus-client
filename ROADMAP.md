@@ -78,7 +78,7 @@ Resolve the two original questions.
 
 - [ ] Define account state transitions, ownership and signer rules, CPI and nested invocation, native programs, shared state, fees, failure and rollback in the approved runtime model.
 - [ ] Preserve coverage for `instr_vm_programs`, `instr_system`, `instr_bpf_loader_v3`, `instr_vote`, `instr_misc`, `instr_precompile`, `instr_zk_sdk` and `txn`. Track partial adoption by suite, feature set and observation.
-- [ ] Deliver the planned C interface compatible with lean-svm-jit and run its C integration test against rattle-svm. Keep foreign code, marshaling and host integration explicitly outside the theorem until separately checked. Compare complete post-state on both successful and failed transactions.
+- [ ] Deliver the planned C interface compatible with lean-svm-jit and run its C integration test against Opus Client. Keep foreign code, marshaling and host integration explicitly outside the theorem until separately checked. Compare complete post-state on both successful and failed transactions.
 - [ ] Expose offline transaction replay with captured account data, feature set, slot inputs and sysvars. Return account changes, charges and assumptions. Missing state yields an explicit incomplete result.
 
 ## Phase 5 • Blocks

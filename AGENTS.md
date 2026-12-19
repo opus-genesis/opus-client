@@ -8,9 +8,9 @@ This file is the standing instruction for any coding agent working in this repos
 
 ## Goal
 
-Opus Client is the product. Rattle-SVM is the engine. Build toward checked execution, scoped comparisons and measured reuse. [Architecture](ARCHITECTURE.md) locates the current components. [Program contracts](board/PROGRAM.md) are unassigned planning records.
+Opus Client includes the Rattle interpreter, the machine map and the local evidence tools. Build toward checked execution, scoped comparisons and measured reuse. [Architecture](ARCHITECTURE.md) locates the current components. [Program contracts](board/PROGRAM.md) are unassigned planning records.
 
-The target theorem for the declared domain at each stage requires that for every program, input and compute budget, the observable result produced by the rattle-svm executable equals the result the specification gives.
+The target theorem for the declared domain at each stage requires that for every program, input and compute budget, the observable result produced by the Opus Client executable equals the result the specification gives.
 
 The specification is the sBPF semantics in lean-svm-jit (`Sbpf.lean`, `SbpfSem.lean`), translated into AnTT. Read `README.md`, `docs/DESIGN.md` and `docs/LOOP.md` before working. `ROADMAP.md` has the phases. The repository is public and Apache-2.0.
 

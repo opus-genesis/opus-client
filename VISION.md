@@ -2,7 +2,7 @@
 
 A developer hands an agent a faster Solana program. The agent says the outputs match. Before relying on the change, the developer wants to know which inputs were tried, which failures were compared, what was proved, and whether the answer still applies after the next compiler update.
 
-**Opus Client by Opus Genesis** is building a local execution and verification workbench for those questions. Rattle-SVM is its research engine. Opus Genesis is the first intended user. Developers and agents outside the organization should be able to repeat the same investigation without our accounts, services or conversation history.
+**Opus Client by Opus Genesis** is building a local execution and verification workbench for those questions. The first execution engine is written in Rattle. Opus Genesis is the first intended user. Developers and agents outside the organization should be able to repeat the same investigation without our accounts, services or conversation history.
 
 Solana is our first computational domain. We aim to build [an independent validator](ROADMAP.md#validator-progression) through steps that are useful on their own.
 

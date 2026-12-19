@@ -25,7 +25,7 @@ These are **predictions**. Execution of the expanded case and independent review
 
 ## What exists today
 
-Rattle-SVM is the research engine behind Opus Client. It implements a small sBPF v3 subset in [Rattle](https://github.com/anthropics/rattle), connects contracts to [translated Lean semantics](spec/TRANSLATION.md) through AnTT, and includes a [local comparison harness](harness/replay/README.md). The long-term goal is a checked executable and cheaper investigation of the next program change.
+The [Opus Client interpreter](native/svm/README.md) implements a small sBPF v3 subset in [Rattle](https://github.com/anthropics/rattle), connects contracts to [translated Lean semantics](spec/TRANSLATION.md) through AnTT, and includes a [local comparison harness](harness/replay/README.md). The long-term goal is a checked executable and cheaper investigation of the next program change.
 
 | Evidence | What it supports |
 |---|---|
@@ -60,7 +60,7 @@ The [machine research design](docs/DESIGN.md) describes the target JIT, processo
 
 ## How the reference works
 
-Rattle-SVM targets the sBPF semantics in lean-svm-jit. The project [translates](spec/TRANSLATION.md) Lean definitions into AnTT and connects them to Rattle contracts. Original Lean also runs as a separate observer. Both paths share a semantic source. A match says something about that model and the compared fields. Establishing behavior in a live runtime requires further evidence.
+Opus Client targets the sBPF semantics in lean-svm-jit. The project [translates](spec/TRANSLATION.md) Lean definitions into AnTT and connects them to Rattle contracts. Original Lean also runs as a separate observer. Both paths share a semantic source. A match says something about that model and the compared fields. Establishing behavior in a live runtime requires further evidence.
 
 The Asymmetric Research model remains an external reference. The [design](docs/DESIGN.md) describes the relationships and limitations.
 
@@ -108,7 +108,7 @@ Rattle needs x86-64 Linux, AVX2, 32 GiB of RAM, about 100 GB of disk and several
 
 ## Artwork
 
-[The Reckoning Engine](docs/assets/opus-client.jpg) imagines a community assembling the machine. This generated illustration borrows the folded surfaces and signal paths of the Opus Genesis films. [Social preview](docs/assets/opus-client-social.png) · [Earlier procedural print](docs/assets/rattle-svm-opus-genesis.png) · [Original print generator](tools/art/README.md)
+[The Reckoning Engine](docs/assets/opus-client.jpg) imagines a community assembling the machine. This generated illustration borrows the folded surfaces and signal paths of the Opus Genesis films. [Social preview](docs/assets/opus-client-social.png) · [Earlier artwork and reproduction guide](tools/art/README.md)
 
 ## Licence
 

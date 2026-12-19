@@ -1,6 +1,6 @@
 # The loop
 
-rattle-svm is meant to be built by a loop that speeds itself up. This document says what the loop is, what makes it compound, and how to tell whether it is working.
+Opus Client tests whether solving one problem reduces the cost of the next. This guide describes what to keep, how to reuse it and how to measure the effect.
 
 ## Measure reuse before scaling search
 
