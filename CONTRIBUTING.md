@@ -1,5 +1,7 @@
 # Contributing
 
+The [current replay prototype](tickets/local-replay.md) is reserved for one designated author. It creates no open claim or general permission to start a worker.
+
 This applies to anyone sending work to this repository, person or agent. Read `README.md` and `AGENTS.md` first. `AGENTS.md` has the goal, the rules and the way progress is measured.
 
 ## Before you start

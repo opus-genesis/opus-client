@@ -1,6 +1,8 @@
 # Opus Client · Instructions for coding agents
 
-**STOP · P0-09** — The feasibility report exists and its ticket is complete. No worker implementation assignment is active. Do not claim a new ticket, run a build, resume a scheduler or start Phase 1 from this planning update. Preserve the [report](notes/phase0-report.md), [worker signals](notes/signals.md) and all original submissions. A later decision must address the applicable gate explicitly.
+**Start at [the local replay ticket](tickets/local-replay.md).** The founder granted a one-session exception to the P0-09 stop for a designated author, one writer and read-only reviewers. Only that author with the founder's direct revision-specific handoff may begin. The exception covers an isolated local prototype, tests and proof investigation. It grants no remote writes, publication, independent evaluation, scheduling or phase change.
+
+**All other work stays stopped.** Preserve the [Phase 0 report](notes/phase0-report.md), [worker signals](notes/signals.md), historical ticket and submissions. For this private exception, follow the ticket instead of the general sync, claim, build, board, push or checkpoint procedure below. No assignment can restart itself. Return privately and stop at the original deadline.
 
 Read [owner decisions](notes/owner-decisions.md), [state](notes/STATE.md), [the board](board/README.md) and [the handoff](board/HANDOFF.md). Resolve conflict in favor of the applicable stop. An approved roadmap, repository move or planning merge alone cannot release work.
 
@@ -14,7 +16,7 @@ The target theorem for the declared domain at each stage requires that for every
 
 The specification is the sBPF semantics in lean-svm-jit (`Sbpf.lean`, `SbpfSem.lean`), translated into AnTT. Read `README.md`, `docs/DESIGN.md` and `docs/LOOP.md` before working. `ROADMAP.md` has the phases. The repository is public and Apache-2.0.
 
-**Current engineering phase** — Phase 0, stopped after the report. Product milestones OC-M0 through OC-M8 describe capabilities. They never change the numbered phase.
+**Current engineering phase** — Phase 0, stopped after the report except for the single private assignment above. Product milestones OC-M0 through OC-M8 describe capabilities. They never change the numbered phase.
 
 Rattle is a research preview with known soundness holes. Every result is research output, never production assurance.
 

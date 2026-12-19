@@ -1,6 +1,10 @@
 # Tickets
 
+**Current exception.** The founder has reserved the [local replay assignment](../tickets/local-replay.md) for one session. Its private return replaces the standard claim, push and close steps below. It cannot be claimed again or reassigned by a worker.
+
 One file per piece of work. A ticket is claimed before work starts, so two agents never do the same thing. `tools/tickets.sh` lists them and flags stale claims.
+
+The separate [axiom-reduction draft](https://github.com/opus-genesis/opus-client/pull/5) concerns an existing research ticket. Check its disposition with the owner before treating that ticket as available. It is outside the local replay assignment.
 
 ## Tickets and board checkpoints
 

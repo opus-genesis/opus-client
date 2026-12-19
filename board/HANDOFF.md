@@ -1,8 +1,10 @@
 # Opus Client handoff
 
+**Private handoff.** The [local replay assignment](../tickets/local-replay.md) has one writer. The author returns private artifacts directly to the founder. Do not append a signal, poll issue #2, start a scheduler or post the results. The general handoff below remains suspended.
+
 [Issue #2](https://github.com/opus-genesis/opus-client/issues/2) · [Worker signals](../notes/signals.md) · [Board](README.md) · [Owner decisions](../notes/owner-decisions.md)
 
-**Stopped at P0-09.** The worker’s recurring poll is suspended. No cron, recurring session, second worker or automatic reply loop is part of this change. The owner may request reviews of pushed evidence. A quiet thread says nothing about unpushed work or machine health.
+**Stopped at P0-09.** The worker’s recurring poll is suspended. No cron, recurring session, second implementation writer or automatic reply loop is part of this change. The owner may request reviews of pushed evidence. A quiet thread says nothing about unpushed work or machine health.
 
 ## At a review
 

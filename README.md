@@ -1,12 +1,16 @@
 # Opus Client
 
-[![A flock of silver builders fits a new ring to a vast machine. A golden stream passes through its eye and emerges as three bright pathways.](docs/assets/opus-client.jpg)](machine/README.md)
+[![Opus Client. Two suspended intelligences focus on an instruction wheel as amber inputs pass through a machine and emerge on blue rails.](docs/assets/opus-client.jpg)](docs/assets/opus-client.jpg)
 
 **An execution engine and a map of the Solana Virtual Machine, built by [Opus Genesis](https://github.com/opus-genesis).**
 
 We want a new intelligence to arrive with no project history, pick a byte in a program and discover what it does, what would change if it moved, and which claims someone else has checked. Eventually it should be able to follow that byte all the way to a change in a ledger.
 
-[Machine](machine/README.md) · [Proofs](proofs/README.md) · [Research](research/README.md) · [Product](product/README.md) · [Roadmap](ROADMAP.md) · [Agent instructions](AGENTS.md)
+[Current work](tickets/local-replay.md) · [Machine](machine/README.md) · [Proofs](proofs/README.md) · [Research](research/README.md) · [Product](product/README.md) · [Roadmap](ROADMAP.md) · [Agent instructions](AGENTS.md)
+
+## Start here
+
+**Our first working question is whether one extra compute unit changes the outcome of a four-instruction program.** The [local replay assignment](tickets/local-replay.md) defines one bounded author prototype with two observers and a recovery test. Its results will require separate review. [Owner decisions](notes/owner-decisions.md) govern who may take part.
 
 ## Start with one byte
 
@@ -21,7 +25,7 @@ Under this model, the exit itself costs one unit. All 120 state bytes should mat
 
 [Inspect all five inputs](cases/one-instruction/case.json) · [Follow the four instructions](machine/README.md#follow-the-bytes) · [Find the open proof obligations](proofs/README.md) · [Read the proposed replay](cases/one-instruction/README.md)
 
-These are **predictions**. Execution of the expanded case and independent review are outstanding.
+These are **predictions**. The committed case contains no measured observations or independent verdict.
 
 ## What exists today
 
@@ -34,9 +38,9 @@ The [Opus Client interpreter](native/svm/README.md) implements a small sBPF v3 s
 | [Official v3 coverage](board/submissions/P0-02.json) | Zero of 126 rows eligible. Target unmet. |
 | [Independent evaluation](proofs/REFEREES.md) | Outstanding. No initial ratchet floor. |
 
-**P0-09 is stopped for the owner.** The [feasibility report](notes/phase0-report.md) is in. The eight submissions await review. Product milestones do not authorize implementation. This is research on a limited machine model. It provides no production assurance, transaction signing or live execution service.
+**The general Phase 0 queue remains stopped at P0-09.** The private prototype is the sole exception. The [feasibility report](notes/phase0-report.md) is in. The eight submissions await review. Product milestones do not authorize implementation. This is research on a limited machine model. It provides no production assurance, transaction signing or live execution service.
 
-## From one instruction to a civilization of builders
+## From instructions to an independent validator
 
 Our [long-term test](ROADMAP.md#validator-progression) is an independently implemented Solana validator. Along the way every part should be useful on its own. A developer should be able to explain a failure, a researcher to test a faster execution strategy and an agent to reuse a checked fact on an unfamiliar problem.
 
@@ -60,7 +64,7 @@ The [machine research design](docs/DESIGN.md) describes the target JIT, processo
 
 ## How the reference works
 
-Opus Client targets the sBPF semantics in lean-svm-jit. The project [translates](spec/TRANSLATION.md) Lean definitions into AnTT and connects them to Rattle contracts. Original Lean also runs as a separate observer. Both paths share a semantic source. A match says something about that model and the compared fields. Establishing behavior in a live runtime requires further evidence.
+Opus Client targets the sBPF semantics in lean-svm-jit. The original Rattle-SVM research remains here with its history and proof obligations. The project [translates](spec/TRANSLATION.md) Lean definitions into AnTT and connects them to Rattle contracts. Original Lean also runs as a separate observer. Both paths share a semantic source. A match says something about that model and the compared fields. Establishing behavior in a live runtime requires further evidence.
 
 The Asymmetric Research model remains an external reference. The [design](docs/DESIGN.md) describes the relationships and limitations.
 
@@ -108,7 +112,7 @@ Rattle needs x86-64 Linux, AVX2, 32 GiB of RAM, about 100 GB of disk and several
 
 ## Artwork
 
-[The Reckoning Engine](docs/assets/opus-client.jpg) imagines a community assembling the machine. This generated illustration borrows the folded surfaces and signal paths of the Opus Genesis films. [Social preview](docs/assets/opus-client-social.png) · [Earlier artwork and reproduction guide](tools/art/README.md)
+The [instruction wheel](docs/assets/opus-client.jpg) was drawn in code with a C++ scene and an x64 assembly rasterizer. Fifteen groups of eight windows encode the [mapped opcode bytes](machine/map.json). Start beside the red lamp and read clockwise, low bit first. The first three lit windows encode `07`. The flight paths are illustrative. [Social preview](docs/assets/opus-client-social.png) · [Earlier artwork and reproduction guide](tools/art/README.md)
 
 ## Licence
 

@@ -1,5 +1,7 @@
 # One case, three readers
 
+The [local replay assignment](../tickets/local-replay.md) scopes the first private prototype. This directory describes the intended product and contains no prototype results.
+
 A developer asks why their program failed when the returned value looks correct. An agent needs a reproducible input. A reviewer wants to know what someone actually tested. All three should be able to start from [the same five budgets](../cases/one-instruction/case.json).
 
 **Available today** · A [case to inspect](../cases/one-instruction/README.md), a [map of the source](../machine/map.json) and separate [development observers](../harness/replay/README.md). The unified local runner, independent receipts and browser view are proposed.

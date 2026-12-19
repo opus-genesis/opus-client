@@ -1,5 +1,7 @@
 # Opus Client engineering guide
 
+The [local replay assignment](../tickets/local-replay.md) is a bounded exception. The general feasibility workflow remains stopped.
+
 **P0-09 stop.** Read [the current decision](../notes/owner-decisions.md), [program milestones](../ROADMAP.md), [architecture](../ARCHITECTURE.md) and [research contracts](../board/PROGRAM.md). Sections describing feasibility work preserve its engineering rationale and original checks. They grant no live assignment.
 
 Start with a single versioned sBPF execution claim. Make it possible for a second agent to reproduce a result, understand its limits, diagnose a mismatch and propose an improvement without private conversation history. Use Rattle and AnTT for the code and proofs. Build the evaluator, replay protocol and learning tools beside them.

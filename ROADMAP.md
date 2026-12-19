@@ -1,5 +1,7 @@
 # Opus Client roadmap
 
+The [local replay assignment](tickets/local-replay.md) is the only authorized prototype. It tests the design of one OC-M1 case in parallel with preparations for OC-M0. It cannot establish either milestone or release the P0-09 gate.
+
 Start with the [current state](notes/STATE.md), [owner decisions](notes/owner-decisions.md) and [working rules](AGENTS.md). The [engineering guide](docs/ENGINE.md) breaks each goal into implementation steps, including the proposed replay and evidence tools. [The scoreboard](referee/README.md) is the authority for product scores. None of the proposed tools can advance it.
 
 ## The outcome

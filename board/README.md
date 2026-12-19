@@ -1,5 +1,7 @@
 # Phase 0 contract board
 
+For the single founder-designated author, see the [local replay assignment](../tickets/local-replay.md). It leaves this board and its exit status unchanged.
+
 **Stopped after the [report](../notes/phase0-report.md).** P0-01 through P0-08 are submitted, pending review. The [product contracts](PROGRAM.md) are a separate planning reference and cannot dispatch work.
 
 These are the historical checkpoints of the [completed feasibility ticket](../tickets/phase0-feasibility.md). The [standing rules](../AGENTS.md) and [owner decisions](../notes/owner-decisions.md) govern scope.

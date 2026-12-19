@@ -1,17 +1,21 @@
 # State
 
-> **P0-09 · Stopped.** The [feasibility ticket](../tickets/phase0-feasibility.md) is done. The [report](phase0-report.md) is awaiting owner disposition and the eight submissions await review. The [Opus Client plan](../board/PROGRAM.md) contains no assigned work. Worker polling is suspended. The earlier scoreboard below is a historical rig observation.
+> **Start with the [local replay assignment](../tickets/local-replay.md).** One bounded author session is authorized by [owner decision](owner-decisions.md). A fresh reader needs the founder's direct handoff. No run, result or acceptance can be inferred from this record.
+>
+> **P0-09 still stops the general queue.** The [feasibility ticket](../tickets/phase0-feasibility.md) is done. The [report](phase0-report.md) and eight submissions await review. Worker polling is suspended. The [product roadmap](../board/PROGRAM.md) cannot dispatch work.
 >
 > The worker reports preserving the local records separately. In P0-07, `89a39df` is the attributed source for reconstruction. The final replay files did not record their source revision. Keep historical attribution separate from a new clean run.
 
-The agent updates this at the end of every session. Keep it short and current. A new session starts by reading it.
+## Historical Phase 0 snapshot
+
+The table, scoreboard and work log below describe the original feasibility session. Keep new author records private.
 
 | | |
 |---|---|
 | Last updated | 2026-12-19 (rig session) |
 | Phase | 0 |
 | Current step | Phase 0 STOPPED for the owner: notes/phase0-report.md written (P0-09); P0-01..P0-08 submitted, pending review |
-| Ticket in hand | None. Feasibility report submitted. |
+| Ticket at report time | None. Feasibility report submitted. |
 | Active Rattle commit | `3237c1496bb7566637d2bacf51c67d8c984d4e56` (see `PINS`) |
 | Rattle on build rig | yes: bootstrapped from scratch at the pin (stages 4 = 5), about 101 min; exit code not captured (unknown). Smoke test, exprc and x86 model pass |
 | lean-svm-jit on build rig | yes: `lake build` at its pin, 84 jobs, 0 warnings, 2 min 20 s |
@@ -110,10 +114,10 @@ phase suite                  pass / total                   reference
 
 ## Next
 
-1. Keep the report stop. Only respond to authorized review requests. Do not restart the original timebox.
+1. Only the founder-designated author may follow the [local ticket](../tickets/local-replay.md). Keep the report stop and the original feasibility timebox closed.
 2. Await a separate independent reproduction assignment and the owner’s Phase 0 disposition.
 3. Keep driver wiring, admission, official eligibility and external differences open. Read [the new decision](owner-decisions.md) before considering later work.
-4. Feasibility clock: bootstrap finished 2026-12-18 20:06 UTC; about three working days, then P0-09.
+4. The original feasibility clock began at bootstrap completion on 2026-12-18 at 20:06 UTC. The report closed that window. The author ticket has its own nonrenewable deadline.
 
 ## For the owner
 

@@ -1,12 +1,18 @@
 # The owner's jobs
 
+The [local replay assignment](../tickets/local-replay.md) returns to the founder privately. Independent reconstruction and disposition of the Phase 0 report are separate decisions.
+
 The things only the repository owner can do or decide. Agents: read this to know what to leave alone and what to ask for.
 
 ## Running the contract board
 
 Control phase transitions, assumptions, acceptance criteria, spending, schedules and releases. The [handoff](../board/HANDOFF.md) is on request during this transition. The feasibility worker stopped after the [report](../notes/phase0-report.md). The [independent baseline](../proofs/REFEREES.md) still needs an appointed evaluator. No worker can accept their own submission.
 
-## Transfer checklist
+## Repository identity
+
+The transfer is complete. Work from [opus-genesis/opus-client](https://github.com/opus-genesis/opus-client) on `main`. GitHub ID `1502409004` is unchanged. The [handoff](../board/HANDOFF.md#repository-identity-after-transfer) records what was checked at transfer. Historical paths in the research record describe that time.
+
+### Migration checklist retained for reference
 
 - Preserve a verified Git backup, public collaboration records and a separate private copy of untracked research results. Record refs, active PRs, the handoff and any running jobs. Review effective branch rules, collaborators, organization defaults, Apps, workflows, hooks, keys, secret scope, packages and Pages before moving. Resolve any unexpected access change with the founder.
 - Transfer the original repository to `opus-genesis/opus-client`. Keep the previous path unused. Confirm repository ID `1502409004`, public visibility, default branch, refs, issue #2 and any open PRs against the preflight record. Do not rewrite history to adjust old citations.
