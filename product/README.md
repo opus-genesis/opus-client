@@ -4,6 +4,14 @@ A developer asks why their program failed when the returned value looks correct.
 
 **Available today** · A [case to inspect](../cases/one-instruction/README.md), a [map of the source](../machine/map.json) and separate [development observers](../harness/replay/README.md). The unified local runner, independent receipts and browser view are proposed.
 
+## First local replay experience
+
+Open the [case](../cases/one-instruction/case.json) offline. The first view shows the pinned question and five predictions, with **0 of 10 observations** and **no independent verdict**. No automatic execution. A user can select an input and see exactly how the header, program, memory regions and budget were encoded.
+
+An authorized operator can later select reviewed local binaries and capture one input at a time. Show five rows for 2, 3, 4, 5 and 20 CU, with separate Rattle and Lean columns. Selecting a cell exposes its [attempt history and raw evidence](EVIDENCE.md#one-observation-at-a-time). Selecting two cells compares budgets within one observer or observers at the same budget. Keep each prediction visible alongside any measurement.
+
+On reopening, verify the evidence and show the exact missing or disputed cells before offering a retry. A changed executable starts a distinct comparison. The [replacement test](INTEGRATION.md#replacement-control) must leave one gap visible. Export the same case, observations, limitations and review references for a fresh agent. Offline inspection needs no credentials, network access or running coordinator.
+
 ## The first screen in Opus Universe
 
 Select 3 CU and 4 CU. Show the guest outcome first. Below it, compare the same 120 state bytes. Selecting the one different byte should take the reader to [the encoding](../native/svm/src/lib.rt#L462), [the budget check](../native/svm/src/lib.rt#L318), [the exit relation](../native/binding/src/OneStep.antt#L28) and [the unresolved obligations](../proofs/README.md). The first view can honestly show **predictions**. No moving instruction cursor until intermediate states have their own provenance.

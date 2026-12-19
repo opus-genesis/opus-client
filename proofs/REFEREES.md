@@ -30,6 +30,19 @@ python3 -B harness/replay/replay.py control
 
 The proof runner resolves the supplied candidate. The replay commands use the **current** checkout and its local binaries. Run them in an independently prepared checkout of the intended source. Verify tool and binary identities before each receipt. Listing and controls alone do not run the populations. Follow the pinned [replay recipe](../harness/replay/README.md) for the populations and official comparison. Preserve raw evidence privately. Record failures without overwriting earlier runs.
 
+## Can the two receipts be joined?
+
+Return a third, explicit finding about the connection between proof and replay. The [proof runner](../referee/run-proofs.sh#L94-L119) records the verdict executable and [removes its temporary build](../referee/run-proofs.sh#L53-L61). The [replay harness](../harness/replay/replay.py#L36-L39) uses a separately selected executable and [hashes it after comparison](../harness/replay/replay.py#L378-L390). The [score summary](../referee/score.sh#L50-L66) checks the active Rattle version and result flags. None of these steps alone binds the proof to a replayed process.
+
+1. Freeze the approved evaluator source and candidate independently. Compare both copies of PINS. Record the exact checkout, checker, compiler, proof runner, control scripts, recipe and relevant binaries. A clean worktree can still share vendor inputs and repositories through the caller's home. Use independently prepared inputs.
+2. Stage the replay executables in an immutable location under the evaluator's control. Identify each before launch, retain the binding to the actual file executed and verify it again afterwards. Record the source of any dynamic dependencies. A mutable path with equal hashes at two instants cannot establish which bytes ran between them.
+3. Compare the proof receipt's full `executable_sha256` with the Rattle binary used for each population and the recorded `svm_sha256`. Report **same bytes**, **different bytes** or **identity unresolved** for each pairing. If evidence conflicts, retain it and investigate separately. The Lean and Firedancer binaries have their own identities.
+4. Exercise a copied receipt with a different executable digest under the same pin and a second copy missing its digest. Neither supports a positive link. Check the two original receipts separately. Even a positive link leaves the theorem's [premises and open obligations](README.md) in force.
+
+[The existing controls](../tools/referee-controls.sh) create temporary local commits and worktrees. Use a disposable evaluator clone. The [adapter build](../harness/fd-adapter/build.sh) assumes a specific compiler output layout and rebuilds test artifacts. Review it against the actual toolchain before use and preserve its link command. Keep missing dependencies and unsupported controls visible. Do not patch the evaluator or change a pin during a run.
+
+The first commission concerns aggregate reconstruction of the six historical populations. The existing harness retains errors and mismatches but aggregates successful cases. A fresh run cannot recover historical per-case receipts. Individual capture belongs to the [separate OC-M1 design](../product/EVIDENCE.md#one-observation-at-a-time).
+
 ## Return to the owner
 
 - For each claim, give exact scope, inputs, unsupported cases, comparison fields, result, costs, artifacts and open obligations. A mismatch is a finding for review. Keep any potential client fault private.

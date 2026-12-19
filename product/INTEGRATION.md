@@ -20,6 +20,12 @@ Give a new copilot the case, evidence references and known decision record witho
 
 After separate authorization, bind one assignment to the exact case revision, limits, exclusions, evaluator and expiry. Preserve an attempt identity for each observation. Demonstrate interruption after **one of ten** observations for the expanded five-budget case. A successor verifies the previous artifact and current authority before resuming the other nine. A missing receipt remains unknown. A replaced worker’s late response can be retained as history without counting twice or overriding the current assignment.
 
+### Replacement control
+
+Suppose the first saved cell is Rattle at three units, produced by executable A. A replacement uses Rattle B and the same Lean observer. Give the reader nine observations for the new experiment, including all five Lean observations and Rattle B at 2, 4, 5 and 20 units. Import the old A record twice. The B grid must still show **9 of 10** and name **Rattle B at 3 CU** as missing. Retain the A result under its original identity. An additional late A result cannot complete B. Only an eligible B record can fill that cell.
+
+If the executable is unchanged, a successor can reuse a complete attributable observation under the same experiment after checking identity, integrity and applicability. A late worker's authority is a separate question for the coordinator. No record transfers permission. [Individual capture](EVIDENCE.md#one-observation-at-a-time) makes this distinction inspectable offline.
+
 Interrupt again before the review. The successor must find the unresolved verdict. A changed binary invalidates reuse of its prior observation for the new binary. A changed authority record requires a fresh permission decision. Neither event erases the original evidence. Disconnect the coordinator and repeat the local technical comparison.
 
 Do not infer that an external team already supports this procedure. Wait for more than one demonstrated exchange before choosing a shared protocol.

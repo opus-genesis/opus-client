@@ -19,6 +19,23 @@ Use the [four-instruction example](../cases/one-instruction/README.md) as a conc
 
 Record the execution source separately from the commit submitting evidence, the revision observed by a reviewer, and the evaluator version. A claim about a binary needs its full digest and a build record connecting it to its inputs. The board context binds pins, card and direct parent evidence. It omits, among other things, actual executable bytes and the comparison implementation.
 
+## One observation at a time
+
+OC-M1 proposes a local folder of data, readable without the originating worker. Preserve the original case and its predictions. An experiment declares the case digest, semantics, comparison rules, the exact Rattle and Lean builds, and the ten expected input–observer pairs before capture. Give each attempt its own identity. A worker or a filename cannot redefine the experiment.
+
+| Moment | Preserve locally |
+|---|---|
+| Before launch | Experiment and attempt IDs, input ID, exact ordered arguments, expected observer, approved source and build, semantic pins, decoder revision and immutable executable identity |
+| On return | Actual executable identity, admission, process status or timeout, exact stdout and stderr artifacts with digests, cost and any missing outputs |
+| After decoding | Raw artifact references, guest outcome, available state fields, unavailable fields, comparison mask and any decoding error |
+| On review | Separate references to any proof, its applicability and assumptions, independent evaluator, technical scope and verdict. Leave absent evidence explicitly unknown. |
+
+Write each attempt privately. Make the raw output durable and verify its digests before publishing a complete record atomically. Retain interrupted attempts as incomplete. A crash between writing bytes and publishing the record cannot create a complete observation. Readers verify the referenced bytes again on import. Data records contain no executable instructions.
+
+Count distinct required pairs with eligible evidence. Retrying a pair never fills another slot. Preserve repeated identical observations without double counting. Conflicting eligible observations block a verdict until reconciled. A well-formed out-of-compute result counts as a guest observation. A refusal or timeout explains a missing comparison. Report attempts, captured outcomes, comparable pairs, agreement with predictions and independent evaluation separately.
+
+Use the [receipt relationship](../proofs/REFEREES.md#can-the-two-receipts-be-joined) for each claimed proof link. Predictions remain readable even when no binaries are installed.
+
 ## Comparison discipline
 
 Rattle’s observation uses a numeric code and a byte string. Lean prints a name and the encoded state. Preserve each wire format. Map to an agreed outcome before comparing the remaining fields. Keep process failure separate from a well-formed guest fault. The [development harness](../harness/replay/README.md) documents a narrower comparison for Firedancer including special handling of compute exhaustion.
