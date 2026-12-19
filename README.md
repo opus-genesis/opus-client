@@ -2,7 +2,11 @@
 
 ![Opus Genesis. A golden trace through an alien eye engraved with sBPF bytes.](docs/assets/rattle-svm-opus-genesis.png)
 
-**Solana execution and verification research by [Opus Genesis](https://github.com/opus-genesis).**
+**An execution and verification engine for Solana, built by [Opus Genesis](https://github.com/opus-genesis).**
+
+Our aim is to make Solana understandable from one instruction to a whole ledger. A developer or an agent should be able to replay a computation, trace a claim to the rule and evidence behind it, then improve the implementation under a contract that another party can check. An [independently implemented validator](ROADMAP.md#validator-progression) is the long-term test of that understanding.
+
+## Start with one byte
 
 Can two executions leave the same registers, memory, program counter and remaining compute, yet only one of them succeeds?
 

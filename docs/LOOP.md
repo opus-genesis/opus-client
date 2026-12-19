@@ -10,6 +10,8 @@ For OC-M4, record one baseline task and an unseen second consumer before tuning.
 
 [The engineering guide](ENGINE.md) describes a controlled trial for proof reuse. Keep the historic cost report. Compare like tasks with a fixed success definition, include failed effort and tool costs, and show completion rates alongside time. A cheaper batch of examples is insufficient evidence of faster implementation proofs.
 
+Distinguish cheaper reuse from cumulative savings. Count creation once, then charge each path for maintenance, failed attempts and independent review. If extraction costs six hours and each accepted reuse saves two net hours, the third breaks even. Report the number of observed uses and keep a record of costs even when neither path finishes.
+
 ## The ingredients
 
 1. **A fixed specification.** It says what the right answer is, and nobody inside the loop may change it.

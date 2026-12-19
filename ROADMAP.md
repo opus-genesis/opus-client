@@ -79,6 +79,19 @@ Resolve the two original questions.
 - [ ] Establish a serial reference. Add parallel scheduling only with a clean proof of equivalence to serial execution and checks covering dependencies, conflict resolution, order and adjustments on failure. Report serial and parallel wall times and resource use on comparable hardware. Measure whether a busy block completes within its slot time.
 - [ ] Publish a scoped compatibility matrix. A successful replay concerns that state, rules and slot range. Live validator operation, network consensus, voting and custody require separate decisions.
 
+## Validator progression
+
+These are proposed demonstrations. The engineering phases and OC milestones remain authoritative. No label dispatches work.
+
+| Scope | Evidence to seek |
+|---|---|
+| V0 instructions → V1 programs → V2 transactions | Reproduce each level, including metering, failure and applicable state effects |
+| V3 blocks → V4 historical ledger | Reconstruct one block, then a sequence from a named snapshot. Compare bank hashes and locate the first divergence if they disagree |
+| V5 live observer → V6 controlled validator | Follow without voting. Separately test networking, consensus, fork choice, voting, block production and recovery in isolation |
+| V7 readiness → V8 production participation | Independent operational review followed by a separate owner decision on participation |
+
+Identify delegated components at each step. Replay agreement alone establishes neither consensus correctness nor permission to deploy.
+
 ## Proposed integration after the Phase 0 decision
 
 Test whether a real application can reuse a machine proof. The [Percolator plan](docs/PERCOLATOR.md) considers CancelWithdraw and a second consumer, RequestWithdraw. Distinguish a synthetic fragment, an emitted block and a complete handler with commit. The [accounting gap](docs/ECOSYSTEM.md) needs a separate argument.

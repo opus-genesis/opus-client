@@ -4,6 +4,10 @@ A developer hands an agent a faster Solana program. The agent says the outputs m
 
 **Opus Client by Opus Genesis** is building a local execution and verification workbench for those questions. Rattle-SVM is its research engine. Opus Genesis is the first intended user. Developers and agents outside the organization should be able to repeat the same investigation without our accounts, services or conversation history.
 
+Solana is our first computational domain. We aim to build [an independent validator](ROADMAP.md#validator-progression) through steps that are useful on their own.
+
+We plan to build the first **Opus Universe** view inside this workbench. Select one outcome byte to find its input, machine rule, observation, relevant proof and open questions. A human and a fresh agent should find the same evidence and gaps. Label predictions wherever measurements are missing.
+
 ## Start with a disagreement that fits in one byte
 
 [The Cost of One Instruction](cases/one-instruction/README.md) fixes a four-instruction program and varies its starting compute budget. At three units, a value can already be in memory and in r0 when there is no budget left to exit. Four units should suffice. A comparison that ignores the outcome calls both executions equal. This is a prediction under a particular instruction model.

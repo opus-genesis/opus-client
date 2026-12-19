@@ -36,6 +36,19 @@ The [case specimen](cases/one-instruction/README.md) is data. A future local run
 
 The workbench reads this evidence offline. It must distinguish predictions, observations, scoped proofs and referee decisions. Showing a trace requires evidence for intermediate states. A final-state comparison supports only a final-state view.
 
+## What may an optimization change?
+
+Freeze the machine version, inputs, budgets, observations and permitted differences before search. Record program and engine identities separately.
+
+| Target | What may change | What must hold |
+|---|---|---|
+| Application | Guest bytes, size and compute cost | The agreed application contract. Any change to when execution succeeds needs explicit permission |
+| Execution engine | Host instructions, time and memory use | For identical guest bytes and inputs, preserve required outcomes, charges, fault ordering and state effects at every budget |
+
+Consider [the four-instruction case](cases/one-instruction/README.md). Moving the constant directly into r0, storing from r0 and exiting would succeed at three units under this model. With four units, both programs would succeed with equal r0 and stack contents, yet r2, PC and remaining compute would differ. The shorter program would leave one unit unused. A narrower application contract could allow this. Full VM observations would disagree.
+
+A faster host running the **original bytes** must still report exhaustion at three and success at four. These are predictions. Transaction commit and rollback require separate evidence.
+
 ## How tools fit
 
 Rattle supplies executable code and contracts. AnTT checks translated definitions and the proof links we state. Lean remains a separately executed reference. The theorem and the Lean observer share a source specification, so their agreement cannot by itself establish Solana runtime fidelity. Additional implementations, including Rust, must identify their own inputs, admission rules, field mappings and evidence. No language or service becomes mandatory just by appearing in the roadmap.
